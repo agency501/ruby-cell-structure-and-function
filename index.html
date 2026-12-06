@@ -28,7 +28,7 @@ header{padding:20px 0 8px}
 h1{font-size:1.5rem;margin:0}
 .sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
 nav{display:flex;gap:6px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 4px;border-radius:10px;font-size:.95rem;font-weight:600}
+nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 2px;border-radius:10px;font-size:.9rem;font-weight:600}
 nav button.on{background:var(--brand);color:var(--brand-ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:1rem;font-weight:700;background:var(--brand);color:var(--brand-ink);margin-top:10px}
@@ -67,11 +67,12 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <div class="wrap">
 <header>
   <h1>🔬 Ruby's Biology Review</h1>
-  <p class="sub">Ruby's Biology study guide: Cells (Ch. 8), Evolution (Ch. 17) &amp; Science Skills. Quiz yourself, flip flashcards, review notes.</p>
+  <p class="sub">Ruby's Biology study guide: Cells (Ch. 8), Evolution (Ch. 17) &amp; Science Skills. Learn in rounds, test yourself, flip flashcards, review notes.</p>
 </header>
 <nav>
-  <button data-tab="quiz" class="on">Quiz</button>
-  <button data-tab="cards">Flashcards</button>
+  <button data-tab="learn" class="on">Learn</button>
+  <button data-tab="quiz">Test</button>
+  <button data-tab="cards">Cards</button>
   <button data-tab="notes">Notes</button>
   <button data-tab="stats">Scores</button>
 </nav>
@@ -171,7 +172,7 @@ const CARDS = [
 CARDS.forEach(([term,def],i)=>{
   const others = CARDS.filter((_,j)=>j!==i).map(c=>c[0]);
   for(let k=others.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[others[k],others[j]]=[others[j],others[k]];}
-  BANK.push({t:"Cells: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`});
+  BANK.push({t:"Cells: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`, term, def});
 });
 
 /* ===== EVOLUTION (Ch. 17) + SCIENCE SKILLS ===== */
@@ -258,7 +259,7 @@ const EVO_CARDS = [
 ];
 EVO_CARDS.forEach(([term,def],i)=>{
   const others = EVO_CARDS.filter((_,j)=>j!==i).map(c=>c[0]).sort(()=>Math.random()-.5);
-  BANK.push({t:"Evolution: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`});
+  BANK.push({t:"Evolution: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`, term, def});
 });
 
 /* ===== helpers ===== */
@@ -276,7 +277,7 @@ const topics = [...new Set(BANK.map(b=>b.t))];
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function show(tab){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  ({quiz:quizHome,cards:cardsView,notes:notesView,stats:statsView})[tab]();
+  ({learn:learnHome,quiz:quizHome,cards:cardsView,notes:notesView,stats:statsView})[tab]();
   window.scrollTo(0,0);
 }
 
@@ -286,7 +287,7 @@ function quizHome(){
   const missedCount = store.missed.length;
   app.innerHTML = `
   <div class="card">
-    <h2 style="margin:0 0 4px">Practice Quiz</h2>
+    <h2 style="margin:0 0 4px">Practice Test</h2>
     <p class="muted" style="margin:0">${BANK.length} questions in the bank. Answers shuffle every time.</p>
     <label for="topic">Topic</label>
     <select id="topic"><option value="all">Everything (all units)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
@@ -476,7 +477,186 @@ function statsView(){
   if($("#reset")) $("#reset").onclick=()=>{ if(confirm("Erase all scores?")){ store={history:[],missed:[]}; save(store); statsView(); } };
 }
 
-quizHome();
+/* ===== LEARN MODE (Quizlet-style) =====
+   Each item moves: New → Learning (got it once) → Mastered.
+   Vocab: multiple choice first, then type the term. Other questions: right twice in separate rounds.
+   Missed items drop back and come around again. Progress is saved on this device. */
+const LKEY="ruby-learn-v1";
+const ROUND=7;
+function lload(){ try{ return JSON.parse(localStorage.getItem(LKEY))||{}; }catch(e){ return {}; } }
+function lsave(){ try{ localStorage.setItem(LKEY,JSON.stringify(LP)); }catch(e){} }
+let LP=lload();               // { [question]: {lvl:0|1|2, miss:n} }
+let L=null;                   // current session
+const lv = it => (LP[it.q]||{lvl:0}).lvl;
+function poolFor(sel){ return BANK.filter(b=>sel==="all"||(sel.startsWith("u:")?b.t.startsWith(sel.slice(2)):b.t===sel)); }
+function norm(s){ return String(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,""); }
+function close(a,b){ a=norm(a); b=norm(b); if(a===b) return true; if(!a) return false;
+  if(Math.abs(a.length-b.length)>2) return false;
+  const d=Array.from({length:a.length+1},(_,i)=>[i]); for(let j=1;j<=b.length;j++) d[0][j]=j;
+  for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length] <= (b.length>7?2:1); }
+
+function bar(pool){
+  const n=pool.length, m=pool.filter(i=>lv(i)===2).length, l=pool.filter(i=>lv(i)===1||(LP[i.q]&&LP[i.q].miss&&lv(i)===0)).length;
+  return `<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:8px 0 6px">
+    <i style="width:${m/n*100}%;background:var(--good)"></i><i style="width:${l/n*100}%;background:var(--warn)"></i></div>
+    <div class="muted" style="display:flex;justify-content:space-between;font-size:.85rem">
+    <span>🟢 Mastered ${m}</span><span>🟠 Learning ${l}</span><span>⚪ New ${n-m-l}</span></div>`;
+}
+
+function learnHome(){
+  const sel = L?L.sel:"⭐ Ones I Missed Before";
+  app.innerHTML=`<div class="card">
+    <h2 style="margin:0 0 4px">Learn</h2>
+    <p class="muted" style="margin:0">Study in rounds of ${ROUND}. Anything you miss comes back until you get it. Vocab words switch to typing once you know them.</p>
+    <label for="lsel">What do you want to learn?</label>
+    <select id="lsel"><option value="all">Everything (all units)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
+    <div id="lbar"></div>
+    <button class="btn" id="lgo">Start learning</button>
+    <button class="btn ghost" id="lreset">Reset progress for this set</button>
+  </div>`;
+  const s=$("#lsel"); s.value=sel;
+  const upd=()=>{ const p=poolFor(s.value); $("#lbar").innerHTML=bar(p);
+    const done=p.every(i=>lv(i)===2), any=p.some(i=>LP[i.q]);
+    $("#lgo").textContent = done?"🎉 All mastered: review again":(any?"Continue learning":"Start learning"); };
+  s.onchange=upd; upd();
+  $("#lgo").onclick=()=>{ const p=poolFor(s.value);
+    if(p.every(i=>lv(i)===2)) p.forEach(i=>delete LP[i.q]), lsave();
+    L={sel:s.value,label:s.selectedOptions[0].text,pool:p,roundNo:0}; nextRound(); };
+  $("#lreset").onclick=()=>{ if(confirm("Start this set over from scratch?")){ poolFor(s.value).forEach(i=>delete LP[i.q]); lsave(); upd(); } };
+}
+
+function nextRound(){
+  const p=L.pool, notDone=p.filter(i=>lv(i)<2);
+  if(!notDone.length) return learnDone();
+  const learning=shuffle(notDone.filter(i=>LP[i.q])), fresh=shuffle(notDone.filter(i=>!LP[i.q]));
+  L.queue=[...learning.slice(0,4),...fresh,...learning.slice(4)].slice(0,ROUND);
+  L.queue=shuffle(L.queue); L.results=[]; L.retry=[]; L.roundNo++; L.i=0;
+  learnAsk();
+}
+
+function learnAsk(){
+  if(L.i>=L.queue.length){
+    if(L.retry.length){ L.queue=shuffle(L.retry); L.retry=[]; L.i=0; }   // missed ones come back in the same round
+    else return roundSummary();
+  }
+  const it=L.queue[L.i], level=lv(it), typed = it.term && level===1 && !it._mcAgain;
+  const total=L.pool.length, mastered=L.pool.filter(i=>lv(i)===2).length;
+  let body;
+  if(typed){
+    const def = it.def;
+    body=`<span class="tag">✍️ Type the term</span>
+      <div class="q">${esc(def)}</div>
+      <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" style="width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem">
+      <div class="row"><button class="btn ghost" id="dk">Don't know</button><button class="btn" id="sub">Answer</button></div>
+      <div id="after"></div>`;
+  } else {
+    let opts;
+    if(it.term){ const others=shuffle(BANK.filter(b=>b.term&&b.t===it.t&&b.term!==it.term).map(b=>b.term)).slice(0,3); opts=shuffle([it.term,...others]); }
+    else opts=shuffle(it.a);
+    it._opts=opts;
+    body=`<span class="tag">${esc(it.t)}</span>
+      <div class="q">${esc(it.term?it.def:it.q)}</div>
+      ${it.term?'<div class="muted" style="margin:-6px 0 8px">Choose the matching term</div>':''}
+      <div id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+      <div class="row"><button class="btn ghost" id="dk" style="margin-top:4px">Don't know</button></div>
+      <div id="after"></div>`;
+  }
+  app.innerHTML=`<div class="card">
+    <div class="muted" style="display:flex;justify-content:space-between;font-size:.9rem"><span>Round ${L.roundNo} · ${esc(L.label)}</span><span>🟢 ${mastered}/${total}</span></div>
+    <div class="progress"><i style="width:${mastered/total*100}%;background:var(--good)"></i></div>
+    ${body}</div>`;
+  if(typed){
+    const inp=$("#ans"); inp.focus();
+    const go=()=>gradeTyped(it,inp.value);
+    $("#sub").onclick=go; inp.onkeydown=e=>{ if(e.key==="Enter") go(); };
+    $("#dk").onclick=()=>gradeTyped(it,"");
+  } else {
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>gradeMC(it,+b.dataset.k));
+    $("#dk").onclick=()=>gradeMC(it,-1);
+  }
+}
+
+function record(it,ok){
+  const r=LP[it.q]||{lvl:0,miss:0};
+  if(ok) r.lvl=Math.min(2,r.lvl+1); else { r.lvl=0; r.miss=(r.miss||0)+1; }
+  LP[it.q]=r; lsave();
+  const prev=L.results.find(x=>x.it===it);
+  if(prev) prev.ok = prev.ok && ok; else L.results.push({it,ok});
+  if(!ok && !L.retry.includes(it)) L.retry.push(it);
+}
+
+function gradeMC(it,k){
+  const right = it.term?it.term:it.a[0];
+  const ok = k>=0 && it._opts[k]===right;
+  document.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true;
+    if(it._opts[j]===right) b.classList.add("right"); else if(j===k) b.classList.add("wrong"); });
+  $("#dk").remove();
+  record(it,ok);
+  feedback(ok, ok?"":`<b>Correct answer:</b> ${esc(right)}`, it);
+}
+
+function gradeTyped(it,val){
+  const ok = close(val,it.term);
+  $("#ans").disabled=true; $("#sub").remove(); $("#dk").remove();
+  $("#ans").style.borderColor = ok?"var(--good)":"var(--bad)";
+  record(it,ok);
+  const extra = ok ? (norm(val)!==norm(it.term)?`Close enough! Exact spelling: <b>${esc(it.term)}</b>`:"")
+    : `${val?`<div>You said: <b>${esc(val)}</b></div>`:""}<div>Correct: <b>${esc(it.term)}</b></div>`;
+  feedback(ok, extra, it, !ok && val);
+}
+
+function feedback(ok, extra, it, canOverride){
+  const praise=["Nice!","You got it! 🎉","Correct!","Great job!","Nailed it! 💪","Yes!"];
+  $("#after").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?praise[Math.floor(Math.random()*praise.length)]:"Not quite. You'll see this again."}</b>
+    ${extra?`<div style="margin-top:4px">${extra}</div>`:""}
+    ${!ok&&it.why?`<div class="muted" style="margin-top:6px">${esc(it.why)}</div>`:""}</div>
+    ${canOverride?'<button class="btn ghost" id="ovr">Override: I was right</button>':''}
+    <button class="btn" id="next">Continue</button>`;
+  const go=()=>{ L.i++; learnAsk(); };
+  $("#next").onclick=go;
+  if(canOverride) $("#ovr").onclick=()=>{
+    const r=LP[it.q]; r.lvl=2; r.miss=Math.max(0,r.miss-1); lsave();
+    const res=L.results.find(x=>x.it===it); if(res) res.ok=true;
+    L.retry=L.retry.filter(x=>x!==it); go(); };
+  if(ok){ const t=setTimeout(go,1100); $("#next").onclick=()=>{clearTimeout(t);go();}; }
+  else $("#next").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function roundSummary(){
+  const p=L.pool, m=p.filter(i=>lv(i)===2).length;
+  const firstTry=L.results.filter(r=>r.ok).length;
+  app.innerHTML=`<div class="card center">
+    <div style="font-size:2.4rem">${m===p.length?"🏆":"✅"}</div>
+    <h2 style="margin:4px 0">Round ${L.roundNo} done!</h2>
+    <p class="muted" style="margin:0">${firstTry} of ${L.results.length} right on the first try</p>
+    ${bar(p)}
+    <button class="btn" id="cont">${m===p.length?"See results":"Continue to round "+(L.roundNo+1)}</button>
+    <button class="btn ghost" id="stop">Take a break</button>
+  </div>
+  <div class="card"><h3 style="margin:0 0 6px">This round</h3>
+   ${L.results.map(r=>`<div class="hist"><span style="flex:1;padding-right:8px">${esc(r.it.term||r.it.q)}</span><b>${lv(r.it)===2?"🟢":r.ok?"🟠":"🔁"}</b></div>`).join("")}
+   <p class="muted" style="font-size:.85rem;margin-bottom:0">🟢 mastered · 🟠 got it, needs one more · 🔁 missed, will come back</p></div>`;
+  $("#cont").onclick=nextRound; $("#stop").onclick=learnHome;
+  if(L.roundNo===1 || L.results.length){ store.history.unshift({d:new Date().toISOString(),score:firstTry,n:L.results.length,pct:Math.round(firstTry/Math.max(1,L.results.length)*100),label:"Learn: "+L.label}); store.history=store.history.slice(0,50); save(store); }
+  window.scrollTo(0,0);
+}
+
+function learnDone(){
+  const p=L.pool, tough=p.filter(i=>(LP[i.q]||{}).miss>0).sort((a,b)=>LP[b.q].miss-LP[a.q].miss).slice(0,8);
+  app.innerHTML=`<div class="card center">
+    <div style="font-size:3rem">🏆</div><h2 style="margin:4px 0">You mastered all ${p.length}!</h2>
+    <p class="muted">${esc(L.label)}</p>
+    <button class="btn" id="tst">Test yourself on it</button>
+    <button class="btn ghost" id="again">Learn it again from scratch</button>
+    <button class="btn ghost" id="home2">Pick another set</button></div>
+    ${tough.length?`<div class="card"><h3 style="margin:0 0 6px">Trickiest for you</h3>${tough.map(i=>`<div class="miss"><b>${esc(i.term||i.q)}</b><div class="muted">${esc(i.term?i.def:i.a[0])}</div></div>`).join("")}</div>`:""}`;
+  $("#tst").onclick=()=>{ show("quiz"); $("#topic").value=L.sel; };
+  $("#again").onclick=()=>{ p.forEach(i=>delete LP[i.q]); lsave(); L.roundNo=0; nextRound(); };
+  $("#home2").onclick=learnHome;
+}
+
+learnHome();
 </script>
 </body>
 </html>
