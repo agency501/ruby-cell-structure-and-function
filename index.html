@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cell Study">
+<title>Ruby's Cell Study Guide</title>
+<style>
+:root{
+  --bg:#f4f7f6; --card:#ffffff; --ink:#15211f; --muted:#5b6b68; --line:#dde5e3;
+  --brand:#0f766e; --brand-ink:#ffffff; --brand-soft:#d7f0ec;
+  --good:#15803d; --good-soft:#dcfce7; --bad:#b91c1c; --bad-soft:#fee2e2; --warn:#b45309;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1514; --card:#172120; --ink:#e7efed; --muted:#9fb1ad; --line:#2a3836;
+    --brand:#2dd4bf; --brand-ink:#04201c; --brand-soft:#123a35;
+    --good:#4ade80; --good-soft:#12301f; --bad:#f87171; --bad-soft:#3a1717; --warn:#fbbf24;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:640px;margin:0 auto}
+header{padding:20px 0 8px}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
+nav{display:flex;gap:6px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 4px;border-radius:10px;font-size:.95rem;font-weight:600}
+nav button.on{background:var(--brand);color:var(--brand-ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:1rem;font-weight:700;background:var(--brand);color:var(--brand-ink);margin-top:10px}
+.btn.ghost{background:var(--brand-soft);color:var(--ink)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.muted{color:var(--muted)}
+.progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+.q{font-size:1.15rem;font-weight:650;line-height:1.4;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px 14px;margin:8px 0;font-size:1rem;line-height:1.35}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px;line-height:1.45}
+.fb.good{background:var(--good-soft)}.fb.bad{background:var(--bad-soft)}
+.big{font-size:3rem;font-weight:800;text-align:center;margin:6px 0 0}
+.center{text-align:center}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss b{display:block;margin-bottom:4px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--brand-soft);margin-bottom:6px}
+.flash{min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.25rem;line-height:1.4;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.flash.back{background:var(--brand-soft)}
+.flash small{display:block;font-size:.8rem;color:var(--muted);margin-top:12px}
+.hist{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:.95rem}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{font-weight:700;font-size:1.05rem;cursor:pointer}
+details p,details li{line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
+select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem}
+label{font-weight:600;display:block;margin:10px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>🔬 Cell Structure &amp; Function</h1>
+  <p class="sub">Ruby's study guide: quiz yourself, flip flashcards, review notes.</p>
+</header>
+<nav>
+  <button data-tab="quiz" class="on">Quiz</button>
+  <button data-tab="cards">Flashcards</button>
+  <button data-tab="notes">Notes</button>
+  <button data-tab="stats">Scores</button>
+</nav>
+<main id="app"></main>
+</div>
+
+<script>
+/* ===== QUESTION BANK =====
+   Each item: topic, q, choices (first one is correct; they get shuffled), why, and term/def for flashcards. */
+const BANK = [
+ {t:"Cell Theory", q:"Which is NOT part of the cell theory?", a:["Cells can form from nonliving material","All living things are made of cells","The cell is the basic unit of life","All cells come from pre-existing cells"], why:"Cell theory says new cells come only from existing cells, never from nonliving material."},
+ {t:"Cell Theory", q:"Who first saw and named \"cells\" while looking at cork?", a:["Robert Hooke","Anton van Leeuwenhoek","Rudolf Virchow","Theodor Schwann"], why:"Robert Hooke looked at cork in 1665 and thought the little boxes looked like rooms (cells)."},
+ {t:"Cell Theory", q:"Who was the first to see living cells (he called them \"animalcules\")?", a:["Anton van Leeuwenhoek","Robert Hooke","Matthias Schleiden","Rudolf Virchow"], why:"Leeuwenhoek built strong single-lens microscopes and saw living microorganisms in pond water."},
+ {t:"Cell Theory", q:"Who concluded that all PLANTS are made of cells?", a:["Matthias Schleiden","Theodor Schwann","Rudolf Virchow","Robert Hooke"], why:"Schleiden = plants. Schwann = animals. Virchow = cells come from cells."},
+ {t:"Cell Theory", q:"Who concluded that all ANIMALS are made of cells?", a:["Theodor Schwann","Matthias Schleiden","Robert Hooke","Anton van Leeuwenhoek"], why:"Schwann studied animal tissue and extended the idea to animals."},
+ {t:"Cell Theory", q:"Who said \"all cells come from pre-existing cells\"?", a:["Rudolf Virchow","Robert Hooke","Matthias Schleiden","Anton van Leeuwenhoek"], why:"Virchow (1855): omnis cellula e cellula, every cell from a cell."},
+ {t:"Cell Types", q:"Which kind of cell has NO nucleus?", a:["Prokaryotic","Eukaryotic","Plant","Animal"], why:"Prokaryotes (like bacteria) have their DNA floating in the cytoplasm, not in a nucleus. Pro = \"no\"."},
+ {t:"Cell Types", q:"Which of these is a prokaryote?", a:["Bacteria","Mushroom","Oak tree","Human"], why:"Bacteria are prokaryotes. Fungi, plants and animals are all eukaryotes."},
+ {t:"Cell Types", q:"What do ALL cells have in common?", a:["Cell membrane, cytoplasm, ribosomes and DNA","Nucleus, cell wall and chloroplasts","Mitochondria and a cell wall","Chloroplasts and a large vacuole"], why:"Every cell, prokaryote or eukaryote, has a membrane, cytoplasm, ribosomes and DNA."},
+ {t:"Cell Types", q:"Eukaryotic cells are different from prokaryotic cells because they have…", a:["A nucleus and membrane-bound organelles","Ribosomes","A cell membrane","DNA"], why:"Eu = \"true\" nucleus. Eukaryotes have a nucleus plus organelles wrapped in membranes."},
+ {t:"Organelles", q:"Which organelle is the \"control center\" and holds the DNA?", a:["Nucleus","Ribosome","Vacuole","Golgi apparatus"], why:"The nucleus contains DNA, which has the instructions for everything the cell does."},
+ {t:"Organelles", q:"Which organelle is the \"powerhouse\" that releases energy from food?", a:["Mitochondria","Chloroplast","Ribosome","Lysosome"], why:"Mitochondria carry out cellular respiration, turning glucose into usable energy (ATP)."},
+ {t:"Organelles", q:"Where does photosynthesis happen?", a:["Chloroplast","Mitochondria","Nucleus","Cell wall"], why:"Chloroplasts contain green chlorophyll and use sunlight to make glucose."},
+ {t:"Organelles", q:"Which organelle makes proteins?", a:["Ribosome","Lysosome","Vacuole","Cell membrane"], why:"Ribosomes are tiny protein factories. They're the only organelle found in ALL cells."},
+ {t:"Organelles", q:"Which organelle controls what enters and leaves the cell?", a:["Cell membrane","Cell wall","Nucleus","Cytoplasm"], why:"The cell membrane is selectively permeable: it lets some things through and keeps others out."},
+ {t:"Organelles", q:"What gives plant cells a rigid shape and extra support?", a:["Cell wall","Cell membrane","Cytoskeleton","Vacuole"], why:"The cell wall (made of cellulose) is outside the membrane and keeps plant cells boxy and strong."},
+ {t:"Organelles", q:"Which organelle packages and ships proteins (like the \"post office\")?", a:["Golgi apparatus","Endoplasmic reticulum","Ribosome","Nucleolus"], why:"The Golgi modifies, sorts and packages proteins, then ships them where they're needed."},
+ {t:"Organelles", q:"Which organelle is the \"highway\" that moves materials through the cell?", a:["Endoplasmic reticulum","Golgi apparatus","Cytoplasm","Mitochondria"], why:"The ER is a network of tubes. Rough ER has ribosomes; smooth ER doesn't and makes lipids."},
+ {t:"Organelles", q:"What makes rough ER \"rough\"?", a:["Ribosomes attached to it","Chlorophyll","Its cell wall","Lysosomes on its surface"], why:"Ribosomes dot the surface of rough ER, so it helps make proteins."},
+ {t:"Organelles", q:"Which organelle breaks down waste and worn-out cell parts?", a:["Lysosome","Vacuole","Ribosome","Golgi apparatus"], why:"Lysosomes hold digestive enzymes: the cell's cleanup crew."},
+ {t:"Organelles", q:"Which organelle stores water, food and waste?", a:["Vacuole","Lysosome","Nucleolus","Mitochondria"], why:"Vacuoles are storage sacs. Plant cells have one huge central vacuole."},
+ {t:"Organelles", q:"What is the jelly-like fluid that fills the cell and holds the organelles?", a:["Cytoplasm","Nucleolus","Cell membrane","Chlorophyll"], why:"Cytoplasm is the gel inside the membrane where organelles sit and many reactions happen."},
+ {t:"Organelles", q:"Which structure inside the nucleus makes ribosomes?", a:["Nucleolus","Nuclear envelope","Golgi apparatus","Centriole"], why:"The nucleolus is a dense spot inside the nucleus that builds ribosomes."},
+ {t:"Organelles", q:"What gives the cell its shape and helps it move things around inside?", a:["Cytoskeleton","Cell wall","Vacuole","Cytoplasm"], why:"The cytoskeleton is a network of protein fibers, like scaffolding and tracks."},
+ {t:"Plant vs Animal", q:"Which structures are found in plant cells but NOT animal cells?", a:["Cell wall, chloroplasts, large central vacuole","Nucleus, mitochondria, ribosomes","Cell membrane and cytoplasm","Lysosomes and centrioles"], why:"Plants have the wall, chloroplasts and a big central vacuole. Animals don't."},
+ {t:"Plant vs Animal", q:"Do plant cells have mitochondria?", a:["Yes, plants need mitochondria to use the sugar they make","No, chloroplasts replace them","Only at night","Only in the roots"], why:"Common trick question! Chloroplasts MAKE sugar; mitochondria BREAK it down for energy. Plants need both."},
+ {t:"Plant vs Animal", q:"Which structure is usually found in animal cells but not plant cells?", a:["Centrioles","Cell wall","Chloroplast","Large central vacuole"], why:"Centrioles help animal cells divide. Most plant cells don't have them."},
+ {t:"Plant vs Animal", q:"An animal cell's shape is usually…", a:["Round or irregular","Rectangular and rigid","Always triangle-shaped","Long and boxy because of the cell wall"], why:"No cell wall means animal cells are flexible and roundish. Plant cells are boxy."},
+ {t:"Transport", q:"Diffusion is the movement of particles from…", a:["High concentration to low concentration","Low concentration to high concentration","Inside to outside only","Plants to animals"], why:"Particles spread out from crowded (high) to less crowded (low). No energy needed."},
+ {t:"Transport", q:"Osmosis is the diffusion of…", a:["Water across a membrane","Sugar across a membrane","Oxygen out of the nucleus","Proteins through the Golgi"], why:"Osmosis is specifically WATER moving across a selectively permeable membrane."},
+ {t:"Transport", q:"Which type of transport REQUIRES energy?", a:["Active transport","Diffusion","Osmosis","Passive transport"], why:"Active transport moves things from low to high concentration (\"uphill\"), which takes energy (ATP)."},
+ {t:"Transport", q:"\"Selectively permeable\" means the membrane…", a:["Lets some substances through but not others","Lets everything through","Lets nothing through","Only lets water out"], why:"The membrane is choosy: it picks what gets in and out."},
+ {t:"Organization", q:"What is the correct order from smallest to largest?", a:["Cell → tissue → organ → organ system → organism","Tissue → cell → organ → organism → organ system","Organ → tissue → cell → organism → organ system","Cell → organ → tissue → organism → organ system"], why:"Cells form tissues, tissues form organs, organs form organ systems, systems form an organism."},
+ {t:"Organization", q:"A group of similar cells working together is called a(n)…", a:["Tissue","Organ","Organ system","Organism"], why:"Example: muscle cells together make muscle tissue."},
+ {t:"Organization", q:"The heart is an example of a(n)…", a:["Organ","Tissue","Cell","Organ system"], why:"An organ is made of different tissues working together. The heart is part of the circulatory system."},
+ {t:"Organization", q:"Unicellular organisms are made of…", a:["One cell","Many cells","Only tissues","No cells"], why:"Uni = one. Bacteria and amoebas are unicellular."},
+ {t:"Microscope", q:"If the eyepiece is 10x and the objective lens is 40x, what is the total magnification?", a:["400x","50x","40x","4000x"], why:"Multiply them: 10 × 40 = 400x."},
+ {t:"Microscope", q:"Why do scientists stain cells before looking at them?", a:["To make parts easier to see","To kill bacteria","To make the cell bigger","To give the cell energy"], why:"Most cell parts are clear. Stain adds color and contrast."}
+];
+
+/* Flashcards: term → definition */
+const CARDS = [
+ ["Cell","The basic unit of structure and function in all living things"],
+ ["Cell theory","1) All living things are made of cells 2) Cells are the basic unit of life 3) All cells come from existing cells"],
+ ["Robert Hooke","Looked at cork (1665) and named \"cells\""],
+ ["Anton van Leeuwenhoek","First to see living cells (\"animalcules\") with his microscope"],
+ ["Schleiden / Schwann","Schleiden: all plants are made of cells. Schwann: all animals are made of cells"],
+ ["Rudolf Virchow","All cells come from pre-existing cells"],
+ ["Prokaryote","Cell with NO nucleus and no membrane-bound organelles (bacteria)"],
+ ["Eukaryote","Cell WITH a nucleus and membrane-bound organelles (plants, animals, fungi, protists)"],
+ ["Nucleus","Control center; holds DNA"],
+ ["Nucleolus","Spot inside the nucleus that makes ribosomes"],
+ ["Cell membrane","Thin, flexible boundary; controls what enters and leaves (selectively permeable)"],
+ ["Cell wall","Rigid outer layer in plant cells (cellulose); support and shape"],
+ ["Cytoplasm","Jelly-like fluid that holds the organelles"],
+ ["Mitochondria","Powerhouse: releases energy from food (cellular respiration)"],
+ ["Chloroplast","Plant organelle where photosynthesis happens; contains chlorophyll"],
+ ["Ribosome","Makes proteins; found in ALL cells"],
+ ["Endoplasmic reticulum (ER)","Transport highway. Rough ER has ribosomes; smooth ER makes lipids"],
+ ["Golgi apparatus","Post office: modifies, packages and ships proteins"],
+ ["Lysosome","Cleanup crew: digests waste and worn-out parts"],
+ ["Vacuole","Storage of water, food and waste. Plants have one large central vacuole"],
+ ["Cytoskeleton","Protein fibers that give shape and support and help movement"],
+ ["Centrioles","Help animal cells divide"],
+ ["Diffusion","Movement from high to low concentration; no energy needed"],
+ ["Osmosis","Diffusion of water across a membrane"],
+ ["Active transport","Moving materials low → high concentration; requires energy"],
+ ["Passive transport","Movement that needs no energy (diffusion, osmosis)"],
+ ["Levels of organization","Cell → tissue → organ → organ system → organism"],
+ ["Total magnification","Eyepiece × objective (10x × 40x = 400x)"]
+];
+
+/* ===== helpers ===== */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const KEY="ruby-cell-v1";
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{history:[],missed:[]}; }catch(e){ return {history:[],missed:[]}; } }
+function save(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+let store = load();
+const topics = [...new Set(BANK.map(b=>b.t))];
+
+/* ===== tabs ===== */
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function show(tab){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  ({quiz:quizHome,cards:cardsView,notes:notesView,stats:statsView})[tab]();
+  window.scrollTo(0,0);
+}
+
+/* ===== QUIZ ===== */
+let Q=null;
+function quizHome(){
+  const missedCount = store.missed.length;
+  app.innerHTML = `
+  <div class="card">
+    <h2 style="margin:0 0 4px">Practice Quiz</h2>
+    <p class="muted" style="margin:0">${BANK.length} questions in the bank. Answers shuffle every time.</p>
+    <label for="topic">Topic</label>
+    <select id="topic"><option value="all">All topics</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
+    <label for="len">How many questions?</label>
+    <select id="len"><option value="10">10 (quick)</option><option value="20" selected>20</option><option value="999">All of them</option></select>
+    <button class="btn" id="go">Start quiz</button>
+    <button class="btn ghost" id="redo" ${missedCount?"":"disabled"}>Practice my missed questions (${missedCount})</button>
+  </div>`;
+  $("#go").onclick=()=>{
+    const t=$("#topic").value, n=+$("#len").value;
+    let pool = BANK.filter(b=>t==="all"||b.t===t);
+    startQuiz(shuffle(pool).slice(0,n), t==="all"?"All topics":t);
+  };
+  $("#redo").onclick=()=>startQuiz(shuffle(BANK.filter(b=>store.missed.includes(b.q))),"Missed questions");
+}
+function startQuiz(items,label){
+  Q={items:items.map(b=>({...b,opts:shuffle(b.a)})),i:0,score:0,wrong:[],label};
+  ask();
+}
+function ask(){
+  const it=Q.items[Q.i], n=Q.items.length;
+  app.innerHTML=`
+  <div class="card">
+    <div class="muted" style="display:flex;justify-content:space-between"><span>Question ${Q.i+1} of ${n}</span><span>✅ ${Q.score}</span></div>
+    <div class="progress"><i style="width:${Q.i/n*100}%"></i></div>
+    <span class="tag">${esc(it.t)}</span>
+    <div class="q">${esc(it.q)}</div>
+    <div id="opts">${it.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <div id="after"></div>
+  </div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+}
+function answer(k){
+  const it=Q.items[Q.i], pick=it.opts[k], correct=it.a[0], ok=pick===correct;
+  document.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true;
+    if(it.opts[j]===correct) b.classList.add("right"); else if(j===k) b.classList.add("wrong"); });
+  if(ok) Q.score++; else Q.wrong.push({q:it.q,pick,correct,why:it.why});
+  const last=Q.i===Q.items.length-1;
+  $("#after").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?"Correct! 🎉":"Not quite."}</b> ${esc(it.why)}</div>
+  <button class="btn" id="next">${last?"See my score":"Next question →"}</button>`;
+  $("#next").onclick=()=>{ if(last) finish(); else { Q.i++; ask(); } };
+  $("#next").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(){
+  const n=Q.items.length, pct=Math.round(Q.score/n*100);
+  // update missed list: add wrong ones, remove ones answered right this time
+  const wrongSet=new Set(Q.wrong.map(w=>w.q));
+  const asked=new Set(Q.items.map(i=>i.q));
+  store.missed=[...new Set([...store.missed.filter(q=>!asked.has(q)||wrongSet.has(q)),...wrongSet])];
+  store.history.unshift({d:new Date().toISOString(),score:Q.score,n,pct,label:Q.label});
+  store.history=store.history.slice(0,50); save(store);
+  const msg = pct>=90?"Amazing, you've got this! 🌟":pct>=80?"Great job! Almost there. 💪":pct>=70?"Good work. Review the misses and go again!":"Keep practicing. Each try makes it stick! 📚";
+  app.innerHTML=`
+  <div class="card center">
+    <div class="muted">${esc(Q.label)}</div>
+    <div class="big">${pct}%</div>
+    <div style="font-size:1.1rem;font-weight:600">${Q.score} out of ${n} correct</div>
+    <p>${msg}</p>
+    <div class="row"><button class="btn" id="again">Retake</button>
+    ${Q.wrong.length?`<button class="btn ghost" id="redoMiss">Redo the ${Q.wrong.length} I missed</button>`:""}</div>
+    <button class="btn ghost" id="home">New quiz</button>
+  </div>
+  ${Q.wrong.length?`<div class="card"><h3 style="margin:0 0 6px">Review what you missed</h3>
+    ${Q.wrong.map(w=>`<div class="miss"><b>${esc(w.q)}</b>
+      <div style="color:var(--bad)">Your answer: ${esc(w.pick)}</div>
+      <div style="color:var(--good)">Correct: ${esc(w.correct)}</div>
+      <div class="muted" style="margin-top:4px">${esc(w.why)}</div></div>`).join("")}</div>`:""}`;
+  const items=Q.items, wrongItems=BANK.filter(b=>wrongSet.has(b.q)), label=Q.label;
+  $("#again").onclick=()=>startQuiz(shuffle(items),label);
+  if($("#redoMiss")) $("#redoMiss").onclick=()=>startQuiz(shuffle(wrongItems),"Missed questions");
+  $("#home").onclick=quizHome;
+  window.scrollTo(0,0);
+}
+
+/* ===== FLASHCARDS ===== */
+let F={deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
+function cardsView(){
+  const c=CARDS[F.deck[F.i]];
+  const front=F.reverse?c[1]:c[0], back=F.reverse?c[0]:c[1];
+  app.innerHTML=`
+  <div class="muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>Card ${F.i+1} of ${F.deck.length}</span><span>Tap card to flip</span></div>
+  <div class="card flash ${F.back?"back":""}" id="fc"><div>${esc(F.back?back:front)}<small>${F.back?"answer":"tap to flip"}</small></div></div>
+  <div class="row"><button class="btn ghost" id="prev">← Back</button><button class="btn" id="nxt">Next →</button></div>
+  <div class="row"><button class="btn ghost" id="shuf">🔀 Shuffle</button><button class="btn ghost" id="rev">${F.reverse?"Show terms first":"Show definitions first"}</button></div>`;
+  $("#fc").onclick=()=>{F.back=!F.back;cardsView();};
+  $("#nxt").onclick=()=>{F.i=(F.i+1)%F.deck.length;F.back=false;cardsView();};
+  $("#prev").onclick=()=>{F.i=(F.i-1+F.deck.length)%F.deck.length;F.back=false;cardsView();};
+  $("#shuf").onclick=()=>{F.deck=shuffle(F.deck);F.i=0;F.back=false;cardsView();};
+  $("#rev").onclick=()=>{F.reverse=!F.reverse;F.back=false;cardsView();};
+}
+
+/* ===== NOTES ===== */
+function notesView(){
+  app.innerHTML=`<div class="card">
+  <details open><summary>Cell Theory</summary>
+   <ol><li>All living things are made of one or more cells.</li><li>The cell is the basic unit of structure and function.</li><li>All cells come from pre-existing cells.</li></ol>
+   <p><b>Scientists:</b> Hooke (named cells, cork) · Leeuwenhoek (first living cells) · Schleiden (plants) · Schwann (animals) · Virchow (cells from cells).</p></details>
+  <details><summary>Prokaryotic vs. Eukaryotic</summary>
+   <table><tr><th></th><th>Prokaryotic</th><th>Eukaryotic</th></tr>
+   <tr><td>Nucleus</td><td>No</td><td>Yes</td></tr>
+   <tr><td>Membrane organelles</td><td>No</td><td>Yes</td></tr>
+   <tr><td>Size</td><td>Small, simple</td><td>Larger, complex</td></tr>
+   <tr><td>Examples</td><td>Bacteria</td><td>Plants, animals, fungi, protists</td></tr>
+   <tr><td>Both have</td><td colspan="2">Cell membrane, cytoplasm, ribosomes, DNA</td></tr></table>
+   <p class="muted">Memory trick: <b>Pro</b> = \"no\" nucleus. <b>Eu</b> = \"do\" have one.</p></details>
+  <details><summary>Organelles &amp; Jobs</summary>
+   <table>${CARDS.slice(8,22).map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
+  <details><summary>Plant vs. Animal Cells</summary>
+   <p><b>Only plants:</b> cell wall, chloroplasts, large central vacuole. Shape is boxy/rectangular.</p>
+   <p><b>Only animals:</b> centrioles, small vacuoles (if any). Shape is round/irregular.</p>
+   <p><b>Both:</b> nucleus, cell membrane, cytoplasm, mitochondria, ribosomes, ER, Golgi.</p>
+   <p class="muted">Trick question alert: plants have mitochondria too!</p></details>
+  <details><summary>Moving Things In &amp; Out</summary>
+   <p><b>Passive transport</b> (no energy): <i>diffusion</i> = high → low; <i>osmosis</i> = water diffusing across a membrane.</p>
+   <p><b>Active transport</b> (needs energy): low → high, \"uphill\".</p>
+   <p>The membrane is <b>selectively permeable</b>.</p></details>
+  <details><summary>Levels of Organization</summary>
+   <p>Cell → Tissue → Organ → Organ System → Organism</p>
+   <p class="muted">Example: muscle cell → muscle tissue → heart → circulatory system → you.</p></details>
+  </div>`;
+}
+
+/* ===== SCORES ===== */
+function statsView(){
+  const h=store.history;
+  const best=h.length?Math.max(...h.map(x=>x.pct)):0;
+  const avg=h.length?Math.round(h.reduce((s,x)=>s+x.pct,0)/h.length):0;
+  app.innerHTML=`<div class="card">
+   <h2 style="margin:0 0 8px">My Progress</h2>
+   ${h.length?`<div class="row center"><div style="flex:1"><div class="big" style="font-size:2rem">${h.length}</div><div class="muted">quizzes</div></div>
+   <div style="flex:1"><div class="big" style="font-size:2rem">${best}%</div><div class="muted">best</div></div>
+   <div style="flex:1"><div class="big" style="font-size:2rem">${avg}%</div><div class="muted">average</div></div></div>
+   <p class="muted">Questions still on your \"missed\" list: <b>${store.missed.length}</b></p>
+   ${h.map(x=>`<div class="hist"><span>${new Date(x.d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})} · ${esc(x.label)}</span><b>${x.score}/${x.n} (${x.pct}%)</b></div>`).join("")}
+   <button class="btn ghost" id="reset">Reset my scores</button>`
+   :`<p class="muted">No quizzes yet. Take one and your scores will show up here.</p>`}
+  </div>`;
+  if($("#reset")) $("#reset").onclick=()=>{ if(confirm("Erase all scores?")){ store={history:[],missed:[]}; save(store); statsView(); } };
+}
+
+quizHome();
+</script>
+</body>
+</html>
