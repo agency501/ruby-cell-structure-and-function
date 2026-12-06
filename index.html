@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cell Study">
-<title>Ruby's Cell Study Guide</title>
+<title>Ruby's Biology Study Guide</title>
 <style>
 :root{
   --bg:#f4f7f6; --card:#ffffff; --ink:#15211f; --muted:#5b6b68; --line:#dde5e3;
@@ -66,8 +66,8 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <body>
 <div class="wrap">
 <header>
-  <h1>🔬 Cell Structure &amp; Function</h1>
-  <p class="sub">Ruby's study guide: quiz yourself, flip flashcards, review notes.</p>
+  <h1>🔬 Ruby's Biology Review</h1>
+  <p class="sub">Ruby's Biology study guide: Cells (Ch. 8), Evolution (Ch. 17) &amp; Science Skills. Quiz yourself, flip flashcards, review notes.</p>
 </header>
 <nav>
   <button data-tab="quiz" class="on">Quiz</button>
@@ -79,80 +79,187 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 </div>
 
 <script>
-/* ===== QUESTION BANK =====
-   Each item: topic, q, choices (first one is correct; they get shuffled), why, and term/def for flashcards. */
+/* ===== QUESTION BANK (built from Ruby's Ch. 8 vocab sheet + 8.2 / 8.3 quizzes) =====
+   Each item: t (topic), q, a (first choice is correct; choices shuffle), why. */
 const BANK = [
- {t:"Cell Theory", q:"Which is NOT part of the cell theory?", a:["Cells can form from nonliving material","All living things are made of cells","The cell is the basic unit of life","All cells come from pre-existing cells"], why:"Cell theory says new cells come only from existing cells, never from nonliving material."},
- {t:"Cell Theory", q:"Who first saw and named \"cells\" while looking at cork?", a:["Robert Hooke","Anton van Leeuwenhoek","Rudolf Virchow","Theodor Schwann"], why:"Robert Hooke looked at cork in 1665 and thought the little boxes looked like rooms (cells)."},
- {t:"Cell Theory", q:"Who was the first to see living cells (he called them \"animalcules\")?", a:["Anton van Leeuwenhoek","Robert Hooke","Matthias Schleiden","Rudolf Virchow"], why:"Leeuwenhoek built strong single-lens microscopes and saw living microorganisms in pond water."},
- {t:"Cell Theory", q:"Who concluded that all PLANTS are made of cells?", a:["Matthias Schleiden","Theodor Schwann","Rudolf Virchow","Robert Hooke"], why:"Schleiden = plants. Schwann = animals. Virchow = cells come from cells."},
- {t:"Cell Theory", q:"Who concluded that all ANIMALS are made of cells?", a:["Theodor Schwann","Matthias Schleiden","Robert Hooke","Anton van Leeuwenhoek"], why:"Schwann studied animal tissue and extended the idea to animals."},
- {t:"Cell Theory", q:"Who said \"all cells come from pre-existing cells\"?", a:["Rudolf Virchow","Robert Hooke","Matthias Schleiden","Anton van Leeuwenhoek"], why:"Virchow (1855): omnis cellula e cellula, every cell from a cell."},
- {t:"Cell Types", q:"Which kind of cell has NO nucleus?", a:["Prokaryotic","Eukaryotic","Plant","Animal"], why:"Prokaryotes (like bacteria) have their DNA floating in the cytoplasm, not in a nucleus. Pro = \"no\"."},
- {t:"Cell Types", q:"Which of these is a prokaryote?", a:["Bacteria","Mushroom","Oak tree","Human"], why:"Bacteria are prokaryotes. Fungi, plants and animals are all eukaryotes."},
- {t:"Cell Types", q:"What do ALL cells have in common?", a:["Cell membrane, cytoplasm, ribosomes and DNA","Nucleus, cell wall and chloroplasts","Mitochondria and a cell wall","Chloroplasts and a large vacuole"], why:"Every cell, prokaryote or eukaryote, has a membrane, cytoplasm, ribosomes and DNA."},
- {t:"Cell Types", q:"Eukaryotic cells are different from prokaryotic cells because they have…", a:["A nucleus and membrane-bound organelles","Ribosomes","A cell membrane","DNA"], why:"Eu = \"true\" nucleus. Eukaryotes have a nucleus plus organelles wrapped in membranes."},
- {t:"Organelles", q:"Which organelle is the \"control center\" and holds the DNA?", a:["Nucleus","Ribosome","Vacuole","Golgi apparatus"], why:"The nucleus contains DNA, which has the instructions for everything the cell does."},
- {t:"Organelles", q:"Which organelle is the \"powerhouse\" that releases energy from food?", a:["Mitochondria","Chloroplast","Ribosome","Lysosome"], why:"Mitochondria carry out cellular respiration, turning glucose into usable energy (ATP)."},
- {t:"Organelles", q:"Where does photosynthesis happen?", a:["Chloroplast","Mitochondria","Nucleus","Cell wall"], why:"Chloroplasts contain green chlorophyll and use sunlight to make glucose."},
- {t:"Organelles", q:"Which organelle makes proteins?", a:["Ribosome","Lysosome","Vacuole","Cell membrane"], why:"Ribosomes are tiny protein factories. They're the only organelle found in ALL cells."},
- {t:"Organelles", q:"Which organelle controls what enters and leaves the cell?", a:["Cell membrane","Cell wall","Nucleus","Cytoplasm"], why:"The cell membrane is selectively permeable: it lets some things through and keeps others out."},
- {t:"Organelles", q:"What gives plant cells a rigid shape and extra support?", a:["Cell wall","Cell membrane","Cytoskeleton","Vacuole"], why:"The cell wall (made of cellulose) is outside the membrane and keeps plant cells boxy and strong."},
- {t:"Organelles", q:"Which organelle packages and ships proteins (like the \"post office\")?", a:["Golgi apparatus","Endoplasmic reticulum","Ribosome","Nucleolus"], why:"The Golgi modifies, sorts and packages proteins, then ships them where they're needed."},
- {t:"Organelles", q:"Which organelle is the \"highway\" that moves materials through the cell?", a:["Endoplasmic reticulum","Golgi apparatus","Cytoplasm","Mitochondria"], why:"The ER is a network of tubes. Rough ER has ribosomes; smooth ER doesn't and makes lipids."},
- {t:"Organelles", q:"What makes rough ER \"rough\"?", a:["Ribosomes attached to it","Chlorophyll","Its cell wall","Lysosomes on its surface"], why:"Ribosomes dot the surface of rough ER, so it helps make proteins."},
- {t:"Organelles", q:"Which organelle breaks down waste and worn-out cell parts?", a:["Lysosome","Vacuole","Ribosome","Golgi apparatus"], why:"Lysosomes hold digestive enzymes: the cell's cleanup crew."},
- {t:"Organelles", q:"Which organelle stores water, food and waste?", a:["Vacuole","Lysosome","Nucleolus","Mitochondria"], why:"Vacuoles are storage sacs. Plant cells have one huge central vacuole."},
- {t:"Organelles", q:"What is the jelly-like fluid that fills the cell and holds the organelles?", a:["Cytoplasm","Nucleolus","Cell membrane","Chlorophyll"], why:"Cytoplasm is the gel inside the membrane where organelles sit and many reactions happen."},
- {t:"Organelles", q:"Which structure inside the nucleus makes ribosomes?", a:["Nucleolus","Nuclear envelope","Golgi apparatus","Centriole"], why:"The nucleolus is a dense spot inside the nucleus that builds ribosomes."},
- {t:"Organelles", q:"What gives the cell its shape and helps it move things around inside?", a:["Cytoskeleton","Cell wall","Vacuole","Cytoplasm"], why:"The cytoskeleton is a network of protein fibers, like scaffolding and tracks."},
- {t:"Plant vs Animal", q:"Which structures are found in plant cells but NOT animal cells?", a:["Cell wall, chloroplasts, large central vacuole","Nucleus, mitochondria, ribosomes","Cell membrane and cytoplasm","Lysosomes and centrioles"], why:"Plants have the wall, chloroplasts and a big central vacuole. Animals don't."},
- {t:"Plant vs Animal", q:"Do plant cells have mitochondria?", a:["Yes, plants need mitochondria to use the sugar they make","No, chloroplasts replace them","Only at night","Only in the roots"], why:"Common trick question! Chloroplasts MAKE sugar; mitochondria BREAK it down for energy. Plants need both."},
- {t:"Plant vs Animal", q:"Which structure is usually found in animal cells but not plant cells?", a:["Centrioles","Cell wall","Chloroplast","Large central vacuole"], why:"Centrioles help animal cells divide. Most plant cells don't have them."},
- {t:"Plant vs Animal", q:"An animal cell's shape is usually…", a:["Round or irregular","Rectangular and rigid","Always triangle-shaped","Long and boxy because of the cell wall"], why:"No cell wall means animal cells are flexible and roundish. Plant cells are boxy."},
- {t:"Transport", q:"Diffusion is the movement of particles from…", a:["High concentration to low concentration","Low concentration to high concentration","Inside to outside only","Plants to animals"], why:"Particles spread out from crowded (high) to less crowded (low). No energy needed."},
- {t:"Transport", q:"Osmosis is the diffusion of…", a:["Water across a membrane","Sugar across a membrane","Oxygen out of the nucleus","Proteins through the Golgi"], why:"Osmosis is specifically WATER moving across a selectively permeable membrane."},
- {t:"Transport", q:"Which type of transport REQUIRES energy?", a:["Active transport","Diffusion","Osmosis","Passive transport"], why:"Active transport moves things from low to high concentration (\"uphill\"), which takes energy (ATP)."},
- {t:"Transport", q:"\"Selectively permeable\" means the membrane…", a:["Lets some substances through but not others","Lets everything through","Lets nothing through","Only lets water out"], why:"The membrane is choosy: it picks what gets in and out."},
- {t:"Organization", q:"What is the correct order from smallest to largest?", a:["Cell → tissue → organ → organ system → organism","Tissue → cell → organ → organism → organ system","Organ → tissue → cell → organism → organ system","Cell → organ → tissue → organism → organ system"], why:"Cells form tissues, tissues form organs, organs form organ systems, systems form an organism."},
- {t:"Organization", q:"A group of similar cells working together is called a(n)…", a:["Tissue","Organ","Organ system","Organism"], why:"Example: muscle cells together make muscle tissue."},
- {t:"Organization", q:"The heart is an example of a(n)…", a:["Organ","Tissue","Cell","Organ system"], why:"An organ is made of different tissues working together. The heart is part of the circulatory system."},
- {t:"Organization", q:"Unicellular organisms are made of…", a:["One cell","Many cells","Only tissues","No cells"], why:"Uni = one. Bacteria and amoebas are unicellular."},
- {t:"Microscope", q:"If the eyepiece is 10x and the objective lens is 40x, what is the total magnification?", a:["400x","50x","40x","4000x"], why:"Multiply them: 10 × 40 = 400x."},
- {t:"Microscope", q:"Why do scientists stain cells before looking at them?", a:["To make parts easier to see","To kill bacteria","To make the cell bigger","To give the cell energy"], why:"Most cell parts are clear. Stain adds color and contrast."}
+ /* --- Ruby's 8.2 quiz: the ones she missed --- */
+ {t:"⭐ Ones I Missed Before", q:"A cell releases large amounts of protein. Which feature would you expect it to have?", a:["A large amount of rough ER","No Golgi apparatus","Very few ribosomes","A cell wall instead of a membrane"], why:"Rough ER is covered in ribosomes, which make protein. A protein factory cell needs LOTS of rough ER (and a busy Golgi to ship it)."},
+ {t:"⭐ Ones I Missed Before", q:"Which sequence shows the route of a protein being prepared for export (leaving the cell)?", a:["Ribosome on rough ER → transport vesicle → Golgi apparatus → secretory vesicle","Golgi apparatus → rough ER → ribosome → vesicle","Lysosome → Golgi apparatus → nucleus → ribosome","Smooth ER → chloroplast → Golgi apparatus → nucleus"], why:"Made → moved → packaged → shipped. Ribosome makes it, vesicle carries it to the Golgi, Golgi packages it, secretory vesicle ships it out."},
+ {t:"⭐ Ones I Missed Before", q:"A drug interferes with the microtubules that form the mitotic spindle. Which process is most directly affected?", a:["Separating chromosomes during cell division","Synthesizing lipids in smooth ER","Storing genetic instructions in DNA","Capturing sunlight for photosynthesis"], why:"Microtubules are part of the cytoskeleton. During mitosis they form the spindle that pulls chromosomes apart."},
+ {t:"⭐ Ones I Missed Before", q:"Which observation supports the endosymbiotic theory?", a:["Mitochondria and chloroplasts contain some of their own DNA","All cells contain chloroplasts and mitochondria","Both organelles are surrounded by cell walls","Mitochondria and chloroplasts form inside the nucleus"], why:"Endosymbiotic theory: mitochondria and chloroplasts were once free-living prokaryotes swallowed by a bigger cell. Proof: they have their OWN DNA (and ribosomes and double membranes)."},
+ {t:"⭐ Ones I Missed Before", q:"How are phospholipids arranged in the cell membrane's lipid bilayer?", a:["Water-loving heads face water; water-hating tails face inward toward one another","All heads face outside the cell, and all tails face the cytoplasm","Heads and tails alternate randomly","Water-loving heads face inward, away from water"], why:"Picture a sandwich: heads (bread) touch water on BOTH sides (outside the cell and the cytoplasm); tails (filling) hide in the middle, away from water."},
+ /* --- Cell structure --- */
+ {t:"Cells: Organelles", q:"Which statement best explains the role of the nucleus?", a:["It stores nearly all the cell's DNA, including instructions for making proteins","It converts sunlight into usable energy","It breaks down worn-out organelles with enzymes","It forms the outer supporting layer of every cell"], why:"The nucleus is the control center: it holds the DNA. (Careful: in biology it's NOT the center of an atom!)"},
+ {t:"Cells: Organelles", q:"Which statement correctly compares rough ER and smooth ER?", a:["Rough ER has attached ribosomes; smooth ER lacks them","Smooth ER has ribosomes; rough ER does not","Both have ribosomes, but only smooth ER makes proteins","Rough ER makes lipids only; smooth ER makes proteins only"], why:"Rough = ribosomes (bumpy) → proteins. Smooth = no ribosomes → lipids (membrane parts)."},
+ {t:"Cells: Organelles", q:"A plant cell loses much of the water in its central vacuole. What is the most likely result?", a:["The cell becomes less rigid, contributing to wilting","The cell makes a second nucleus","The cell wall is immediately digested","The cell no longer needs a cell membrane"], why:"A full vacuole pushes against the cell wall and keeps the plant stiff. Less water = droopy, wilting plant."},
+ {t:"Cells: Organelles", q:"Why do plant cells need mitochondria as well as chloroplasts?", a:["Chloroplasts store sunlight energy in food; mitochondria convert food energy into usable compounds","Mitochondria capture sunlight when chloroplasts are inactive","Chloroplasts digest food, while mitochondria store water","Mitochondria replace the cell membrane at night"], why:"Chloroplasts MAKE the food (sugar). Mitochondria BREAK the food down into energy the cell can use. Plants need both."},
+ {t:"Cells: Organelles", q:"Which statement correctly compares typical plant and animal cells?", a:["Plant cells have a cell wall and cell membrane; animal cells have a membrane but no wall","Plant cells have a cell wall but no cell membrane","Both have cell walls, but only animal cells have membranes","Animal cells have chloroplasts; plant cells have mitochondria instead"], why:"EVERY cell has a membrane. Plants add a cell wall outside it."},
+ {t:"Cells: Organelles", q:"Why is the cell membrane described as a \"fluid mosaic\"?", a:["It contains different kinds of molecules, and many proteins can move among the lipids","It is a rigid sheet made entirely of protein","It is a layer of water around a solid cell wall","Its lipids stay fixed while all proteins stay outside it"], why:"Fluid = parts move around. Mosaic = made of many different pieces (lipids, proteins, carbs)."},
+ {t:"Cells: Organelles", q:"Which organelle converts chemical energy stored in food into compounds the cell can use?", a:["Mitochondrion","Chloroplast","Golgi apparatus","Vacuole"], why:"Mitochondria = the powerhouse."},
+ {t:"Cells: Organelles", q:"Which organelle captures energy from sunlight and converts it to chemical energy?", a:["Chloroplast","Mitochondrion","Ribosome","Lysosome"], why:"Chloroplasts do photosynthesis (plants and some other organisms)."},
+ {t:"Cells: Organelles", q:"Ribosomes are made of…", a:["RNA and protein","Lipids and sugar","DNA only","Cellulose"], why:"Ribosome = small structure of RNA + protein; the site of protein synthesis."},
+ {t:"Cells: Organelles", q:"Which organelle modifies, sorts and packages proteins from the ER?", a:["Golgi apparatus","Lysosome","Vacuole","Smooth ER"], why:"The Golgi is the post office: it packages proteins for storage or to ship out of the cell."},
+ {t:"Cells: Organelles", q:"Which organelle contains enzymes that break down large molecules and worn-out organelles?", a:["Lysosome","Vacuole","Golgi apparatus","Ribosome"], why:"Lysosomes are the cleanup crew. They break lipids, carbs and proteins into small molecules."},
+ {t:"Cells: Organelles", q:"Which internal membrane system is where lipid parts of the cell membrane are assembled?", a:["Endoplasmic reticulum","Golgi apparatus","Nucleus","Cytoskeleton"], why:"The ER (especially smooth ER) builds the lipids for the cell membrane."},
+ {t:"Cells: Organelles", q:"A network of protein filaments that gives the cell its shape and helps it move is the…", a:["Cytoskeleton","Cell wall","Lipid bilayer","Endoplasmic reticulum"], why:"Cytoskeleton = the cell's skeleton + tracks. Microtubules are part of it."},
+ {t:"Cells: Organelles", q:"In a eukaryotic cell, the cytoplasm is…", a:["Everything inside the cell outside the nucleus","Only the fluid inside the nucleus","The outer layer of the cell","The same thing as the cell wall"], why:"Eukaryote: cytoplasm = everything outside the nucleus. Prokaryote: cytoplasm = ALL the cell's contents (no nucleus)."},
+ {t:"Cells: Organelles", q:"Which organelle stores water, salts, proteins and carbohydrates?", a:["Vacuole","Lysosome","Ribosome","Mitochondrion"], why:"Vacuoles are storage sacs. Plants have one large central vacuole."},
+ {t:"Cells: Organelles", q:"Which is a strong supportive layer around the cell membrane in plant cells?", a:["Cell wall","Lipid bilayer","Cytoskeleton","Vacuole"], why:"Cell wall = outside the membrane, plants (also fungi and bacteria), support and protection."},
+ /* --- Cell basics --- */
+ {t:"Cells: Basics", q:"Which is NOT part of the cell theory?", a:["Cells can form from nonliving material","All living things are made of cells","Cells are the basic units of structure and function","New cells are produced from existing cells"], why:"Cell theory: 1) all living things are made of cells, 2) cells are the basic unit, 3) new cells come from existing cells."},
+ {t:"Cells: Basics", q:"An organism whose cells contain a nucleus is a…", a:["Eukaryote","Prokaryote","Virus","Bacterium"], why:"Eu = \"true\" nucleus. Plants, animals, fungi, protists."},
+ {t:"Cells: Basics", q:"A unicellular organism that lacks a nucleus is a…", a:["Prokaryote","Eukaryote","Tissue","Organelle"], why:"Pro = \"no\" nucleus. Bacteria are prokaryotes."},
+ {t:"Cells: Basics", q:"A specialized structure that performs an important job inside a cell is a(n)…", a:["Organelle","Organ","Tissue","Organ system"], why:"Organelle = \"little organ\" inside a cell (nucleus, mitochondria, etc.)."},
+ {t:"Cells: Basics", q:"What is the correct order from smallest to largest?", a:["Cell → tissue → organ → organ system","Tissue → cell → organ → organ system","Organ → tissue → cell → organ system","Cell → organ → tissue → organ system"], why:"Cells → tissues → organs → organ systems → organism."},
+ {t:"Cells: Basics", q:"A group of similar cells that perform a particular function is a(n)…", a:["Tissue","Organ","Organ system","Organelle"], why:"Example: muscle cells → muscle tissue."},
+ {t:"Cells: Basics", q:"A group of tissues working together to perform closely related functions is a(n)…", a:["Organ","Tissue","Organ system","Organelle"], why:"Example: the heart is an organ made of several tissues."},
+ {t:"Cells: Basics", q:"A specific protein on or in a cell whose shape fits a specific molecular messenger, like a hormone, is a…", a:["Receptor","Ribosome","Aquaporin","Lysosome"], why:"Receptor = lock; hormone = key. Only the right shape fits."},
+ {t:"Cells: Basics", q:"Homeostasis means…", a:["Keeping internal physical and chemical conditions relatively constant","Moving water across a membrane","Making proteins at the ribosome","Breaking down worn-out organelles"], why:"Example: your body keeping its temperature near 98.6°F."},
+ /* --- Transport (8.3) --- */
+ {t:"Cells: Transport", q:"A membrane is selectively permeable. What does this mean?", a:["It lets some substances pass while preventing others","It allows every substance to pass at the same rate","It prevents all substances from entering or leaving","It lets substances leave but never enter"], why:"The membrane is choosy: some things in, some things out."},
+ {t:"Cells: Transport", q:"Diffusion is the movement of particles from…", a:["High concentration to low concentration","Low concentration to high concentration","Inside the nucleus to the ribosome","Hypotonic to hypertonic only"], why:"Crowded → less crowded. No energy needed (passive)."},
+ {t:"Cells: Transport", q:"Molecules crossing the membrane through protein channels (still high → low, no energy) is called…", a:["Facilitated diffusion","Active transport","Osmotic pressure","Homeostasis"], why:"Facilitated = \"helped.\" Channel proteins help molecules through, but it's still passive."},
+ {t:"Cells: Transport", q:"Osmosis is…", a:["Diffusion of water through a selectively permeable membrane","Diffusion of sugar through a protein channel","Movement that always requires energy","Packaging proteins in the Golgi"], why:"Osmosis = WATER only."},
+ {t:"Cells: Transport", q:"What is an aquaporin?", a:["A water channel protein","A sugar-storing organelle","A type of lipid","An enzyme in lysosomes"], why:"Aqua = water, porin = pore. It lets water move through the membrane quickly."},
+ {t:"Cells: Transport", q:"A solution with MORE solute than the solution it's compared to is…", a:["Hypertonic","Hypotonic","Isotonic","Osmotic"], why:"HYPER = more (like hyper = extra). Hypertonic = more solute."},
+ {t:"Cells: Transport", q:"A solution with LESS solute than the solution it's compared to is…", a:["Hypotonic","Hypertonic","Isotonic","Permeable"], why:"HYPO = less (like hypo-thermia = too little heat). Hypotonic = less solute."},
+ {t:"Cells: Transport", q:"When two solutions have the same concentration, they are…", a:["Isotonic","Hypertonic","Hypotonic","Selectively permeable"], why:"ISO = same."},
+ {t:"Cells: Transport", q:"An animal cell is placed in a HYPERtonic (very salty) solution. What happens?", a:["Water leaves the cell and it shrinks","Water enters the cell and it swells","Nothing changes","The cell grows a cell wall"], why:"Water moves toward MORE solute. Outside is saltier, so water leaves and the cell shrivels."},
+ {t:"Cells: Transport", q:"An animal cell is placed in a HYPOtonic solution (like pure water). What happens?", a:["Water enters the cell and it swells (it may burst)","Water leaves the cell and it shrinks","Nothing changes","Salt rushes out until the cell dies"], why:"Inside the cell has more solute, so water rushes IN. Plant cells don't burst because the cell wall pushes back."},
+ {t:"Cells: Transport", q:"In osmosis, water moves toward the side with…", a:["More solute (lower water concentration)","Less solute","More water","The cell wall"], why:"Water follows the solute: it moves to dilute the saltier side."},
+ {t:"Cells: Transport", q:"The pressure that must be applied to prevent osmotic movement across a membrane is…", a:["Osmotic pressure","Homeostasis","Facilitated diffusion","Isotonic pressure"], why:"Osmotic pressure is why cells in fresh water can swell and burst."},
+ {t:"Cells: Transport", q:"The flexible double layer that makes up the cell membrane is the…", a:["Lipid bilayer","Cell wall","Cytoskeleton","Endoplasmic reticulum"], why:"Two layers of phospholipids, a barrier between the cell and its surroundings."}
 ];
 
-/* Flashcards: term → definition */
+/* Flashcards: term → definition (Ruby's 32 Ch. 8 vocab words; definitions cleaned up) */
 const CARDS = [
- ["Cell","The basic unit of structure and function in all living things"],
- ["Cell theory","1) All living things are made of cells 2) Cells are the basic unit of life 3) All cells come from existing cells"],
- ["Robert Hooke","Looked at cork (1665) and named \"cells\""],
- ["Anton van Leeuwenhoek","First to see living cells (\"animalcules\") with his microscope"],
- ["Schleiden / Schwann","Schleiden: all plants are made of cells. Schwann: all animals are made of cells"],
- ["Rudolf Virchow","All cells come from pre-existing cells"],
- ["Prokaryote","Cell with NO nucleus and no membrane-bound organelles (bacteria)"],
- ["Eukaryote","Cell WITH a nucleus and membrane-bound organelles (plants, animals, fungi, protists)"],
- ["Nucleus","Control center; holds DNA"],
- ["Nucleolus","Spot inside the nucleus that makes ribosomes"],
- ["Cell membrane","Thin, flexible boundary; controls what enters and leaves (selectively permeable)"],
- ["Cell wall","Rigid outer layer in plant cells (cellulose); support and shape"],
- ["Cytoplasm","Jelly-like fluid that holds the organelles"],
- ["Mitochondria","Powerhouse: releases energy from food (cellular respiration)"],
- ["Chloroplast","Plant organelle where photosynthesis happens; contains chlorophyll"],
- ["Ribosome","Makes proteins; found in ALL cells"],
- ["Endoplasmic reticulum (ER)","Transport highway. Rough ER has ribosomes; smooth ER makes lipids"],
- ["Golgi apparatus","Post office: modifies, packages and ships proteins"],
- ["Lysosome","Cleanup crew: digests waste and worn-out parts"],
- ["Vacuole","Storage of water, food and waste. Plants have one large central vacuole"],
- ["Cytoskeleton","Protein fibers that give shape and support and help movement"],
- ["Centrioles","Help animal cells divide"],
- ["Diffusion","Movement from high to low concentration; no energy needed"],
- ["Osmosis","Diffusion of water across a membrane"],
- ["Active transport","Moving materials low → high concentration; requires energy"],
- ["Passive transport","Movement that needs no energy (diffusion, osmosis)"],
- ["Levels of organization","Cell → tissue → organ → organ system → organism"],
- ["Total magnification","Eyepiece × objective (10x × 40x = 400x)"]
+ ["Cell","The basic unit of all forms of life"],
+ ["Cell theory","1) All living things are made of cells 2) Cells are the basic units of structure and function in living things 3) New cells are produced from existing cells"],
+ ["Cell membrane","Thin, flexible barrier that surrounds all cells; regulates what enters and leaves the cell"],
+ ["Nucleus","In a cell: the structure that contains the cell's DNA and controls the cell's activities"],
+ ["Eukaryote","Organism whose cells contain a nucleus"],
+ ["Prokaryote","Unicellular organism that lacks a nucleus"],
+ ["Cytoplasm","In eukaryotic cells, everything outside the nucleus; in prokaryotic cells, all of the cell's contents"],
+ ["Organelle","Specialized structure that performs an important function within a cell"],
+ ["Ribosome","Small structure made of RNA and protein in the cytoplasm; site of protein synthesis"],
+ ["Endoplasmic reticulum","Internal membrane system in eukaryotic cells where lipid parts of the cell membrane are assembled (rough ER has ribosomes; smooth ER doesn't)"],
+ ["Golgi apparatus","Modifies, sorts and packages proteins and other materials from the ER for storage or release outside the cell"],
+ ["Vacuole","Organelle that stores water, salts, proteins and carbohydrates"],
+ ["Lysosome","Organelle that breaks down lipids, carbohydrates and proteins into small molecules the cell can use"],
+ ["Cytoskeleton","Network of protein filaments that gives the cell its shape and internal organization and is involved in movement"],
+ ["Chloroplast","Organelle in plants and some other organisms that captures energy from sunlight and converts it to chemical energy"],
+ ["Mitochondrion","Converts chemical energy stored in food into compounds that are more convenient for the cell to use"],
+ ["Cell wall","Strong, supportive layer around the cell membrane in plant cells"],
+ ["Lipid bilayer","Flexible double layer that makes up the cell membrane and forms a barrier between the cell and its surroundings"],
+ ["Selectively permeable","Property of membranes that lets some substances pass across while others cannot"],
+ ["Homeostasis","Relatively constant internal physical and chemical conditions that organisms maintain"],
+ ["Diffusion","Particles moving from an area of high concentration to low concentration"],
+ ["Facilitated diffusion","Molecules crossing the membrane through protein channels (no energy needed)"],
+ ["Aquaporin","Water channel protein in a cell"],
+ ["Osmosis","Diffusion of water through a selectively permeable membrane"],
+ ["Isotonic","When two solutions have the same concentration of solutes"],
+ ["Hypertonic","Comparing two solutions: the one with MORE solutes"],
+ ["Hypotonic","Comparing two solutions: the one with FEWER solutes"],
+ ["Osmotic pressure","Pressure that must be applied to prevent osmotic movement across a selectively permeable membrane"],
+ ["Tissue","Group of similar cells that perform a particular function"],
+ ["Organ","Group of tissues that work together to perform closely related functions"],
+ ["Organ system","Group of organs that work together to perform specific tasks"],
+ ["Receptor","Specific protein on or in a cell whose shape fits a specific molecular messenger, like a hormone"]
 ];
+
+/* Auto-build "Vocabulary" questions: definition → pick the term */
+CARDS.forEach(([term,def],i)=>{
+  const others = CARDS.filter((_,j)=>j!==i).map(c=>c[0]);
+  for(let k=others.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[others[k],others[j]]=[others[j],others[k]];}
+  BANK.push({t:"Cells: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`});
+});
+
+/* ===== EVOLUTION (Ch. 17) + SCIENCE SKILLS ===== */
+BANK.push(
+ /* --- Ones she missed on the Unit 1 test / quizzes --- */
+ {t:"⭐ Ones I Missed Before", q:"According to Lamarck, a water bird repeatedly stretches its legs to reach food in deeper water. What would Lamarck predict?", a:["Its legs would become longer, and the acquired trait could be passed to offspring","Its body could not change in any way during its lifetime","Its leg length could change, but the change could never affect offspring","Its legs would become shorter because they were used often"], why:"Lamarck = \"use it and pass it on\" (inheritance of acquired characteristics). He was wrong, but that's what he predicted."},
+ {t:"⭐ Ones I Missed Before", q:"Why was Lamarck still important to the study of evolution even though his mechanism was wrong?", a:["He argued that species can change and tried to explain that change through natural processes","He discovered how genes are passed from parents to offspring","He showed that acquired traits are always inherited","He proved organisms always become more perfect"], why:"Lamarck got the HOW wrong, but he was one of the first to say species change, and to look for a natural explanation."},
+ {t:"⭐ Ones I Missed Before", q:"A farmer breeds only the cows that produce the most milk. After many generations, the herd makes more milk. What process is this?", a:["Artificial selection","Inheritance of acquired characteristics","Natural selection","Uniformitarianism"], why:"HUMANS choosing which animals breed = ARTIFICIAL selection. (Nature choosing = natural selection.)"},
+ {t:"⭐ Ones I Missed Before", q:"Scientists find homologous Hox genes in animals as different as fruit flies and humans. What does this suggest?", a:["These genes were inherited from ancient common ancestors","Body structure is unrelated to genes","Hox genes are found only in closely related species","Fruit flies and humans should have identical bodies"], why:"Same genes in very different animals = they were passed down from a shared ancestor long ago."},
+ {t:"⭐ Ones I Missed Before", q:"\"How well an organism can survive and reproduce in its environment\" is called…", a:["Fitness","Adaptation","Natural selection","Evolution"], why:"FITNESS = how well you survive AND reproduce. An ADAPTATION is the trait that helps; fitness is the score."},
+ {t:"⭐ Ones I Missed Before", q:"\"Heritable characteristics that increase an organism's ability to survive and reproduce\" are called…", a:["Adaptations","Fitness","Fossils","Vestigial structures"], why:"Adaptation = the helpful inherited TRAIT (thick fur, long beak)."},
+ {t:"⭐ Ones I Missed Before", q:"\"The process by which organisms most suited to their environment survive and reproduce most successfully\" is…", a:["Natural selection","Fitness","Artificial selection","Biogeography"], why:"Natural selection is the PROCESS. Fitness is how well one individual does."},
+ {t:"⭐ Ones I Missed Before", q:"On a phylogenetic tree, frogs branch off first, then lizards and humans split from each other later. Is the frog more closely related to the lizard or the human?", a:["Equally related to both: the frog's most recent common ancestor with lizards is the SAME one it shares with humans","More closely related to the lizard, because they look more alike","More closely related to the lizard, because they're closer together on the tree","More closely related to the human"], why:"Trace back to where the branches JOIN, not how close the pictures sit. Lizard and human split off together, so the frog joins both at the same node."},
+
+ /* --- Darwin & ideas that influenced him (17.1-17.2) --- */
+ {t:"Evolution: Darwin & His Influences", q:"What made Darwin's observations different from those of many earlier explorers?", a:["He asked questions and looked for new explanations for what he observed","He was the first European to see animals outside England","He collected more organisms than anyone before him","He already knew natural selection caused evolution"], why:"Darwin didn't just collect; he asked WHY."},
+ {t:"Evolution: Darwin & His Influences", q:"Darwin noticed three major patterns in the diversity of life. They were that species vary…", a:["Globally, locally, and over time","By size, color, and behavior","Among plants, animals, and fossils","Between land, water, and air"], why:"Global (different continents), local (nearby islands), over time (fossils)."},
+ {t:"Evolution: Darwin & His Influences", q:"Rheas (South America), ostriches (Africa), and emus (Australia) live in similar habitats but are different species. This is species varying…", a:["Globally","Locally","Over time","Seasonally"], why:"Different CONTINENTS = global."},
+ {t:"Evolution: Darwin & His Influences", q:"Tortoises on different Galápagos Islands had noticeably different shell shapes. This is an example of…", a:["Local variation","Global variation","Variation over time","Extinction"], why:"Nearby islands = local."},
+ {t:"Evolution: Darwin & His Influences", q:"Extinct glyptodont fossils resembled living armadillos in the same region. This helped Darwin recognize that species vary…", a:["Over time","Globally","Locally","Only on islands"], why:"FOSSILS vs. living animals = over time."},
+ {t:"Evolution: Darwin & His Influences", q:"Hutton saw that rock layers form slowly and mountains wear down slowly. What did this support?", a:["Earth must be extremely old","Mountains formed all at once","Earth's surface has never changed","Only volcanoes change Earth's surface"], why:"Slow processes + huge changes = LOTS of time. Earth is very old."},
+ {t:"Evolution: Darwin & His Influences", q:"A river slowly cuts a deeper channel today. How would Lyell use this to explain an ancient canyon?", a:["Ancient canyons were probably made by processes similar to those seen today","Natural laws must have been different in the past","Ancient landforms must have formed instantly","Ancient canyons couldn't have been formed by water"], why:"Lyell (uniformitarianism): the same processes we see today shaped Earth in the past."},
+ {t:"Evolution: Darwin & His Influences", q:"Darwin found fossils of marine animals high in mountains. Which explanation fits Hutton and Lyell's ideas?", a:["The rocks were once under the sea and were slowly lifted upward","The marine animals lived on mountaintops","The fossils climbed the mountains","The mountains have always been the same height"], why:"Slow geological change over a very long time lifts land up."},
+ {t:"Evolution: Darwin & His Influences", q:"A dog loses part of its tail in an accident and later has puppies with normal tails. Why is this a problem for Lamarck?", a:["A physical change acquired during life was not inherited by the offspring","It proves organisms never change","The tail should have grown longer from lack of use","The puppies should have been a different species"], why:"Changes you GET during life (injuries, muscles) are NOT passed on."},
+ {t:"Evolution: Darwin & His Influences", q:"A population produces more offspring than the environment can support. Based on Malthus, what happens?", a:["Not all individuals will survive and reproduce","Every offspring survives","Food automatically increases","The population stops reproducing"], why:"Malthus: more babies than resources → not everyone makes it."},
+ {t:"Evolution: Darwin & His Influences", q:"Why did Malthus's ideas about human population become important to Darwin?", a:["Darwin realized other organisms also produce more offspring than can survive","Darwin decided only humans compete","Darwin learned every organism has the same number of offspring","Darwin concluded resources never limit populations"], why:"Overproduction + limited resources = competition (the struggle for existence)."},
+ {t:"Evolution: Darwin & His Influences", q:"Two apple trees produce different-sized fruit. A farmer breeds from the ones with the largest fruit. What does NATURE provide here?", a:["Inherited variation in fruit size","The farmer's choice of which trees reproduce","A guarantee all apples will be identical","A trait acquired by picking apples"], why:"Nature supplies the VARIATION; the farmer does the SELECTING."},
+ {t:"Evolution: Darwin & His Influences", q:"Why did Alfred Russel Wallace's 1858 essay push Darwin to publish?", a:["Wallace had independently developed ideas very similar to Darwin's","Wallace proved Lamarck right","Wallace showed variation doesn't matter","Wallace found evolution never happened"], why:"Someone else had the same idea, so Darwin finally published (On the Origin of Species, 1859)."},
+
+ /* --- Natural selection (17.3) --- */
+ {t:"Evolution: Natural Selection", q:"Which situation contains all three conditions needed for natural selection?", a:["More offspring are born than can survive, inherited variation affects survival, and some individuals reproduce more than others","Every offspring survives, individuals are identical, and all reproduce equally","Individuals develop useful traits during life and resources are unlimited","Humans choose the parents and all offspring survive"], why:"1) Overproduction, 2) inherited variation, 3) differential survival and reproduction."},
+ {t:"Evolution: Natural Selection", q:"Two mice survive equally well, but Mouse A has six offspring and Mouse B has none. Which has higher fitness?", a:["Mouse A, because it survived AND produced more offspring","Mouse B, because it saved energy","They're equal because both survived","Fitness isn't related to reproduction"], why:"Fitness counts reproduction, not just survival."},
+ {t:"Evolution: Natural Selection", q:"What does \"survival of the fittest\" mean in Darwin's theory?", a:["Individuals well suited to their environment survive and reproduce more successfully","The physically strongest always survive","Organisms develop whatever traits they need","Every survivor has the same number of offspring"], why:"\"Fit\" = well-suited to the environment, NOT strongest."},
+ {t:"Evolution: Natural Selection", q:"Green and yellow grasshoppers live on green plants. Birds spot yellow ones more easily. What happens over many generations?", a:["Green grasshoppers become more common","Yellow grasshoppers turn green during their lifetimes","All grasshoppers immediately become the same color","Birds stop affecting the population"], why:"The birds are the SELECTIVE FORCE. Green ones survive and reproduce more."},
+ {t:"Evolution: Natural Selection", q:"Why does natural selection act only on inherited traits?", a:["Only inherited traits can be passed from parents to offspring","Inherited traits are always helpful","Inherited traits never vary","Only inherited traits change during a lifetime"], why:"If it can't be passed on, it can't change the next generation."},
+ {t:"Evolution: Natural Selection", q:"What is the main difference between natural selection and artificial selection?", a:["The environment influences fitness in natural selection; humans choose traits in artificial selection","Only natural selection uses inherited variation","Only natural selection changes populations","Natural selection takes one generation"], why:"Who's doing the choosing? Nature vs. people."},
+ {t:"Evolution: Natural Selection", q:"Why can a population change over generations even though individuals don't evolve during their lifetimes?", a:["Individuals with certain inherited traits leave more offspring, so those traits become more common","Every individual changes its genes when the environment changes","Organisms choose useful adaptations","All individuals reproduce equally"], why:"POPULATIONS evolve, not individuals."},
+ {t:"Evolution: Natural Selection", q:"A drought changes an environment so a once-useful beak type no longer helps. What does this show?", a:["A trait's usefulness depends on the environment","Adaptations are always useful","Natural selection moves toward one perfect form","Birds automatically grow new beaks"], why:"Change the environment and you change which traits are \"fit.\""},
+ {t:"Evolution: Natural Selection", q:"Darwin proposed that modern species descended from earlier species and changed over time. What did he call this?", a:["Descent with modification","Struggle for existence","Artificial selection","Inheritance of acquired characteristics"], why:"Descent (from ancestors) with modification (changes)."},
+ {t:"Evolution: Natural Selection", q:"Rabbits compete for limited food because more are born than food can support. Darwin called this…", a:["The struggle for existence","Common descent","Descent with modification","Artificial selection"], why:"Competition for limited resources."},
+ {t:"Evolution: Natural Selection", q:"How does Darwin's theory explain both the UNITY and DIVERSITY of life?", a:["Species are united by common ancestry but become diverse through natural selection and adaptation","Species are united because they're identical","Natural selection makes all organisms more alike","Organisms choose new traits"], why:"Unity = shared ancestors. Diversity = adapting to different environments."},
+
+ /* --- Evidence of evolution (17.4) --- */
+ {t:"Evolution: Evidence", q:"A bird's wing and a horse's front leg have the same basic bone pattern but different jobs. They are…", a:["Homologous structures","Analogous structures","Vestigial structures","Unrelated structures"], why:"HOMOlogous = same structure, same ancestor (different job)."},
+ {t:"Evolution: Evidence", q:"A bee wing and a bird wing both allow flight but have different structures and origins. They are…", a:["Analogous","Homologous","Vestigial","Identical"], why:"ANAlogous = same job, different origin. (Analogous = Also does the same job.)"},
+ {t:"Evolution: Evidence", q:"Modern whales have small pelvic bones that no longer help them move. These are…", a:["Vestigial structures, remnants from ancestors that used them","Proof whales still need legs","Proof whales aren't related to land mammals","Analogous structures"], why:"Vestigial = leftover, lost most or all of its original function."},
+ {t:"Evolution: Evidence", q:"Early embryos of different vertebrates develop in similar patterns. What does this suggest?", a:["The species share evolutionary ancestry","They live in identical environments","All vertebrates look identical as adults","Natural selection stops during development"], why:"Embryology evidence: similar development = common ancestry."},
+ {t:"Evolution: Evidence", q:"Nearly all organisms use the same genetic code in DNA and RNA. Why is this evidence for evolution?", a:["It suggests living things inherited the genetic code from common ancestors","All organisms have the exact same DNA","All organisms have the same traits","DNA changes whenever an organism needs something"], why:"Same code everywhere = inherited from a shared ancestor."},
+ {t:"Evolution: Evidence", q:"Why was radioactive dating important evidence for Darwin's theory?", a:["It showed Earth is old enough for evolution to occur over long periods","It proved fossils are young","It showed all species appeared at once","It showed natural selection is very fast"], why:"Evolution needs deep time, and radioactive dating proved Earth has it."},
+ {t:"Evolution: Evidence", q:"Ambulocetus could walk on land and swim in shallow water. Why is this fossil useful?", a:["It shows a mix of features connecting earlier land animals with later whales","It shows modern whales should walk","It proves the fossil record has no gaps","It proves every whale ancestor lived equally on land and water"], why:"Transitional fossil = in-between features."},
+ {t:"Evolution: Evidence", q:"Birds in Africa and Australia aren't closely related but both have long running legs in grasslands. Why?", a:["Similar environments can favor similar adaptations in distantly related species","They decided they needed long legs","They must share a recent ancestor","Different continents can't have similar selection"], why:"Same environment pressure → similar (analogous) solutions."},
+ {t:"Evolution: Evidence", q:"Peter and Rosemary Grant found lots of inherited variation in finch beak size. Why did that matter?", a:["Natural selection needs inherited variation to act on","Natural selection works only when individuals are identical","Variation proves the environment can't affect survival","Variation makes each bird change its beak"], why:"No variation = nothing to select."},
+ {t:"Evolution: Evidence", q:"During a drought, mostly large hard seeds remained and large-beaked finches survived more. After the drought, average beak size increased. Why?", a:["More large-beaked birds survived and reproduced, so large beaks became more common","Each finch grew a bigger beak","All finches survived equally","The finches stopped varying"], why:"Natural selection observed in real time!"},
+ {t:"Evolution: Evidence", q:"Darwin thought natural selection was too slow to observe. How did the Grants' finch research change that?", a:["They documented natural selection in wild populations over just a few years","They showed variation is unnecessary","They showed it only happens in fossils","They showed environment doesn't matter"], why:"Selection can be seen in a few years when the environment changes sharply."},
+ {t:"Evolution: Evidence", q:"In undisturbed rock layers, which layer is the oldest?", a:["The bottom layer","The top layer","The middle layer","They're all the same age"], why:"Layers stack up over time, so the bottom is oldest."},
+ {t:"Evolution: Evidence", q:"Why is having several different types of evidence (fossils, anatomy, DNA, etc.) for common ancestry especially important?", a:["Independent lines of evidence can support the same explanation","Scientists must pick one type and ignore others","Every type of evidence must be identical","None of them support evolution alone"], why:"When separate kinds of evidence agree, the explanation is much stronger."},
+
+ /* --- Science skills (Science Matters quiz) --- */
+ {t:"Science Skills", q:"Which statement best describes a scientific theory?", a:["A well-established explanation of events in the natural world","An idea that hasn't been tested","A personal opinion","A prediction that must become a law"], why:"Theory in science = BIG, well-tested explanation. Not a guess!"},
+ {t:"Science Skills", q:"Which is the BEST evidence that a new energy drink improves concentration?", a:["A controlled study finds people drinking it do better than a comparison group, and other researchers get similar results","Your friend says it helped","The company has hundreds of reviews","A famous athlete uses it"], why:"Controlled + repeated by others = strong evidence."},
+ {t:"Science Skills", q:"Which statement BEST describes confirmation bias?", a:["Looking for information that supports what you already believe while ignoring what challenges it","Refusing to believe anything online","Changing your opinion whenever someone disagrees","Trusting scientists"], why:"Only \"confirming\" what you already think."},
+ {t:"Science Skills", q:"Which response is MOST scientific when strong evidence contradicts your belief?", a:["Consider changing your belief if the evidence is strong enough","Look for a source that agrees with you","Assume the evidence is wrong","Wait until everyone agrees"], why:"Changing your mind with evidence is a strength."},
+ {t:"Science Skills", q:"Which is the BEST example of thinking skeptically?", a:["Asking what evidence supports a claim and what evidence might show it's wrong","Assuming every claim is false","Believing people you trust","Giving every explanation equal weight"], why:"Skeptical ≠ cynical. It means asking for evidence."},
+ {t:"Science Skills", q:"Why is predictability important to science?", a:["Nature behaves consistently enough that observations can be used to make and test predictions","Scientists need to know exactly what will happen every time","Scientific explanations never change","Science only studies the past"], why:"Patterns → predictions → tests."}
+);
+
+const EVO_CARDS = [
+ ["Evolution","The process by which modern organisms have descended from ancient organisms"],
+ ["Biogeography","Study of past and present distribution of organisms"],
+ ["Fitness","How well an organism can survive and reproduce in its environment"],
+ ["Artificial selection","Selective breeding of plants and animals by humans to promote desirable traits"],
+ ["Homologous structures","Structures that are similar in different species because they share a common ancestor"],
+ ["Fossil","Preserved remains or traces of ancient organisms"],
+ ["Vestigial structure","Structure inherited from ancestors that has lost much or all of its original function"],
+ ["Adaptation","Heritable characteristic that increases an organism's ability to survive and reproduce in its environment"],
+ ["Analogous structures","Body parts that share a common function, but not an evolutionary history"],
+ ["Natural selection","Process by which organisms most suited to their environment survive and reproduce most successfully"],
+ ["Descent with modification","Darwin's idea that species descended from earlier species and changed over time"],
+ ["Struggle for existence","Competition among members of a species for limited food, space and resources"],
+ ["Lamarck","Wrongly proposed that traits acquired during life (\"use and disuse\") are passed to offspring"],
+ ["Hutton & Lyell","Geologists: Earth is very old and shaped by slow processes still happening today"],
+ ["Malthus","Populations produce more offspring than resources can support, so not all survive"],
+ ["Wallace","Independently came up with natural selection; his 1858 essay pushed Darwin to publish"]
+];
+EVO_CARDS.forEach(([term,def],i)=>{
+  const others = EVO_CARDS.filter((_,j)=>j!==i).map(c=>c[0]).sort(()=>Math.random()-.5);
+  BANK.push({t:"Evolution: Vocabulary", q:`Which term matches: "${def}"`, a:[term,...others.slice(0,3)], why:`${term}: ${def}.`});
+});
 
 /* ===== helpers ===== */
 const $ = s => document.querySelector(s);
@@ -182,7 +289,7 @@ function quizHome(){
     <h2 style="margin:0 0 4px">Practice Quiz</h2>
     <p class="muted" style="margin:0">${BANK.length} questions in the bank. Answers shuffle every time.</p>
     <label for="topic">Topic</label>
-    <select id="topic"><option value="all">All topics</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
+    <select id="topic"><option value="all">Everything (all units)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
     <label for="len">How many questions?</label>
     <select id="len"><option value="10">10 (quick)</option><option value="20" selected>20</option><option value="999">All of them</option></select>
     <button class="btn" id="go">Start quiz</button>
@@ -190,8 +297,8 @@ function quizHome(){
   </div>`;
   $("#go").onclick=()=>{
     const t=$("#topic").value, n=+$("#len").value;
-    let pool = BANK.filter(b=>t==="all"||b.t===t);
-    startQuiz(shuffle(pool).slice(0,n), t==="all"?"All topics":t);
+    let pool = BANK.filter(b=>t==="all"||(t.startsWith("u:")?b.t.startsWith(t.slice(2)):b.t===t));
+    startQuiz(shuffle(pool).slice(0,n), $("#topic").selectedOptions[0].text);
   };
   $("#redo").onclick=()=>startQuiz(shuffle(BANK.filter(b=>store.missed.includes(b.q))),"Missed questions");
 }
@@ -255,15 +362,18 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-let F={deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
+const DECKS={"Cells":CARDS,"Evolution":EVO_CARDS};
+let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
-  const c=CARDS[F.deck[F.i]];
+  const D=DECKS[F.name]; const c=D[F.deck[F.i]];
   const front=F.reverse?c[1]:c[0], back=F.reverse?c[0]:c[1];
   app.innerHTML=`
+  <div class="row" style="margin-bottom:8px">${Object.keys(DECKS).map(k=>`<button class="btn ${k===F.name?"":"ghost"}" data-deck="${k}" style="margin-top:0">${k} (${DECKS[k].length})</button>`).join("")}</div>
   <div class="muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>Card ${F.i+1} of ${F.deck.length}</span><span>Tap card to flip</span></div>
   <div class="card flash ${F.back?"back":""}" id="fc"><div>${esc(F.back?back:front)}<small>${F.back?"answer":"tap to flip"}</small></div></div>
   <div class="row"><button class="btn ghost" id="prev">← Back</button><button class="btn" id="nxt">Next →</button></div>
   <div class="row"><button class="btn ghost" id="shuf">🔀 Shuffle</button><button class="btn ghost" id="rev">${F.reverse?"Show terms first":"Show definitions first"}</button></div>`;
+  document.querySelectorAll("[data-deck]").forEach(b=>b.onclick=()=>{F.name=b.dataset.deck;F.deck=DECKS[F.name].map((c,i)=>i);F.i=0;F.back=false;cardsView();});
   $("#fc").onclick=()=>{F.back=!F.back;cardsView();};
   $("#nxt").onclick=()=>{F.i=(F.i+1)%F.deck.length;F.back=false;cardsView();};
   $("#prev").onclick=()=>{F.i=(F.i-1+F.deck.length)%F.deck.length;F.back=false;cardsView();};
@@ -273,8 +383,27 @@ function cardsView(){
 
 /* ===== NOTES ===== */
 function notesView(){
-  app.innerHTML=`<div class="card">
-  <details open><summary>Cell Theory</summary>
+  app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🔬 Cells (Ch. 8)</h2>
+  <details open><summary>⚠️ Fix These in Your Notes</summary>
+   <p><b>Nucleus:</b> your vocab sheet says "center of an atom." That's the chemistry meaning! In biology the nucleus is the organelle that holds the cell's DNA and controls the cell.</p>
+   <p><b>Hypertonic vs. hypotonic got swapped:</b> HYPERtonic = MORE solute. HYPOtonic = LESS solute. (Hyper = extra, hypo = under.)</p>
+   <p><b>Isotonic:</b> two <i>solutions</i> (not membranes) with the same concentration.</p>
+   <p><b>Fitness vs. adaptation vs. natural selection</b> (missed on the Unit 1 test): adaptation = the helpful inherited trait; fitness = how well you survive AND reproduce; natural selection = the process.</p>
+   <p><b>Phylogenetic trees:</b> find where branches JOIN. Frogs split off before lizards and humans split, so a frog is equally related to both.</p></details>
+  <details><summary>Protein Export Route</summary>
+   <p>Ribosome on rough ER → transport vesicle → Golgi apparatus → secretory vesicle → out of the cell.</p>
+   <p class="muted">A cell that makes lots of protein has LOTS of rough ER.</p></details>
+  <details><summary>Endosymbiotic Theory &amp; Fluid Mosaic</summary>
+   <p><b>Endosymbiotic theory:</b> mitochondria and chloroplasts were once free-living prokaryotes. Evidence: they have their own DNA.</p>
+   <p><b>Fluid mosaic:</b> the membrane is made of many molecules (mosaic), and proteins move among the lipids (fluid).</p>
+   <p><b>Lipid bilayer:</b> water-loving heads face water on both sides; water-hating tails point inward toward each other.</p></details>
+  <details><summary>Osmosis Cheat Sheet</summary>
+   <p>Water moves toward MORE solute.</p>
+   <table><tr><th>Cell placed in…</th><th>Water moves</th><th>Animal cell</th></tr>
+   <tr><td>Hypertonic (salty)</td><td>OUT</td><td>Shrinks</td></tr>
+   <tr><td>Hypotonic (pure water)</td><td>IN</td><td>Swells / may burst</td></tr>
+   <tr><td>Isotonic</td><td>Equal both ways</td><td>Stays the same</td></tr></table></details>
+  <details><summary>Cell Theory</summary>
    <ol><li>All living things are made of one or more cells.</li><li>The cell is the basic unit of structure and function.</li><li>All cells come from pre-existing cells.</li></ol>
    <p><b>Scientists:</b> Hooke (named cells, cork) · Leeuwenhoek (first living cells) · Schleiden (plants) · Schwann (animals) · Virchow (cells from cells).</p></details>
   <details><summary>Prokaryotic vs. Eukaryotic</summary>
@@ -299,6 +428,33 @@ function notesView(){
   <details><summary>Levels of Organization</summary>
    <p>Cell → Tissue → Organ → Organ System → Organism</p>
    <p class="muted">Example: muscle cell → muscle tissue → heart → circulatory system → you.</p></details>
+  </div>
+  <div class="card"><h2 style="margin:0 0 6px">🐢 Evolution (Ch. 17)</h2>
+  <details><summary>People to Know</summary>
+   <table><tr><td><b>Darwin</b></td><td>Voyage on HMS Beagle; asked WHY; theory of evolution by natural selection</td></tr>
+   <tr><td><b>Hutton &amp; Lyell</b></td><td>Earth is very old; slow processes we see today shaped it (Lyell = uniformitarianism)</td></tr>
+   <tr><td><b>Lamarck</b></td><td>WRONG mechanism (acquired traits are inherited) but said species change</td></tr>
+   <tr><td><b>Malthus</b></td><td>More offspring than resources → not all survive</td></tr>
+   <tr><td><b>Wallace</b></td><td>Same idea as Darwin; his 1858 essay pushed Darwin to publish</td></tr>
+   <tr><td><b>Peter &amp; Rosemary Grant</b></td><td>Watched natural selection happen in Galápagos finches in a few years</td></tr></table></details>
+  <details><summary>Darwin's 3 Patterns</summary>
+   <p><b>Globally:</b> similar habitats on different continents have different but similar species (rheas, ostriches, emus).</p>
+   <p><b>Locally:</b> nearby habitats have different but related species (Galápagos tortoises, finches).</p>
+   <p><b>Over time:</b> fossils resemble living species in the same area (glyptodonts → armadillos).</p></details>
+  <details><summary>Natural Selection: 3 Conditions</summary>
+   <ol><li>More offspring than can survive (struggle for existence)</li><li>Inherited variation</li><li>Some individuals survive and reproduce more (differential reproductive success)</li></ol>
+   <p>Populations evolve, not individuals. Traits gained during life (injuries, muscles) are NOT inherited.</p>
+   <p><b>Natural vs. artificial:</b> nature chooses vs. humans choose.</p></details>
+  <details><summary>Evidence for Evolution</summary>
+   <p><b>Fossils:</b> transitional forms (Ambulocetus, land mammals → whales). Bottom rock layer = oldest.</p>
+   <p><b>Homologous</b> = same structure, common ancestor (bird wing and horse leg). <b>Analogous</b> = same job, different origin (bee wing and bird wing). <b>Vestigial</b> = leftover (whale pelvis).</p>
+   <p><b>Embryology:</b> similar early development = shared ancestry.</p>
+   <p><b>Molecular:</b> same genetic code, Hox genes in flies and humans → common ancestors.</p>
+   <p><b>Biogeography:</b> where organisms live and lived.</p>
+   <p><b>Radioactive dating:</b> Earth is old enough for evolution.</p></details>
+  </div>
+  <div class="card"><h2 style="margin:0 0 6px">🧪 Science Skills</h2>
+   <p><b>Theory</b> = well-tested explanation (not a guess). <b>Skeptical</b> = ask for evidence. <b>Confirmation bias</b> = only accepting what agrees with you. Best evidence = controlled study, repeated by others. Changing your mind with evidence is a strength.</p>
   </div>`;
 }
 
