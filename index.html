@@ -323,7 +323,7 @@ const ROOTS = [
 
 const ROOT_CARDS = ROOTS.map(r=>[r[0],`${r[1]} (${r[2]}): ${r[3]}`]);
 ROOTS.forEach(([root,mean,orig,ex,sent,word,alts])=>{
-  BANK.push({s:"eng",t:"Roots: Meanings",q:`What does the root "${root}" mean?`,a:[mean,...shuffle(ROOTS.filter(r=>r[1]!==mean).map(r=>r[1])).slice(0,3)],why:`${root} = ${mean} (${orig}). Examples: ${ex}.`,term:root,def:`Which root means "${mean}"? (${orig})`});
+  BANK.push({s:"eng",t:"Roots: Meanings",q:`What does the root "${root}" mean?`,a:[mean,...shuffle([...new Set(ROOTS.filter(r=>r[1]!==mean).map(r=>r[1]))]).slice(0,3)],why:`${root} = ${mean} (${orig}). Examples: ${ex}.`,term:root,def:`Which root means "${mean}"? (${orig})`});
   BANK.push({s:"eng",t:"Roots: Practice Sentences",q:sent,a:[word,...alts],alts,why:`${word} has the root "${root}" = ${mean}.`,term:word,def:sent+`  (root: ${root} = ${mean})`});
 });
 
