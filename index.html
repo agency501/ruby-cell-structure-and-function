@@ -467,6 +467,351 @@ const ENG_RULES = [
  ["Myself","Only when \"I\" is already in the sentence"]
 ];
 
+/* ===== ENGLISH: The Great Gatsby unit + Ch. 1 test misses (built from Ruby's notes) ===== */
+const EM="⭐ Ones I Missed Before";
+EG(EM,"Neither of my sisters ___ spicy food.","likes",["like"],"Cross out \"of my sisters.\" NEITHER is the subject, and it's always singular → likes. (You missed this one on the Ch. 1 test!)");
+EG(EM,"Neither of the doors ___ locked.","is",["are","were","have been"],"NEITHER = singular, no matter what's in the \"of\" phrase.");
+EG(EM,"Either of the answers ___ correct.","is",["are"],"EITHER and NEITHER are both singular.");
+
+/* Extra Ch. 1 practice in the style of her test */
+EG(C1,"Find the subject: \"The keys to the old truck are in the drawer.\"","keys",["truck","drawer","are"],"Cross out \"to the old truck.\" Keys are in the drawer.");
+EG(C1,"Find the subject: \"A pile of leaves covers the sidewalk.\"","pile",["leaves","sidewalk","covers"],"Cross out \"of leaves.\" The PILE covers it → singular verb covers.");
+EG(C1,"The cost of the new phones ___ too high.","seems",["seem"],"Subject = COST (singular).");
+EG(C1,"Few of the answers ___ wrong.","were",["was"],"FEW is always plural.");
+EG(C1,"All of the money ___ been spent.","has",["have"],"ALL + money (singular) → has.");
+EG(C1,"The dishes in the sink ___ washing.","need",["needs"],"Subject = DISHES (plural).");
+EG(C1,"Everybody on the team ___ a trophy.","wants",["want"],"EVERYBODY = singular.");
+EG(C1,"Last night, each of the players ___ tired.","was",["were"],"EACH = singular → was.");
+EG(C1,"Which sentence is correct?","Some of the milk has spilled.",["Some of the milk have spilled.","Some of the milk were spilled.","Some of the milk are spilled."],"SOME + milk (singular) → has.");
+
+/* --- F. Scott Fitzgerald's life --- */
+const GF="Gatsby: Fitzgerald's Life";
+EG(GF,"F. Scott Fitzgerald was born in 1896 in…","St. Paul, Minnesota",["Montgomery, Alabama","New York City","Louisville, Kentucky"],"Born September 24, 1896, St. Paul, MN. Like Nick, he's from the Midwest.");
+EG(GF,"Which university did Fitzgerald attend?","Princeton",["Yale","Harvard","Oxford"],"He started at Princeton but left to join the army.");
+EG(GF,"Where was Fitzgerald stationed in the army?","Camp Sheridan, near Montgomery, Alabama",["Camp Sheridan, near Chicago","Paris, France","Long Island, New York"],"That's where he met Zelda.");
+EG(GF,"Why did Fitzgerald hurry to write his first novel, The Romantic Egotist?","He expected to die in the war",["He needed money for his wedding","Zelda asked him to","He was failing at Princeton"],"He thought he'd die in WWI, so he rushed it to Scribner's. It was rejected, but they wanted revisions.");
+EG(GF,"Which publisher did Fitzgerald send his novels to?","Scribner's",["Penguin","Random House","Harper's"],"Scribner's rejected his first try, then accepted This Side of Paradise.");
+EG(GF,"Scott and Zelda met in 1918 at…","a country club dance in Montgomery",["a party in New York City","Princeton University","a café in Paris"],"Zelda \"kept several suitors on a string.\"");
+EG(GF,"After WWI ended in 1919, what job did Scott take in New York City?","Advertising",["Newspaper reporter","Film writer","Banker"],"He was penniless and unpublished, so Zelda first turned down his proposal.");
+EG(GF,"Why did Zelda finally accept Scott's proposal?","This Side of Paradise was accepted by Scribner's",["He got a job in Hollywood","He returned from the war a hero","He inherited money"],"Once he had success (and money), she said yes.");
+EG(GF,"In 1920, Scott and Zelda…","married, and his first novel was published",["moved to Hollywood","had their daughter Scottie","published The Great Gatsby"],"They became celebrities and symbols of the Roaring '20s.");
+EG(GF,"Fitzgerald invented which term for the 1920s?","The Jazz Age",["The Lost Generation","The Roaring Twenties","The Gilded Age"],"Careful: Gertrude Stein coined \"Lost Generation.\" Fitzgerald coined \"Jazz Age.\"");
+EG(GF,"Fitzgerald wrote short stories about young, modern women called…","flappers",["suffragettes","debutantes","socialites"],"Like his wife, Zelda.");
+EG(GF,"Where did Fitzgerald get the idea for Gatsby?","Living on Long Island (Great Neck), New York",["Living in Paris","Living in Hollywood","Living in Montgomery"],"Great Neck became \"West Egg\" in the novel. (Your notes say \"Europe\" here, so fix it!)");
+EG(GF,"Why did the Fitzgeralds move to France (Europe)?","Cheaper living; Scott wrote Gatsby there",["To escape Prohibition","For Zelda's ballet career","Scott was stationed there"],"They moved to the French Riviera, where he finished Gatsby.");
+EG(GF,"Scott and Zelda's daughter, born in 1921, was named…","Scottie",["Daisy","Jordan","Frances Zelda Sr."],"Her full name was Frances \"Scottie\" Fitzgerald.");
+EG(GF,"When was The Great Gatsby published, and how did it do at first?","1925; not very successful",["1925; an instant bestseller","1920; very successful","1940; not very successful"],"It didn't become a \"classic\" until the 1940s–60s.");
+EG(GF,"By the late 1930s, Fitzgerald was living in…","Hollywood, as a film writer",["Paris, as a journalist","St. Paul, with his parents","Cuba, with Zelda"],"He worked away from his family.");
+EG(GF,"How and when did Fitzgerald die?","Heart attack in 1940, age 44",["Hospital fire in 1948","Car accident in 1939","Heart attack in 1925"],"The hospital fire (1948) is how ZELDA died.");
+
+/* --- The 1920s --- */
+const G20="Gatsby: The 1920s";
+EG(G20,"What ended in 1918?","World War I",["Prohibition","The Spanish flu","The Great Depression"],"WWI = the Great War.");
+EG(G20,"The Eighteenth Amendment (1919) started…","Prohibition (alcohol became illegal)",["Women's right to vote","Immigration quotas","The income tax"],"18th = Prohibition. 21st (1933) = repealed it.");
+EG(G20,"The Nineteenth Amendment (1920) gave…","women the right to vote",["citizens the right to drink","immigrants citizenship","workers an 8-hour day"],"19th = women's suffrage.");
+EG(G20,"The Twenty-first Amendment (1933)…","repealed the 18th Amendment (ended Prohibition)",["gave women the vote","started Prohibition","ended immigration quotas"],"21st cancels the 18th.");
+EG(G20,"In 1921 the U.S. set its first immigration quotas. Xenophobia means…","fear or dislike of foreigners",["love of travel","fear of small spaces","pride in your country"],"Xeno = foreign/stranger (Greek), phob = fear. Roots!");
+EG(G20,"In 1923 President ___ died, and ___ took over.","Harding; Coolidge",["Coolidge; Hoover","Wilson; Harding","Hoover; Roosevelt"],"Harding → Coolidge (1923) → Hoover (1929).");
+EG(G20,"Which 1927 film was the first big \"talkie\" (movie with sound)?","The Jazz Singer",["Steamboat Willie","The Love Nest","Gone with the Wind"],"1927 Jazz Singer; 1928 Steamboat Willie (Mickey Mouse).");
+EG(G20,"Steamboat Willie (1928) introduced…","Mickey Mouse",["sound in movies","color film","Charlie Chaplin"],"Disney's famous cartoon.");
+EG(G20,"What happened in 1929?","Hoover became president and the stock market crashed",["Prohibition ended","WWI ended","The Great Gatsby was published"],"The crash began the Great Depression, which hurt authors' income too.");
+EG(G20,"The \"Lost Generation\" was…","the group that came of age during/after WWI, including 1920s writers like Hemingway",["immigrants who arrived in 1921","soldiers missing after WWI","the children of flappers"],"They felt disillusioned; many lived in Paris.");
+EG(G20,"Who coined the phrase \"Lost Generation\"?","Gertrude Stein",["F. Scott Fitzgerald","Ernest Hemingway","Zelda Fitzgerald"],"Stein said it; Hemingway made it famous.");
+EG(G20,"Lost Generation novels often focused on…","society's flaws and a loss of morals",["happy endings and heroes","farm life","science fiction"],"Gatsby criticizes the wealthy and the American Dream.");
+
+/* --- Literary terms --- */
+const GL="Gatsby: Literary Terms";
+const LIT=[
+ ["Novel","An extended fictional narrative in prose, with setting, character, theme, point of view, and tone"],
+ ["Epigraph","A short quotation or saying at the beginning of a book or chapter, meant to suggest its theme"],
+ ["First-person point of view","The narrator is a character in the story and uses \"I\" (Nick narrates Gatsby)"],
+ ["Second-person point of view","The story speaks to the reader as \"you\""],
+ ["Third-person point of view","An outside narrator tells the story using \"he,\" \"she,\" \"they\""],
+ ["Framed narrative","A story within a story"],
+ ["Protagonist","The main character, who goes through a conflict"],
+ ["Antagonist","The character or force that opposes the main character"],
+ ["Direct characterization","The author tells the reader exactly what a character is like"],
+ ["Indirect characterization","The author shows what a character is like through speech, thoughts, actions, looks, and how others react"],
+ ["Exposition","Beginning of the plot: introduces characters and setting"],
+ ["Inciting incident","The event that starts the main conflict"],
+ ["Rising action","Events that build tension toward the climax"],
+ ["Climax","The turning point: the moment of highest tension"],
+ ["Falling action","Events after the climax that wind the story down"],
+ ["Resolution (denouement)","The ending, where loose ends are tied up"],
+ ["Imagery","Language that appeals to the five senses"],
+ ["Irony","When the opposite of what's expected happens or is said"],
+ ["Verbal irony","Saying the opposite of what you mean (sarcasm)"],
+ ["Situational irony","Something happens that's the opposite of what was expected"],
+ ["Dramatic irony","The reader knows something a character doesn't"],
+ ["Metaphor","Comparing two unlike things WITHOUT using like or as"],
+ ["Simile","Comparing two unlike things USING like or as"],
+ ["Tone","The author's attitude, shown through word choice"],
+ ["Setting","Where and when a story takes place (Gatsby: summer 1922, Long Island and New York City)"],
+ ["Symbol","An object, person, or place that stands for a bigger idea"]
+];
+EG(GL,"What point of view is The Great Gatsby told in?","First person, narrated by Nick Carraway",["Third person, narrated by an outside voice","First person, narrated by Gatsby","Second person"],"Nick says \"I\". He's a character telling the story.");
+EG(GL,"\"Gatsby smiled understandingly — much more than understandingly.\" This shows Gatsby through his actions and looks. This is…","Indirect characterization",["Direct characterization","An epigraph","Dramatic irony"],"SHOWING (actions, looks, speech) = indirect. TELLING (\"he was kind\") = direct.");
+EG(GL,"\"Tom was a cruel, arrogant man.\" This is…","Direct characterization",["Indirect characterization","A metaphor","Imagery"],"The narrator TELLS you exactly what he's like.");
+EG(GL,"\"The car was a rocket flying down the road.\" This is a…","Metaphor",["Simile","Onomatopoeia","Epigraph"],"No \"like\" or \"as\" = metaphor.");
+EG(GL,"\"Her voice was like music.\" This is a…","Simile",["Metaphor","Symbol","Tone"],"Uses LIKE = simile.");
+EG(GL,"A firefighter's house burns down. This is…","Situational irony",["Verbal irony","Dramatic irony","Foreshadowing"],"The opposite of what you'd expect happens.");
+EG(GL,"During a thunderstorm, someone says, \"Lovely weather we're having!\" This is…","Verbal irony",["Situational irony","Dramatic irony","Imagery"],"Saying the opposite of what you mean.");
+EG(GL,"The reader knows Daisy was driving the car that killed Myrtle, but George Wilson thinks it was Gatsby. This is…","Dramatic irony",["Verbal irony","Situational irony","Direct characterization"],"WE know something a character doesn't.");
+EG(GL,"\"The salty air, the warm sand, and the roar of the waves\" is an example of…","Imagery",["Irony","Epigraph","Tone"],"Appeals to the senses (taste/smell, touch, sound).");
+EG(GL,"Put the plot elements in order:","Exposition → rising action → climax → falling action → resolution",["Rising action → exposition → climax → resolution → falling action","Exposition → climax → rising action → falling action → resolution","Climax → exposition → rising action → resolution → falling action"],"Up the mountain to the climax, then down to the resolution.");
+EG(GL,"The protagonist of a story is…","the main character who goes through a conflict",["the character who opposes the main character","the narrator, always","the villain"],"Antagonist = the opposing character or force.");
+
+/* --- Plot & chapters --- */
+const GP="Gatsby: Plot & Chapters";
+const CH=[
+ ["Chapter 1","Nick (the narrator) moves to West Egg, next door to Gatsby, and visits Tom and Daisy in East Egg; he first sees Gatsby reaching toward the green light."],
+ ["Chapter 2","Tom takes Nick through the valley of ashes to meet his mistress, Myrtle; they party at an apartment in New York, and Tom breaks Myrtle's nose."],
+ ["Chapter 3","Nick goes to one of Gatsby's huge parties and finally meets Gatsby."],
+ ["Chapter 4","Gatsby tells Nick (partly false) stories about his past and introduces Meyer Wolfsheim; Jordan reveals Gatsby loved Daisy years ago."],
+ ["Chapter 5","Gatsby and Daisy reunite at Nick's house for tea and realize they still love each other."],
+ ["Chapter 6","Gatsby's real past (James Gatz, Dan Cody) is revealed; Tom and Daisy come to a party, and Daisy doesn't enjoy it."],
+ ["Chapter 7","Tom and Gatsby fight at the Plaza Hotel; driving Gatsby's yellow car home, Daisy hits and kills Myrtle."],
+ ["Chapter 8","Gatsby waits for Daisy's call; George Wilson shoots Gatsby in his pool, then kills himself."],
+ ["Chapter 9","Nick arranges Gatsby's funeral, and almost no one comes; Nick moves back to the Midwest."]
+];
+CH.forEach(([c,s],i)=>EG(GP,`Which chapter is this? "${s}"`,c,shuffle(CH.filter(x=>x[0]!==c).map(x=>x[0])).slice(0,3),`${c}: ${s}`));
+EG(GP,"Who is Nick Carraway?","The narrator of the story (not the author)",["The author of the novel","Daisy's husband","Gatsby's father"],"Fitzgerald is the author. Nick narrates. (Your Ch. 1 summary called Nick the author, so fix it!)");
+EG(GP,"Who was actually driving the car that killed Myrtle?","Daisy",["Gatsby","Tom","Nick"],"Gatsby let everyone believe it was him, to protect Daisy.");
+EG(GP,"Who kills Gatsby?","George Wilson",["Tom Buchanan","Meyer Wolfsheim","Daisy"],"Tom told George the yellow car was Gatsby's.");
+EG(GP,"What happens at Gatsby's funeral?","Almost no one comes",["Hundreds of party guests attend","Daisy gives a speech","Tom apologizes"],"Only Nick, Gatsby's father, Owl Eyes, and a few servants.");
+
+/* --- Characters --- */
+const GC="Gatsby: Characters";
+const CHARS=[
+ ["Jay Gatsby","Mysterious millionaire from North Dakota (born James Gatz) who lives in West Egg; a dreamer in love with Daisy; killed by George Wilson"],
+ ["Nick Carraway","The narrator; from Minnesota (Midwest), lives in West Egg; Daisy's cousin; dates Jordan; \"inclined to reserve all judgments\""],
+ ["Tom Buchanan","Daisy's rich, rude, aggressive husband from Chicago; former football star; lives in East Egg; Myrtle's lover"],
+ ["Daisy Buchanan","Charming, careless woman from Louisville, Kentucky; married to Tom; Gatsby's lost love; kills Myrtle with the car"],
+ ["Jordan Baker","Daisy's friend from Louisville; dishonest professional golfer; a \"new woman\"; dates Nick"],
+ ["Myrtle Wilson","Tom's mistress; married to George; loud and unrefined; killed by the yellow car Daisy was driving"],
+ ["George Wilson","Myrtle's husband; spiritless, weak mechanic in the valley of ashes; kills Gatsby, then himself"],
+ ["Dan Cody","Rich yacht owner and Gatsby's mentor; left Gatsby money, but his mistress (Ella Kaye) took it"],
+ ["Ewing Klipspringer","Man who plays piano at Gatsby's house and stays there so often he's called \"the boarder\""],
+ ["Michaelis","Owns the coffee shop next to Wilson's garage; witness to Myrtle's death"],
+ ["Owl Eyes","Drunk man in Gatsby's library amazed the books are real; one of the only people at Gatsby's funeral"],
+ ["Meyer Wolfsheim","Gatsby's gangster business partner who fixed the 1919 World Series; based on a real person"],
+ ["Catherine","Myrtle's sister, with reddish hair; at the apartment party"],
+ ["Henry C. Gatz","Gatsby's father; proud of his son; comes to the funeral"]
+];
+CHARS.forEach(([n,d])=>BANK.push({s:"eng",t:GC,q:`Who is this? "${d}"`,a:[n,...shuffle(CHARS.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+EG(GC,"Who says, \"I hope she'll be a fool — that's the best thing a girl can be in this world, a beautiful little fool\"?","Daisy, about her daughter",["Jordan, about Daisy","Myrtle, about herself","Tom, about Daisy"],"It shows how Daisy sees women's choices in her world.");
+EG(GC,"Who says, \"God sees everything,\" while looking at the billboard eyes?","George Wilson",["Nick Carraway","Michaelis","Owl Eyes"],"He treats Dr. T. J. Eckleburg's eyes like the eyes of God.");
+EG(GC,"Which character is described as \"inclined to reserve all judgments\"?","Nick Carraway",["Jay Gatsby","Tom Buchanan","Jordan Baker"],"Nick says this about himself on the very first page.");
+EG(GC,"Gatsby bought his house so that…","Daisy's house would be right across the bay",["he could throw parties for Tom","it was near Wolfsheim","Nick could live next door"],"The green light at the end of Daisy's dock is visible from his lawn.");
+
+/* --- Places & symbols --- */
+const GS="Gatsby: Places & Symbols";
+const PLACES=[
+ ["West Egg","New money (newly rich, less social standing); where Nick and Gatsby live"],
+ ["East Egg","Old money (inherited wealth); where Tom and Daisy live"],
+ ["Valley of Ashes","Desolate, poor industrial wasteland between West Egg and New York City"],
+ ["Eyes of Doctor T. J. Eckleburg","Faded billboard eyes over the valley of ashes, like the eyes of God watching"],
+ ["Green light","Light at the end of Daisy's dock; Gatsby's hopes and dreams (the most important symbol)"],
+ ["Yellow car","Gatsby's flashy car showing new wealth; the \"death car\" that kills Myrtle"],
+ ["Tuolomee","Dan Cody's yacht, where young James Gatz starts his new life as Jay Gatsby"],
+ ["Hopalong Cassidy","Childhood cowboy book where young Gatsby wrote his schedule for self-improvement"],
+ ["The Love Nest","1920 song Klipspringer plays on Gatsby's piano"],
+ ["Queensboro Bridge","View of New York City as a symbol of new beginnings and possibilities"]
+];
+PLACES.forEach(([n,d])=>BANK.push({s:"eng",t:GS,q:`What is this? "${d}"`,a:[n,...shuffle(PLACES.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+EG(GS,"What is the Tuolomee?","Dan Cody's yacht",["The billboard with the giant eyes","Gatsby's yellow car","Tom's polo horse"],"Your notes mix this up! The billboard eyes are Dr. T. J. Eckleburg's.");
+EG(GS,"The difference between West Egg and East Egg is…","new money vs. old money",["rich vs. poor","city vs. country","North vs. South"],"Both are rich. East Egg's money is inherited; West Egg's is newly earned.");
+EG(GS,"The green light mostly symbolizes…","Gatsby's hopes and dreams (Daisy and the American Dream)",["money","danger","jealousy"],"Gatsby reaches toward it in Chapter 1.");
+
+const GATSBY_CARDS=[...CHARS,...PLACES,...LIT];
+LIT.forEach(([n,d])=>BANK.push({s:"eng",t:GL,q:`Which term is this? "${d}"`,a:[n,...shuffle(LIT.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+
+/* ===== ENGLISH: Poetry packet terms, meter, stanzas; class roots vocab; extra Gatsby test notes ===== */
+/* [term, definition, example or ""] */
+const POETRY={
+"Poetry: Structure":[
+ ["Rhyme","Repetition of the same or similar sounds, usually at the ends of lines","\"The cat in the hat / sat down on the mat.\""],
+ ["Perfect rhyme","Words whose ending vowel AND consonant sounds match exactly","night / light / bright"],
+ ["Imperfect rhyme (slant rhyme)","Words with similar but not identical sounds","soul / all; worm / swarm"],
+ ["Eye rhyme","Words that look like they should rhyme but sound different","love / move; cough / through"],
+ ["End-stopped line","A line that ends with punctuation, so the thought pauses or finishes at the line break","\"I wandered lonely as a cloud.\""],
+ ["Enjambment","A sentence or phrase that runs past the end of a line onto the next line with no punctuation","\"I think that I shall never see / A poem lovely as a tree.\""],
+ ["Caesura","A pause in the middle of a line, often marked by a comma, period, or dash","\"To err is human; to forgive, divine.\""],
+ ["Typography","How a poem looks on the page: spacing, line length, capital letters, fonts, or shape","a poem about a tree shaped like a tree"],
+ ["Asyndeton","Leaving out the conjunctions (and, or) between a list of words or phrases","\"I came, I saw, I conquered.\""],
+ ["Polysyndeton","Using many conjunctions in a row, on purpose","\"We ran and laughed and sang and danced.\""],
+ ["Shift","A change in a poem's tone, speaker, time, subject, or attitude","a poem moves from happy memories to grief"],
+ ["Volta","The \"turn\": the point where a poem (especially a sonnet) changes its argument or thought","often signaled by \"but\" or \"yet\" near the end of a sonnet"],
+ ["Sentence structures & types","Simple, compound, complex, compound-complex; declarative, interrogative (question), imperative (command), exclamatory","\"Stop!\" (imperative/exclamatory)"],
+ ["Syntax","The order and arrangement of words in a sentence","subject → verb → object: \"The dog chased the ball.\""],
+ ["Altered syntax (inversion)","Changing the normal word order for emphasis, rhythm, or rhyme","\"Whose woods these are I think I know.\""],
+ ["Stanza","A group of lines in a poem; basically a paragraph in poetry","a 4-line stanza is a quatrain"],
+ ["Meter","The pattern of stressed and unstressed syllables in a line (type of foot + number of feet)","iambic pentameter"],
+ ["Blank verse","Unrhymed iambic pentameter","much of Shakespeare's plays"],
+ ["Free verse","Poetry with no regular rhyme scheme or meter","most modern poems"],
+ ["Point of view","The perspective of the speaker: 1st (I), 2nd (you), or 3rd (he/she/they)","\"I\" in a poem = first person"],
+ ["Structure","The overall form and organization of a poem: lines, stanzas, rhyme scheme, and meter","a sonnet: 14 lines in iambic pentameter"],
+ ["Rhyme scheme","The pattern of rhymes at the ends of lines, labeled with letters (ABAB, AABB)","day / night / play / light = ABAB"]
+],
+"Poetry: Figurative Language":[
+ ["Symbol","An object, person, or place that stands for a bigger idea","a dove = peace; the green light = Gatsby's dream"],
+ ["Simile","A comparison of two unlike things using LIKE or AS","\"Her smile was as bright as the sun.\""],
+ ["Metaphor","A comparison of two unlike things WITHOUT like or as","\"Time is a thief.\""],
+ ["Idiom","A common expression whose meaning isn't literal","\"It's raining cats and dogs.\""],
+ ["Personification","Giving human qualities to something that isn't human","\"The wind whispered through the trees.\""],
+ ["Apostrophe","Speaking directly to someone absent or dead, or to an object or idea","\"Twinkle, twinkle, little star, how I wonder what you are.\""],
+ ["Hyperbole","Extreme exaggeration for effect","\"I've told you a million times!\""],
+ ["Litotes","Understatement that uses a negative to express a positive","\"Not bad!\" (meaning very good)"],
+ ["Irony","When the opposite of what's expected is said or happens (verbal, situational, dramatic)","a fire station burns down"],
+ ["Oxymoron","Two contradictory words placed right next to each other","jumbo shrimp; deafening silence"],
+ ["Juxtaposition","Placing two contrasting things side by side to highlight their differences","\"It was the best of times, it was the worst of times.\""],
+ ["Paradox","A statement that seems to contradict itself but reveals a truth","\"Less is more.\""],
+ ["Allusion","A reference to a well-known person, place, event, story, or work","\"He's a real Romeo.\""],
+ ["Ambiguity","A word, phrase, or situation that can be understood in more than one way, often on purpose","\"I saw her duck.\" (a bird? or ducking down?)"],
+ ["Pun","A play on words using a word's multiple meanings or similar sounds, usually for humor","\"I used to be a banker, but I lost interest.\""],
+ ["Double entendre","A word or phrase with two meanings: one obvious and one hidden (often cheeky or suggestive)","a line that sounds innocent but has a sly second meaning"],
+ ["Metonymy","Replacing a thing's name with something closely associated with it","\"The White House announced…\" (= the president); \"The pen is mightier than the sword.\""],
+ ["Synecdoche","Using a PART to stand for the whole (or the whole for a part)","\"All hands on deck!\" (hands = sailors); \"Nice wheels!\" (= car)"]
+],
+"Poetry: Diction & Sound":[
+ ["Diction","The author's word choice","calling a house a \"shack\" vs. a \"mansion\""],
+ ["Repetition","Repeating a word, phrase, or line for emphasis","\"Never, never, never give up.\""],
+ ["Anaphora","Repeating the same word(s) at the BEGINNING of lines, phrases, or sentences","\"I have a dream… I have a dream…\""],
+ ["Polyptoton","Repeating a word in different forms","\"Who will watch the watchmen?\"; \"Love is not love which alters when it alteration finds.\""],
+ ["Alliteration","Repeating the same beginning consonant sound in nearby words","\"Peter Piper picked a peck of pickled peppers.\""],
+ ["Cacophony","Harsh, clashing, unpleasant sounds","\"grating, cracking, crunching gravel\""],
+ ["Euphony","Smooth, pleasant, musical sounds","\"lullaby, mellow, silver, soft\""],
+ ["Assonance","Repeating VOWEL sounds inside nearby words","\"The rain in Spain stays mainly in the plain.\""],
+ ["Consonance","Repeating CONSONANT sounds anywhere in words, often at the end","\"pitter-patter\"; \"blank and think\""],
+ ["Onomatopoeia","Words that imitate the sound they describe","buzz, sizzle, boom, crash"],
+ ["Archaism","Old-fashioned words no longer in everyday use","thee, thou, hath, 'tis, doth"],
+ ["Words of different types/themes","Grouping words by theme or feeling (connotation) to build mood, like words of death, nature, or light","\"dark, cold, hollow, grave\" → a gloomy mood"],
+ ["Connotation","The feelings a word suggests (beyond its dictionary meaning)","\"home\" feels warm; \"house\" is neutral"],
+ ["Denotation","A word's literal dictionary meaning","\"home\" = a place where someone lives"]
+],
+"Poetry: Imagery":[
+ ["Imagery","Language that appeals to the five senses","\"the crisp, cold, pine-scented air\""],
+ ["Visual imagery","Imagery that appeals to SIGHT","\"the blood-red sunset\""],
+ ["Tactile imagery","Imagery that appeals to TOUCH","\"the rough, scratchy wool blanket\""],
+ ["Auditory imagery","Imagery that appeals to HEARING","\"the crackle of the fire\""],
+ ["Gustatory imagery","Imagery that appeals to TASTE","\"the sour bite of a lemon\""],
+ ["Olfactory imagery","Imagery that appeals to SMELL","\"the scent of fresh-cut grass\""],
+ ["Synesthesia","Describing one sense in terms of another","\"a loud shirt\"; \"a sweet sound\""]
+]};
+Object.entries(POETRY).forEach(([topic,list])=>{
+  list.forEach(([n,d])=>BANK.push({s:"eng",t:topic,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+});
+/* Identify the device from an example */
+const DEVICE_TOPICS=["Poetry: Figurative Language","Poetry: Diction & Sound","Poetry: Imagery"];
+DEVICE_TOPICS.forEach(tp=>POETRY[tp].forEach(([n,d,ex])=>{
+  if(!ex || ex.startsWith("a line")) return;
+  EG("Poetry: Identify the Device",`Which device is this? ${ex}`,n,shuffle(POETRY[tp].filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3),`${n}: ${d}.`);
+}));
+[
+ ["\"The stars danced playfully in the moonlit sky.\"","Personification",["Simile","Hyperbole","Onomatopoeia"],"Stars can't dance, so they're given human action."],
+ ["\"Her hands were ice.\"","Metaphor",["Simile","Hyperbole","Synecdoche"],"Comparison without like or as."],
+ ["\"Her hands were cold as ice.\"","Simile",["Metaphor","Personification","Oxymoron"],"Uses AS."],
+ ["\"This bag weighs a ton!\"","Hyperbole",["Litotes","Metaphor","Irony"],"Big exaggeration."],
+ ["\"Silent screams filled the room.\"","Oxymoron",["Paradox","Juxtaposition","Cacophony"],"Silent + screams contradict, side by side."],
+ ["\"O wild West Wind, thou breath of Autumn's being\"","Apostrophe",["Personification","Allusion","Archaism"],"Speaking directly to the wind (\"thou\" is also an archaism)."],
+ ["\"She has the patience of Job.\"","Allusion",["Idiom","Metonymy","Symbol"],"A reference to a well-known Bible story."],
+ ["\"Hollywood loves a comeback story.\"","Metonymy",["Synecdoche","Personification","Allusion"],"Hollywood stands for the movie industry (something associated with it)."],
+ ["\"Can I borrow your ears for a minute?\"","Synecdoche",["Metonymy","Hyperbole","Idiom"],"A PART (ears) stands for your whole attention or self."],
+ ["\"Slowly, silently, the snow settled.\"","Alliteration",["Assonance","Onomatopoeia","Euphony"],"Repeated beginning S sound."],
+ ["\"Go slow over the road.\"","Assonance",["Alliteration","Consonance","Rhyme"],"Repeated long O VOWEL sound."],
+ ["\"The bees buzzed and the bacon sizzled.\"","Onomatopoeia",["Alliteration","Imagery","Cacophony"],"Buzz and sizzle sound like what they mean."],
+ ["\"Hath thou seen my horse?\"","Archaism",["Allusion","Diction","Idiom"],"Hath and thou are old-fashioned words."],
+ ["\"Every day I wake. Every day I hope. Every day I try.\"","Anaphora",["Polyptoton","Alliteration","Polysyndeton"],"Same words at the BEGINNING of each sentence."],
+ ["\"We laughed and cried and hugged and talked all night.\"","Polysyndeton",["Asyndeton","Anaphora","Enjambment"],"Lots of ANDs."],
+ ["\"Veni, vidi, vici: I came, I saw, I conquered.\"","Asyndeton",["Polysyndeton","Caesura","Anaphora"],"No ANDs between the items."],
+ ["Rhyming \"love\" with \"move\"","Eye rhyme",["Perfect rhyme","Slant rhyme","Assonance"],"They look alike but don't sound alike."],
+ ["Rhyming \"shape\" with \"keep\"","Imperfect rhyme (slant rhyme)",["Perfect rhyme","Eye rhyme","Consonance"],"Similar ending sounds, not exact."],
+ ["\"Whose woods these are I think I know.\"","Altered syntax (inversion)",["Enjambment","Caesura","Anaphora"],"Normal order would be \"I think I know whose woods these are.\""],
+ ["\"The bitter, black coffee\" (taste)","Gustatory imagery",["Visual imagery","Olfactory imagery","Tactile imagery"],"Taste = gustatory."],
+ ["\"The smell of rain on hot pavement\"","Olfactory imagery",["Gustatory imagery","Auditory imagery","Synesthesia"],"Smell = olfactory."],
+ ["\"His voice was velvet.\" (sound described as touch)","Synesthesia",["Tactile imagery","Simile","Euphony"],"One sense (hearing) described with another (touch)."]
+].forEach(([ex,r,w,why])=>EG("Poetry: Identify the Device",`Which device is this? ${ex}`,r,w,why));
+
+/* Meter, feet, stanzas */
+const PM="Poetry: Meter & Feet";
+const FEET=[["Iamb","unstressed-STRESSED (u /), rising","de-STROY, to-DAY"],["Trochee","STRESSED-unstressed (/ u), falling","GAR-den, TA-ble"],["Anapest","unstressed-unstressed-STRESSED (u u /), rising","in-ter-VENE"],["Dactyl","STRESSED-unstressed-unstressed (/ u u), falling","MER-ri-ly"],["Spondee","STRESSED-STRESSED (/ /)","BACK-PACK, OH MY"],["Pyrrhic","unstressed-unstressed (u u)","\"TO A green thought IN A green shade\""]];
+FEET.forEach(([n,d,ex])=>BANK.push({s:"eng",t:PM,q:`Which foot is this? ${d}. Example: ${ex}`,a:[n,...shuffle(FEET.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:`${d}, as in ${ex}`}));
+const METERS=["Monometer","Dimeter","Trimeter","Tetrameter","Pentameter","Hexameter","Heptameter","Octometer","Nonameter"];
+METERS.forEach((m,i)=>EG(PM,`A line with ${i+1} feet is called…`,m,shuffle(METERS.filter(x=>x!==m)).slice(0,3),`${i+1} = ${m}. (mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octo 8, nona 9)`));
+[["intertwine","Anapest","in-ter-TWINE (u u /)"],["football","Spondee","FOOT-BALL (/ /)"],["delight","Iamb","de-LIGHT (u /)"],["dinosaur","Dactyl","DI-no-saur (/ u u)"],["rather","Trochee","RA-ther (/ u)"],["merrily","Dactyl","MER-ri-ly (/ u u)"],["today","Iamb","to-DAY (u /)"],["nature","Trochee","NA-ture (/ u)"],["understand","Anapest","un-der-STAND (u u /)"],["heartbreak","Spondee","HEART-BREAK (/ /)"]]
+ .forEach(([w,f,why])=>EG(PM,`Mark the stresses in "${w}". What foot is it?`,f,FEET.map(x=>x[0]).filter(x=>x!==f).slice(0,4).sort(()=>Math.random()-.5).slice(0,3),why));
+EG(PM,"\"Double, double, toil and trouble\" is…","Trochaic tetrameter",["Iambic tetrameter","Trochaic trimeter","Dactylic tetrameter"],"DOU-ble DOU-ble TOIL and TROU-ble: 4 trochees (/ u).");
+EG(PM,"\"Love again, song again, nest again, young again\" is…","Dactylic tetrameter",["Trochaic tetrameter","Dactylic trimeter","Anapestic tetrameter"],"LOVE a-gain (/ u u) × 4.");
+EG(PM,"\"The hills, the meadows, and the lakes\" is…","Iambic tetrameter",["Iambic pentameter","Trochaic tetrameter","Iambic trimeter"],"the HILLS / the MEAD / ows AND / the LAKES = 4 iambs.");
+EG(PM,"\"The idle life I lead\" is…","Iambic trimeter",["Iambic tetrameter","Trochaic trimeter","Anapestic trimeter"],"the I / dle LIFE / i LEAD = 3 iambs.");
+EG(PM,"Iambic pentameter means each line has…","5 iambs (u / u / u / u / u /)",["5 trochees","4 iambs","10 iambs"],"Iamb = foot type, penta = 5. Used by Shakespeare.");
+EG(PM,"Which feet are \"rising\" (end on a stress)?","Iamb and anapest",["Trochee and dactyl","Spondee and pyrrhic","Iamb and trochee"],"Trochee and dactyl are \"falling\" (start on a stress).");
+EG(PM,"In scansion, what does the u mark mean?","An unstressed syllable",["A stressed syllable","The end of a line","A pause"],"/ = stressed (emphasized), u = unstressed.");
+const STANZAS=[["Couplet",2],["Tercet (triplet)",3],["Quatrain",4],["Quintain",5],["Sestet",6],["Septet",7],["Octave",8],["Sonnet",14]];
+STANZAS.forEach(([n,k])=>BANK.push({s:"eng",t:PM,q:`What do you call a stanza (or poem) with ${k} lines?`,a:[n,...shuffle(STANZAS.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${k} lines = ${n}.`,term:n,def:`A stanza or poem with ${k} lines`}));
+EG(PM,"What is the rhyme scheme? \"The sun is bright / The sky is blue / I feel just right / And so do you\"","ABAB",["AABB","ABBA","ABCB"],"bright (A) / blue (B) / right (A) / you (B).");
+EG(PM,"What is the rhyme scheme? \"I see a cat / It wears a hat / It likes to play / All through the day\"","AABB",["ABAB","ABBA","AAAA"],"cat/hat = A A, play/day = B B. These are couplets.");
+
+/* Ruby's class roots vocab list (definitions corrected where her notes were off) */
+const RV="Roots: Class Vocab List";
+const CLASS_VOCAB=[
+ ["phototropic","Turning or growing toward light (photo = light, trop = turn)"],
+ ["phosphorescent","Giving off light without heat or burning (phos = light)"],
+ ["photogenic","Looking good in photographs (photo = light, gen = produce)"],
+ ["lucid","Clear and easy to understand; thinking clearly (luc = light)"],
+ ["elucidate","To explain or make clear (e = out, luc = light)"],
+ ["translucent","Letting some light pass through, but not completely clear (trans = through, luc = light)"],
+ ["circumspect","Cautious; careful to consider everything before acting (circum = around, spect = look)"],
+ ["prospect","The possibility or likelihood of something happening in the future (pro = forward, spect = look)"],
+ ["specter","A ghost or phantom; something frightening that haunts you (spect = look/see)"],
+ ["invidious","Likely to cause resentment or envy; unfair (vid = see)"],
+ ["providential","Lucky, as if planned by fate or God; happening at just the right time (pro = before, vid = see)"],
+ ["improvise","To make up or do something without preparing (im = not, pro + vis = foresee)"],
+ ["infantile","Childish; immature (in = not, fant = speak: a baby can't speak)"],
+ ["affable","Friendly and easy to talk to (fa = speak)"],
+ ["edict","An official order or command (e = out, dict = say)"],
+ ["indict","To formally charge someone with a crime (in + dict = say against)"],
+ ["dictum","A formal statement of opinion; a saying (dict = say)"],
+ ["enunciate","To pronounce words clearly (nunci = announce/speak)"],
+ ["renounce","To formally give up or reject (re = back, nounce = speak)"],
+ ["pronouncement","A formal or official announcement or judgment (pro = forth, nounce = speak)"],
+ ["invoke","To call on for help or support; to cite as a reason (voc/vok = call)"],
+ ["provocative","Causing a strong reaction, like anger, interest, or debate (pro = forth, voc = call)"],
+ ["revoke","To officially cancel or take back (re = back, vok = call)"],
+ ["ineffable","Too great or extreme to be described in words (in = not, ef/fa = speak)"]
+];
+CLASS_VOCAB.forEach(([w,d])=>BANK.push({s:"eng",t:RV,q:`Which word means: "${d}"`,a:[w,...shuffle(CLASS_VOCAB.filter(x=>x[0]!==w).map(x=>x[0])).slice(0,3)],why:`${w}: ${d}.`,term:w,def:d}));
+[
+ ["The plant on my windowsill is ___; it bends toward the sun.","phototropic",["photogenic","translucent","lucid"]],
+ ["Frosted glass is ___: light gets through, but you can't see clearly.","translucent",["lucid","phosphorescent","ineffable"]],
+ ["The teacher asked her to ___ her answer with an example.","elucidate",["renounce","indict","revoke"]],
+ ["The jury voted to ___ him for theft.","indict",["edict","invoke","enunciate"]],
+ ["Please ___ so the back row can hear you.","enunciate",["renounce","improvise","indict"]],
+ ["The king issued an ___ that no one could leave the city.","edict",["dictum","specter","prospect"]],
+ ["She forgot her speech, so she had to ___.","improvise",["invoke","revoke","elucidate"]],
+ ["The beauty of the sunrise was ___; no words could describe it.","ineffable",["affable","infantile","invidious"]],
+ ["The school can ___ your parking pass if you speed.","revoke",["invoke","provoke","renounce"]],
+ ["Our new neighbor is ___ and always stops to chat.","affable",["infantile","invidious","circumspect"]],
+ ["Be ___ when posting online: think before you share.","circumspect",["provocative","providential","infantile"]],
+ ["Throwing a tantrum over a game is ___.","infantile",["affable","lucid","ineffable"]],
+ ["The ___ of a snow day made everyone excited.","prospect",["specter","dictum","edict"]],
+ ["Running into her old friend right when she needed help felt ___.","providential",["invidious","provocative","translucent"]]
+].forEach(([s,w,alts])=>BANK.push({s:"eng",t:RV,q:s,a:[w,...alts],alts,why:`${w}: ${CLASS_VOCAB.find(x=>x[0]===w)[1]}.`,term:w,def:s}));
+
+/* Extra Gatsby test-note facts */
+EG(GC,"Why did Nick move to West Egg, Long Island?","To learn the bond business (become a bond trader)",["To find Gatsby","To marry Jordan","To work in advertising"],"Nick is from the Midwest and moves East to sell bonds.");
+EG(GC,"Gatsby says Daisy's voice is \"full of ___.\"","money",["music","love","sadness"],"Her voice sounds like wealth; it's part of why Gatsby wants her.");
+EG(GC,"Which word best describes Daisy?","Flighty and superficial",["Honest and loyal","Shy and quiet","Brave and selfless"],"Charming but careless: she kills Myrtle and lets Gatsby take the blame.");
+EG(GC,"Why doesn't Meyer Wolfsheim come to Gatsby's funeral?","He says he can't get \"mixed up in it\"",["He was in jail","He didn't know Gatsby died","He was out of the country"],"Shows how few of Gatsby's \"friends\" really cared.");
+EG(GS,"Dr. T. J. Eckleburg's billboard advertises a…","defunct (out-of-business) oculist (eye doctor)",["dentist","car dealer","bank"],"The faded eyes are seen as God or a higher power looking over the valley of ashes.");
+EG(GS,"The valley of ashes, between West Egg and New York City, represents…","moral and social decay; people worn down spiritually and physically",["the wealth of the Roaring '20s","Gatsby's hopes","old money"],"It's where the poor (like George and Myrtle) live.");
+EG(GS,"In the novel, the American Dream is shown as…","a corrupted ideal: chasing money and fun instead of purpose",["a dream that always comes true","only about hard work","something only Nick believes in"],"Gatsby's dream of Daisy, built on money, ends in tragedy.");
+EG(GS,"The overall atmosphere (mood) of the novel's world is…","restlessness: people feel empty and without purpose",["calm and peaceful","hopeful and joyful","scary and supernatural"],"The parties are loud but empty.");
+EG(GL,"Foreshadowing is…","hints or clues about what's to come",["a story within a story","a quote at the beginning of a book","saying the opposite of what you mean"],"Example: early mentions of careless driving before the crash.");
+LIT.push(["Foreshadowing","Hints or clues about what is to come later in the story"],["Atmosphere","The overall mood or feeling of a setting"]);
+GATSBY_CARDS.push(["Foreshadowing","Hints or clues about what is to come later in the story"],["Atmosphere","The overall mood or feeling of a setting"]);
+const POETRY_CARDS=[...Object.values(POETRY).flat().map(([n,d,ex])=>[n,ex?`${d}. Example: ${ex}`:d]),...FEET.map(([n,d,ex])=>[n,`${d}. Example: ${ex}`]),...STANZAS.map(([n,k])=>[n,`${k} lines`])];
+
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
 let SUBJ=(()=>{try{return localStorage.getItem("ruby-subj")||"bio"}catch(e){return "bio"}})();
@@ -475,7 +820,7 @@ function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))
 function selOpts(){
   const u = SUBJ==="bio"
     ? '<option value="all">Everything (all Biology)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
-    : '<option value="all">Everything (all English)</option><option value="u:Roots">All Greek &amp; Latin Roots</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
+    : '<option value="all">Everything (all English)</option><option value="u:Roots">All Greek &amp; Latin Roots</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
   return u+topicsFor().map(t=>`<option>${t}</option>`).join("");
 }
 function setSubj(x){ SUBJ=x; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
@@ -572,7 +917,7 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Roots":ROOT_CARDS,"Grammar Rules":ENG_RULES}};
+const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Roots":ROOT_CARDS,"Grammar":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
   const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
@@ -594,7 +939,45 @@ function cardsView(){
 
 /* ===== NOTES ===== */
 function notesView(){
-  if(SUBJ==="eng"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
+  if(SUBJ==="eng"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">✒️ Poetry Packet: Every Term</h2>
+    ${Object.entries(POETRY).map(([tp,list],i)=>`<details ${i?"":"open"}><summary>${tp.replace("Poetry: ","")}</summary><table>${list.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}${r[2]?`<div class="muted" style="font-size:.85rem">e.g. ${esc(r[2])}</div>`:""}</td></tr>`).join("")}</table></details>`).join("")}
+    <details><summary>Feet, Meter &amp; Stanzas</summary><table>${FEET.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}<div class="muted" style="font-size:.85rem">e.g. ${esc(r[2])}</div></td></tr>`).join("")}</table>
+     <p><b>Meter</b> = foot type + number of feet: mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octo 8, nona 9. Iambic pentameter = 5 iambs.</p>
+     <p><b>Stanzas:</b> couplet 2 · tercet 3 · quatrain 4 · quintain 5 · sestet 6 · septet 7 · octave 8 · sonnet 14</p>
+     <p><b>Rhyme scheme:</b> label line endings with letters (ABAB, AABB).</p></details></div>
+    <div class="card"><h2 style="margin:0 0 6px">🔤 Class Vocab: Latin &amp; Greek Roots</h2>
+    <details open><summary>⚠️ Fix These in Your Notes</summary>
+     <p><b>Phosphorescent</b> (not "photosphorescent"): gives off light without heat.</p>
+     <p><b>Circumspect</b> = cautious, careful (not "follows rules").</p>
+     <p><b>Prospect</b> = the possibility of something in the future (not "following expectations").</p>
+     <p><b>Invidious</b> = likely to cause resentment; unfair (more than just "dislike").</p>
+     <p><b>Providential</b> = lucky, perfectly timed, as if by fate (not "look forward to").</p>
+     <p><b>Provocative</b> = causing a strong reaction (not "outgoing").</p>
+     <p><b>Indict</b> = formally charge with a crime. <b>Edict</b> = an official order.</p>
+     <p><b>Renounce</b> = formally give up. <b>Revoke</b> = officially cancel or take back.</p></details>
+    <table>${CLASS_VOCAB.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
+    <div class="card"><h2 style="margin:0 0 6px">📗 The Great Gatsby</h2>
+    <details open><summary>⚠️ Fix These in Your Notes</summary>
+     <p><b>The Tuolomee</b> is Dan Cody's yacht, not the billboard. The giant billboard eyes are <b>Dr. T. J. Eckleburg's</b>.</p>
+     <p><b>Nick is the narrator,</b> not the author. Fitzgerald is the author.</p>
+     <p><b>Where Fitzgerald got the idea for Gatsby:</b> living on Long Island (Great Neck), NY, not Europe. <i>Then</i> they moved to France for cheaper living, and he wrote it there.</p>
+     <p><b>"The Love Nest"</b> in the book is a 1920 song Klipspringer plays on the piano.</p>
+     <p><b>Xenophobia</b> (left blank) = fear or dislike of foreigners.</p>
+     <p><b>Ch. 1 test:</b> "Neither of my sisters <b>likes</b>." NEITHER is always singular.</p></details>
+    <details><summary>Chapter Summaries</summary><table>${CH.map(c=>`<tr><td><b>${c[0].replace("Chapter ","Ch. ")}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
+    <details><summary>Characters</summary><table>${CHARS.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
+    <details><summary>Places &amp; Symbols</summary><table>${PLACES.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
+    <details><summary>Literary Terms</summary><table>${LIT.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
+    <details><summary>Fitzgerald &amp; the 1920s Timeline</summary><table>
+     <tr><td><b>1896</b></td><td>Fitzgerald born, St. Paul, MN</td></tr><tr><td><b>1918</b></td><td>WWI ends; Scott meets Zelda in Montgomery, AL</td></tr>
+     <tr><td><b>1919</b></td><td>18th Amendment: Prohibition</td></tr><tr><td><b>1920</b></td><td>19th Amendment: women vote; Scott &amp; Zelda marry; This Side of Paradise published</td></tr>
+     <tr><td><b>1921</b></td><td>First immigration quotas; daughter Scottie born</td></tr><tr><td><b>1923</b></td><td>Harding dies; Coolidge president</td></tr>
+     <tr><td><b>1925</b></td><td>The Great Gatsby published (not very successful)</td></tr><tr><td><b>1927</b></td><td>The Jazz Singer (first big talkie)</td></tr>
+     <tr><td><b>1928</b></td><td>Steamboat Willie</td></tr><tr><td><b>1929</b></td><td>Hoover president; stock market crash</td></tr>
+     <tr><td><b>1933</b></td><td>21st Amendment repeals Prohibition</td></tr><tr><td><b>1940</b></td><td>Scott dies of a heart attack at 44</td></tr>
+     <tr><td><b>1948</b></td><td>Zelda dies in a hospital fire</td></tr></table>
+     <p><b>Lost Generation:</b> came of age during/after WWI; term from Gertrude Stein; Hemingway; many in Paris; novels about society's flaws and loss of morals. <b>Jazz Age</b> = Fitzgerald's term.</p></details></div>
+    <div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
     <table>${ENG_RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
     <div class="card"><h2 style="margin:0 0 6px">🏛️ Greek &amp; Latin Roots</h2>
     <table><tr><th>Root</th><th>Meaning</th><th>Examples</th></tr>${ROOTS.map(r=>`<tr><td><b>${esc(r[0])}</b><div class="muted" style="font-size:.8rem">${r[2]}</div></td><td>${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table>
