@@ -69,7 +69,7 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <div class="wrap">
 <header>
   <h1>📖 Ruby's Study Guide</h1>
-  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Greek &amp; Latin roots, Grammar ch. 1–3). Pick a subject, then learn, test, flip cards, or review notes.</p>
+  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Poetry, Gatsby, Vocab, Grammar ch. 1–3). Pick a subject, then learn, test, flip cards, or review notes.</p>
 </header>
 <div id="subj" style="display:flex;gap:8px;margin-top:10px">
   <button data-s="bio" class="btn" style="margin:0">🔬 Biology</button>
@@ -753,7 +753,7 @@ EG(PM,"What is the rhyme scheme? \"The sun is bright / The sky is blue / I feel 
 EG(PM,"What is the rhyme scheme? \"I see a cat / It wears a hat / It likes to play / All through the day\"","AABB",["ABAB","ABBA","AAAA"],"cat/hat = A A, play/day = B B. These are couplets.");
 
 /* Ruby's class roots vocab list (definitions corrected where her notes were off) */
-const RV="Roots: Class Vocab List";
+const RV="Vocab: Class List";
 const CLASS_VOCAB=[
  ["phototropic","Turning or growing toward light (photo = light, trop = turn)"],
  ["phosphorescent","Giving off light without heat or burning (phos = light)"],
@@ -812,6 +812,7 @@ LIT.push(["Foreshadowing","Hints or clues about what is to come later in the sto
 GATSBY_CARDS.push(["Foreshadowing","Hints or clues about what is to come later in the story"],["Atmosphere","The overall mood or feeling of a setting"]);
 const POETRY_CARDS=[...Object.values(POETRY).flat().map(([n,d,ex])=>[n,ex?`${d}. Example: ${ex}`:d]),...FEET.map(([n,d,ex])=>[n,`${d}. Example: ${ex}`]),...STANZAS.map(([n,k])=>[n,`${k} lines`])];
 
+for(let i=BANK.length-1;i>=0;i--) if(/^Roots: (Meanings|Practice Sentences|Break It Apart)/.test(BANK[i].t)) BANK.splice(i,1);
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
 let SUBJ=(()=>{try{return localStorage.getItem("ruby-subj")||"bio"}catch(e){return "bio"}})();
@@ -820,7 +821,7 @@ function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))
 function selOpts(){
   const u = SUBJ==="bio"
     ? '<option value="all">Everything (all Biology)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
-    : '<option value="all">Everything (all English)</option><option value="u:Roots">All Greek &amp; Latin Roots</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
+    : '<option value="all">Everything (all English)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
   return u+topicsFor().map(t=>`<option>${t}</option>`).join("");
 }
 function setSubj(x){ SUBJ=x; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
@@ -917,7 +918,7 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Roots":ROOT_CARDS,"Grammar":ENG_RULES}};
+const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
   const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
@@ -945,7 +946,7 @@ function notesView(){
      <p><b>Meter</b> = foot type + number of feet: mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octo 8, nona 9. Iambic pentameter = 5 iambs.</p>
      <p><b>Stanzas:</b> couplet 2 · tercet 3 · quatrain 4 · quintain 5 · sestet 6 · septet 7 · octave 8 · sonnet 14</p>
      <p><b>Rhyme scheme:</b> label line endings with letters (ABAB, AABB).</p></details></div>
-    <div class="card"><h2 style="margin:0 0 6px">🔤 Class Vocab: Latin &amp; Greek Roots</h2>
+    <div class="card"><h2 style="margin:0 0 6px">🔤 Class Vocab List</h2>
     <details open><summary>⚠️ Fix These in Your Notes</summary>
      <p><b>Phosphorescent</b> (not "photosphorescent"): gives off light without heat.</p>
      <p><b>Circumspect</b> = cautious, careful (not "follows rules").</p>
@@ -979,9 +980,7 @@ function notesView(){
      <p><b>Lost Generation:</b> came of age during/after WWI; term from Gertrude Stein; Hemingway; many in Paris; novels about society's flaws and loss of morals. <b>Jazz Age</b> = Fitzgerald's term.</p></details></div>
     <div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
     <table>${ENG_RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
-    <div class="card"><h2 style="margin:0 0 6px">🏛️ Greek &amp; Latin Roots</h2>
-    <table><tr><th>Root</th><th>Meaning</th><th>Examples</th></tr>${ROOTS.map(r=>`<tr><td><b>${esc(r[0])}</b><div class="muted" style="font-size:.8rem">${r[2]}</div></td><td>${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table>
-    <p class="muted">Tip: break long words into pieces. <b>tele</b> + <b>phon</b> = "far sound."</p></div>`; return; }
+    `; return; }
   app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🔬 Cells (Ch. 8)</h2>
   <details open><summary>⚠️ Fix These in Your Notes</summary>
    <p><b>Nucleus:</b> your vocab sheet says "center of an atom." That's the chemistry meaning! In biology the nucleus is the organelle that holds the cell's DNA and controls the cell.</p>
@@ -1106,7 +1105,7 @@ function learnHome(){
   const sel = L&&L.s===SUBJ?L.sel:(SUBJ==="bio"?"⭐ Ones I Missed Before":"all");
   app.innerHTML=`<div class="card">
     <h2 style="margin:0 0 4px">Learn</h2>
-    <p class="muted" style="margin:0">Study in rounds of ${ROUND}. Anything you miss comes back until you get it. Vocab words switch to typing once you know them.</p>
+    <p class="muted" style="margin:0">Study in rounds of ${ROUND}. Get it right once and it's done. Anything you miss comes back in a later round.</p>
     <label for="lsel">What do you want to learn?</label>
     <select id="lsel">${selOpts()}</select>
     <div id="lbar"></div>
@@ -1135,8 +1134,7 @@ function nextRound(){
 
 function learnAsk(){
   if(L.i>=L.queue.length){
-    if(L.retry.length){ L.queue=shuffle(L.retry); L.retry=[]; L.i=0; }   // missed ones come back in the same round
-    else return roundSummary();
+    return roundSummary();
   }
   const it=L.queue[L.i], level=lv(it), typed = it.term && level===1 && !it._mcAgain;
   const total=L.pool.length, mastered=L.pool.filter(i=>lv(i)===2).length;
@@ -1180,7 +1178,7 @@ function learnAsk(){
 
 function record(it,ok){
   const r=LP[it.id]||{lvl:0,miss:0};
-  if(ok) r.lvl=Math.min(2,r.lvl+1); else { r.lvl=0; r.miss=(r.miss||0)+1; }
+  if(ok) r.lvl=2; else { r.lvl=0; r.miss=(r.miss||0)+1; }
   LP[it.id]=r; lsave();
   const prev=L.results.find(x=>x.it===it);
   if(prev) prev.ok = prev.ok && ok; else L.results.push({it,ok});
@@ -1209,7 +1207,7 @@ function gradeTyped(it,val){
 
 function feedback(ok, extra, it, canOverride){
   const praise=["Nice!","You got it! 🎉","Correct!","Great job!","Nailed it! 💪","Yes!"];
-  $("#after").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?praise[Math.floor(Math.random()*praise.length)]:"Not quite. You'll see this again."}</b>
+  $("#after").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?praise[Math.floor(Math.random()*praise.length)]:"Not quite. This one will come back in a later round."}</b>
     ${extra?`<div style="margin-top:4px">${extra}</div>`:""}
     ${!ok&&it.why?`<div class="muted" style="margin-top:6px">${esc(it.why)}</div>`:""}</div>
     ${canOverride?'<button class="btn ghost" id="ovr">Override: I was right</button>':''}
@@ -1237,7 +1235,7 @@ function roundSummary(){
   </div>
   <div class="card"><h3 style="margin:0 0 6px">This round</h3>
    ${L.results.map(r=>`<div class="hist"><span style="flex:1;padding-right:8px">${esc(r.it.term||r.it.q)}</span><b>${lv(r.it)===2?"🟢":r.ok?"🟠":"🔁"}</b></div>`).join("")}
-   <p class="muted" style="font-size:.85rem;margin-bottom:0">🟢 mastered · 🟠 got it, needs one more · 🔁 missed, will come back</p></div>`;
+   <p class="muted" style="font-size:.85rem;margin-bottom:0">🟢 got it · 🔁 missed, will come back next round</p></div>`;
   $("#cont").onclick=nextRound; $("#stop").onclick=learnHome;
   if(L.roundNo===1 || L.results.length){ store.history.unshift({d:new Date().toISOString(),score:firstTry,n:L.results.length,pct:Math.round(firstTry/Math.max(1,L.results.length)*100),label:"Learn: "+L.label}); store.history=store.history.slice(0,50); save(store); }
   window.scrollTo(0,0);
