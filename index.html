@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cell Study">
-<title>Ruby's Biology Study Guide</title>
+<title>Ruby's Study Guide</title>
 <style>
 :root{
   --bg:#f4f7f6; --card:#ffffff; --ink:#15211f; --muted:#5b6b68; --line:#dde5e3;
@@ -30,6 +30,8 @@ h1{font-size:1.5rem;margin:0}
 nav{display:flex;gap:6px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5}
 nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 2px;border-radius:10px;font-size:.9rem;font-weight:600}
 nav button.on{background:var(--brand);color:var(--brand-ink)}
+#subj button{background:var(--brand-soft);color:var(--ink)}
+#subj button.on{background:var(--brand);color:var(--brand-ink)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
 .btn{display:block;width:100%;border:0;border-radius:12px;padding:14px;font-size:1rem;font-weight:700;background:var(--brand);color:var(--brand-ink);margin-top:10px}
 .btn.ghost{background:var(--brand-soft);color:var(--ink)}
@@ -66,9 +68,13 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <body>
 <div class="wrap">
 <header>
-  <h1>🔬 Ruby's Biology Review</h1>
-  <p class="sub">Ruby's Biology study guide: Cells (Ch. 8), Evolution (Ch. 17) &amp; Science Skills. Learn in rounds, test yourself, flip flashcards, review notes.</p>
+  <h1>📖 Ruby's Study Guide</h1>
+  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Greek &amp; Latin roots, Grammar ch. 1–3). Pick a subject, then learn, test, flip cards, or review notes.</p>
 </header>
+<div id="subj" style="display:flex;gap:8px;margin-top:10px">
+  <button data-s="bio" class="btn" style="margin:0">🔬 Biology</button>
+  <button data-s="eng" class="btn" style="margin:0">📚 English</button>
+</div>
 <nav>
   <button data-tab="learn" class="on">Learn</button>
   <button data-tab="quiz">Test</button>
@@ -270,12 +276,215 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const KEY="ruby-cell-v1";
 function load(){ try{ return JSON.parse(localStorage.getItem(KEY))||{history:[],missed:[]}; }catch(e){ return {history:[],missed:[]}; } }
 function save(d){ try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){} }
+/* ===== ENGLISH: Greek & Latin roots + The Great Grammar Book ch. 1-3 =====
+   All example sentences are original practice items (not copied from the textbook). */
+BANK.forEach(b=>{ if(!b.s) b.s="bio"; });
+const EG=(t,q,right,wrongs,why)=>BANK.push({s:"eng",t,q,a:[right,...wrongs],why});
+
+/* Roots: [root, meaning, origin, example words, practice sentence with ___ , answer word, 3 other words for choices] */
+const ROOTS = [
+ ["bio","life","Greek","biology, biography, antibiotic","Her ___ of Abraham Lincoln told the story of his whole life.","biography",["geography","autograph","photograph"]],
+ ["geo","earth","Greek","geography, geology, geometry","We studied maps, mountains, and rivers in ___ class.","geography",["biology","psychology","chronology"]],
+ ["graph / gram","write, draw","Greek","autograph, paragraph, telegram","After the game, the star player signed an ___ for every fan.","autograph",["automobile","telegraph","autopsy"]],
+ ["logy","study of","Greek","biology, geology, zoology","The study of the mind and behavior is called ___.","psychology",["geology","theology","chronology"]],
+ ["tele","far, distant","Greek","telephone, telescope, television","Astronomers use a ___ to see planets that are very far away.","telescope",["microscope","periscope","stethoscope"]],
+ ["phon","sound","Greek","telephone, symphony, phonics","The orchestra played a ___ with over sixty instruments making sound together.","symphony",["sympathy","photograph","telegram"]],
+ ["photo","light","Greek","photograph, photosynthesis, photon","Plants use sunlight to make food through ___.","photosynthesis",["photography","phonics","thermometer"]],
+ ["micro","small","Greek","microscope, microwave, microbe","Use a ___ to see the cells in an onion skin.","microscope",["telescope","megaphone","microphone"]],
+ ["scope","look at, examine","Greek","microscope, periscope, horoscope","The submarine crew raised the ___ to look above the water.","periscope",["perimeter","telescope","microscope"]],
+ ["auto","self","Greek","autograph, automatic, autobiography","She wrote an ___ about her own life.","autobiography",["biography","autograph","geography"]],
+ ["chron","time","Greek","chronological, synchronize, chronic","Put the events in ___ order, from earliest to latest.","chronological",["geological","biological","psychological"]],
+ ["therm","heat","Greek","thermometer, thermal, thermos","The nurse checked my temperature with a ___.","thermometer",["speedometer","thermostat","barometer"]],
+ ["hydr","water","Greek","hydrate, hydrant, dehydrated","After running for two hours without water, he was ___.","dehydrated",["deflated","dedicated","decorated"]],
+ ["psych","mind, soul","Greek","psychology, psychic, psychiatrist","A ___ is a doctor who treats mental illness.","psychiatrist",["pediatrician","physicist","pharmacist"]],
+ ["dem","people","Greek","democracy, epidemic, demographic","In a ___, the people choose their leaders by voting.","democracy",["monarchy","dictatorship","geography"]],
+ ["path","feeling, suffering, disease","Greek","sympathy, empathy, pathology","She felt deep ___ for her friend who lost his dog.","sympathy",["symphony","apathy","antipathy"]],
+ ["meter / metr","measure","Greek","thermometer, perimeter, symmetry","The ___ is the distance all the way around a shape.","perimeter",["periscope","diameter","parameter"]],
+ ["aud","hear, listen","Latin","audio, audience, audible","The ___ clapped loudly after the play.","audience",["audition","audit","auditorium"]],
+ ["dict","say, speak","Latin","predict, dictionary, contradict","Look up the word's meaning in the ___.","dictionary",["dictation","diction","directory"]],
+ ["port","carry","Latin","transport, portable, export","A ___ speaker is small enough to carry anywhere.","portable",["potable","portal","possible"]],
+ ["rupt","break, burst","Latin","erupt, interrupt, rupture","Please don't ___ me while I'm talking.","interrupt",["erupt","disrupt","corrupt"]],
+ ["scrib / script","write","Latin","describe, manuscript, prescription","The doctor wrote a ___ for my medicine.","prescription",["description","subscription","inscription"]],
+ ["spect","look, see","Latin","inspect, spectator, spectacles","Thousands of ___ watched the race from the stands.","spectators",["inspectors","speculators","respecters"]],
+ ["struct","build","Latin","construct, structure, instruct","Workers will ___ a new bridge over the river.","construct",["destruct","instruct","obstruct"]],
+ ["tract","pull, drag","Latin","tractor, attract, subtract","Magnets ___ metal objects.","attract",["distract","subtract","retract"]],
+ ["vis / vid","see","Latin","vision, visible, video","On a clear day, the mountains are ___ from the city.","visible",["visual","invisible","vital"]],
+ ["ject","throw","Latin","eject, project, reject","The pilot pulled the lever to ___ from the plane.","eject",["inject","reject","object"]],
+ ["terr","earth, land","Latin","territory, terrain, terrarium","The hikers crossed rocky ___ to reach the top.","terrain",["terrace","terror","tornado"]],
+ ["aqua","water","Latin","aquarium, aquatic, aqueduct","Whales and dolphins are ___ animals.","aquatic",["acrobatic","automatic","aromatic"]],
+ ["bene","good, well","Latin","benefit, benefactor, beneficial","Exercise is ___ to your health.","beneficial",["superficial","artificial","official"]],
+ ["mal","bad, badly","Latin","malfunction, malnourished, malice","The robot stopped moving because of a ___.","malfunction",["function","malpractice","junction"]],
+ ["duc / duct","lead","Latin","conduct, educate, produce","The ___ led the orchestra with a small stick.","conductor",["contractor","constructor","inductor"]],
+ ["cred","believe","Latin","credible, incredible, credit","The story was so amazing it was almost ___.","incredible",["inedible","incurable","credible"]],
+ ["mit / miss","send","Latin","transmit, mission, submit","Remember to ___ your essay online by Friday.","submit",["summit","permit","omit"]],
+ ["voc / vok","voice, call","Latin","vocal, vocabulary, advocate","Reading more books will grow your ___.","vocabulary",["vocation","voracity","vocalist"]],
+ ["fract / frag","break","Latin","fracture, fraction, fragile","The X-ray showed a ___ in her wrist bone.","fracture",["fraction","friction","feature"]]
+];
+
+const ROOT_CARDS = ROOTS.map(r=>[r[0],`${r[1]} (${r[2]}): ${r[3]}`]);
+ROOTS.forEach(([root,mean,orig,ex,sent,word,alts])=>{
+  BANK.push({s:"eng",t:"Roots: Meanings",q:`What does the root "${root}" mean?`,a:[mean,...shuffle(ROOTS.filter(r=>r[1]!==mean).map(r=>r[1])).slice(0,3)],why:`${root} = ${mean} (${orig}). Examples: ${ex}.`,term:root,def:`Which root means "${mean}"? (${orig})`});
+  BANK.push({s:"eng",t:"Roots: Practice Sentences",q:sent,a:[word,...alts],alts,why:`${word} has the root "${root}" = ${mean}.`,term:word,def:sent+`  (root: ${root} = ${mean})`});
+});
+
+/* "Break it apart" questions: literal meanings */
+[
+ ["telephone","sound from far away","tele = far, phon = sound"],
+ ["biology","the study of life","bio = life, logy = study of"],
+ ["autobiography","writing about your own life","auto = self, bio = life, graph = write"],
+ ["geology","the study of the earth","geo = earth, logy = study of"],
+ ["thermometer","something that measures heat","therm = heat, meter = measure"],
+ ["microscope","a tool to look at small things","micro = small, scope = look at"],
+ ["transport","to carry across","trans = across, port = carry"],
+ ["interrupt","to break between","inter = between, rupt = break"],
+ ["predict","to say before","pre = before, dict = say"],
+ ["inspect","to look into","in = into, spect = look"],
+ ["benefactor","someone who does good","bene = good"],
+ ["chronology","the study (ordering) of time","chron = time, logy = study of"],
+ ["hydrology","the study of water","hydr = water, logy = study of"],
+ ["eject","to throw out","e/ex = out, ject = throw"],
+ ["incredible","not believable","in = not, cred = believe"],
+ ["dehydrated","water removed","de = remove, hydr = water"]
+].forEach(([w,lit,parts],i,arr)=>EG("Roots: Break It Apart",`Using its roots, what does "${w}" literally mean?`,lit,shuffle(arr.filter(x=>x[0]!==w).map(x=>x[1])).slice(0,3),parts));
+
+/* Spelling: pick the correct spelling (the typed Learn stage practices it too) */
+[
+ ["psychology",["psycology","sychology","psychollogy"]],["chronological",["cronological","chronologicle","chronalogical"]],
+ ["rhythm",["rythm","rhythym","rhthym"]],["thermometer",["thermomiter","thermometor","themometer"]],
+ ["sympathy",["simpathy","sympathey","sympothy"]],["photosynthesis",["photosinthesis","fotosynthesis","photosynthasis"]],
+ ["aquarium",["aquareum","acquarium","aquariam"]],["beneficial",["benificial","beneficail","benefecial"]],
+ ["interrupt",["interupt","enterrupt","interrup"]],["dictionary",["dictionery","dictionairy","dicshionary"]],
+ ["democracy",["democrasy","demacracy","democrecy"]],["audience",["audiance","audeince","odience"]],
+ ["vocabulary",["vocabulery","vocabularry","vocabulairy"]],["telescope",["teliscope","telescoap","tellescope"]],
+ ["geography",["geografy","geograpy","jeography"]],["fragile",["fragle","fragil","fradgile"]],
+ ["separate",["seperate","separete","seprate"]],["definitely",["definately","defenitely","definitly"]],
+ ["necessary",["neccessary","necesary","neccesary"]],["occurred",["occured","ocurred","occurd"]]
+].forEach(([w,bad])=>BANK.push({s:"eng",t:"Spelling",q:"Which spelling is correct?",a:[w,...bad],alts:bad,why:`Correct spelling: ${w}.`,term:w,say:true,def:`Listen 🔊 and spell the word (${w.length} letters, starts with "${w[0]}")`}));
+
+/* ----- Chapter 1: Subject-Verb Agreement ----- */
+const C1="Grammar Ch. 1: Subject-Verb Agreement";
+EG(C1,"The box of old trophies ___ in the garage.","is",["are"],"Cross out the prepositional phrase \"of old trophies.\" The subject is BOX (singular) → is.");
+EG(C1,"The members of the band ___ practicing tonight.","are",["is"],"Cross out \"of the band.\" Subject = MEMBERS (plural) → are.");
+EG(C1,"Each of the students ___ a locker.","has",["have"],"EACH is always singular, even with \"of the students\" after it.");
+EG(C1,"Everyone in my classes ___ about the test.","knows",["know"],"Everyone, everybody, someone, anyone, no one, nobody = singular.");
+EG(C1,"Neither of my sisters ___ to go.","wants",["want"],"NEITHER and EITHER are singular.");
+EG(C1,"Both of the dogs ___ loudly at night.","bark",["barks"],"BOTH, FEW, MANY, SEVERAL = always plural.");
+EG(C1,"Several of the cookies ___ burned.","were",["was"],"SEVERAL is always plural.");
+EG(C1,"Some of the pizza ___ left.","is",["are"],"SOME, ALL, MOST, ANY, NONE: look at the noun after \"of.\" Pizza = singular → is.");
+EG(C1,"Some of the pizzas ___ left.","are",["is"],"SOME depends on the noun after \"of.\" Pizzas = plural → are.");
+EG(C1,"All of the milk ___ gone.","is",["are"],"ALL + milk (singular) → is.");
+EG(C1,"Most of the players ___ tired.","are",["is"],"MOST + players (plural) → are.");
+EG(C1,"Maya and her brother ___ to the same school.","go",["goes"],"Two subjects joined by AND = plural.");
+EG(C1,"Either the coach or the players ___ the equipment.","carry",["carries"],"With OR / NOR, the verb agrees with the subject CLOSER to it: players → carry.");
+EG(C1,"Neither the players nor the coach ___ happy about the call.","is",["are"],"OR/NOR: agree with the closer subject: coach → is.");
+EG(C1,"There ___ three books on my desk.","are",["is"],"In THERE/HERE sentences the subject comes AFTER the verb: books → are.");
+EG(C1,"Here ___ the answer to your question.","is",["are"],"Flip it: \"The answer is here.\" Answer = singular.");
+EG(C1,"The team ___ celebrating its win.","is",["are"],"A collective noun (team, class, family, band) acting as one unit = singular.");
+EG(C1,"The news ___ good today.","is",["are"],"Some nouns end in -s but are singular: news, mathematics, physics.");
+EG(C1,"Ten dollars ___ too much for that snack.","is",["are"],"Amounts of money, time, or distance treated as one amount = singular.");
+EG(C1,"She ___ like spicy food.","doesn't",["don't"],"He/she/it + DOESN'T. (Say \"does not\" to check.)");
+EG(C1,"Which sentence is correct?","One of my friends plays the drums.",["One of my friends play the drums."],"Cross out \"of my friends.\" Subject = ONE → plays.");
+EG(C1,"Which sentence is correct?","The list of chores was taped to the fridge.",["The list of chores were taped to the fridge."],"Subject = LIST (singular), not chores.");
+EG(C1,"Which sentence is correct?","Nobody in the classes was absent.",["Nobody in the classes were absent."],"NOBODY = singular.");
+EG(C1,"Which sentence is correct?","Peanut butter and jelly is my favorite sandwich.",["Peanut butter and jelly are my favorite sandwich."],"When two things joined by AND are thought of as ONE thing, use a singular verb.");
+EG(C1,"Find the subject: \"The color of the leaves changes in the fall.\"","color",["leaves","fall","changes"],"Prepositional phrases (of the leaves, in the fall) never contain the subject.");
+
+/* ----- Chapter 2: Common Errors (confusing words) ----- */
+const C2="Grammar Ch. 2: Common Errors";
+EG(C2,"___ going to the game after school.","They're",["Their","There"],"They're = THEY ARE. Test: \"They are going\" works.");
+EG(C2,"The students left ___ backpacks in the gym.","their",["there","they're"],"THEIR shows ownership (their backpacks).");
+EG(C2,"Put the boxes over ___.","there",["their","they're"],"THERE = a place (it has \"here\" in it).");
+EG(C2,"___ raining again.","It's",["Its"],"It's = IT IS. Test: \"It is raining.\"");
+EG(C2,"The dog wagged ___ tail.","its",["it's"],"ITS (no apostrophe) = belongs to it. Just like his/hers, no apostrophe.");
+EG(C2,"___ going to love this movie.","You're",["Your"],"You're = YOU ARE.");
+EG(C2,"Don't forget ___ jacket.","your",["you're"],"YOUR = belongs to you.");
+EG(C2,"I ate ___ much candy.","too",["to","two"],"TOO = also, or more than enough.");
+EG(C2,"We walked ___ the store.","to",["too","two"],"TO = direction, or part of a verb (to run).");
+EG(C2,"I have ___ brothers.","two",["to","too"],"TWO = the number 2.");
+EG(C2,"___ jacket is on the floor?","Whose",["Who's"],"WHOSE = belongs to whom. WHO'S = who is.");
+EG(C2,"___ coming to the party?","Who's",["Whose"],"Who's = WHO IS.");
+EG(C2,"My brother is taller ___ I am.","than",["then"],"THAN compares. THEN = time (first this, then that).");
+EG(C2,"We ate dinner, and ___ we watched a movie.","then",["than"],"THEN = next / at that time.");
+EG(C2,"The rain will ___ our plans.","affect",["effect"],"AFFECT is usually the verb (action). EFFECT is usually the noun (result). Remember: A = Action.");
+EG(C2,"The medicine had a strong ___.","effect",["affect"],"EFFECT is the noun (the result).");
+EG(C2,"Everyone came ___ Jake.","except",["accept"],"EXCEPT = leaving out. ACCEPT = receive/agree.");
+EG(C2,"Please ___ my apology.","accept",["except"],"ACCEPT = to receive.");
+EG(C2,"Don't ___ your keys.","lose",["loose"],"LOSE (one o) = misplace. LOOSE = not tight.");
+EG(C2,"My shoelace is ___.","loose",["lose"],"LOOSE = not tight.");
+EG(C2,"Which is correct?","I could have finished sooner.",["I could of finished sooner."],"Never \"could of / should of / would of.\" It's could HAVE (could've).");
+EG(C2,"Which is correct?","We laughed a lot.",["We laughed alot."],"A LOT is always two words.");
+EG(C2,"Which sentence has NO errors?","They're bringing their own snacks over there.",["Their bringing they're own snacks over their.","There bringing their own snacks over they're.","They're bringing there own snacks over their."],"They're = they are; their = theirs; there = place.");
+EG(C2,"Which sentence has NO errors?","It's time for the cat to eat its dinner.",["Its time for the cat to eat it's dinner.","It's time for the cat to eat it's dinner.","Its time for the cat to eat its dinner."],"It's = it is; its = belonging to it.");
+
+/* ----- Chapter 3: Pronouns ----- */
+const C3="Grammar Ch. 3: Pronouns";
+EG(C3,"Sam and ___ went to the mall.","I",["me","myself"],"Cover \"Sam and\": \"I went\" (not \"me went\"). Subjects use I, he, she, we, they.");
+EG(C3,"The coach gave the award to Lily and ___.","me",["I","myself"],"Cover \"Lily and\": \"gave the award to me.\" After a verb or preposition use me, him, her, us, them.");
+EG(C3,"Just between you and ___, I think we'll win.","me",["I"],"BETWEEN is a preposition → me. \"Between you and I\" is a common error.");
+EG(C3,"___ and her mom baked cookies.","She",["Her"],"Cover \"and her mom\": \"She baked.\"");
+EG(C3,"Mr. Diaz picked Kayla and ___ for the team.","him",["he"],"Cover \"Kayla and\": \"picked him.\"");
+EG(C3,"My sister is taller than ___.","I",["me"],"Finish the sentence: \"taller than I [am].\"");
+EG(C3,"___ students need a longer lunch.","We",["Us"],"Drop the noun: \"We need a longer lunch.\"");
+EG(C3,"The principal talked to ___ students.","us",["we"],"Drop the noun: \"talked to us.\"");
+EG(C3,"Each of the boys forgot ___ permission slip.","his",["their"],"EACH is singular, and the antecedent is a boy → his.");
+EG(C3,"Neither Maria nor Jen brought ___ calculator.","her",["their"],"NEITHER...NOR with two singular subjects → singular pronoun (her).");
+EG(C3,"The team won ___ first game.","its",["their"],"A collective noun acting as one unit takes a singular pronoun → its.");
+EG(C3,"The dogs wagged ___ tails.","their",["its","his"],"Dogs = plural → their.");
+EG(C3,"___ is calling?","Who",["Whom"],"WHO = subject (he/she). Answer: \"HE is calling\" → who.");
+EG(C3,"To ___ should I give this?","whom",["who"],"WHOM = object (him/her). \"Give this to HIM\" → whom. Him and whom both end in M!");
+EG(C3,"Which sentence is correct?","Tara and I finished the project.",["Tara and myself finished the project.","Myself and Tara finished the project.","Me and Tara finished the project."],"Use MYSELF only when you already said I in the sentence (\"I did it myself\").");
+EG(C3,"Which sentence is correct?","The teacher gave Owen and me extra credit.",["The teacher gave Owen and I extra credit.","The teacher gave Owen and myself extra credit.","The teacher gave I and Owen extra credit."],"Cover \"Owen and\": \"gave me.\"");
+EG(C3,"Which sentence is correct?","He and she are cousins.",["Him and her are cousins.","Him and she are cousins.","He and her are cousins."],"Subjects: he, she.");
+EG(C3,"An antecedent is…","the word a pronoun refers back to",["a word that describes a verb","the subject of every sentence","a word that joins two sentences"],"In \"Ruby grabbed her book,\" Ruby is the antecedent of her.");
+EG(C3,"What is wrong with this sentence: \"When Jess talked to Ava, she was upset.\"","It's unclear who \"she\" refers to",["\"she\" should be \"her\"","\"talked\" should be \"talk\"","Nothing is wrong"],"Vague pronoun: rewrite to name who was upset.");
+EG(C3,"I did the whole project ___.","myself",["me","I"],"Reflexive (myself) is correct when it refers back to I.");
+
+const ENG_RULES = [
+ ["Prepositional phrases","Cross them out; the subject is never inside one (The box OF TOYS is…)"],
+ ["Each, every, either, neither, everyone, anybody, nobody","Always singular → is / has / his or her"],
+ ["Both, few, many, several","Always plural → are / have / their"],
+ ["Some, all, most, any, none","Look at the noun after \"of\": some of the pie IS / some of the pies ARE"],
+ ["Subjects joined by AND","Plural (Mia and Leo ARE)"],
+ ["Subjects joined by OR / NOR","Verb agrees with the closer subject"],
+ ["There / here sentences","Subject comes after the verb; flip it to check"],
+ ["Collective nouns (team, class, family)","Usually singular when acting as one group"],
+ ["Don't vs. doesn't","He/she/it DOESN'T; I/you/we/they DON'T"],
+ ["their / there / they're","belongs to them / a place / they are"],
+ ["its / it's","belongs to it / it is"],
+ ["your / you're","belongs to you / you are"],
+ ["to / too / two","direction / also, too much / the number 2"],
+ ["whose / who's","belongs to whom / who is"],
+ ["than / then","compare / time"],
+ ["affect / effect","verb (action) / noun (result)"],
+ ["accept / except","receive / leave out"],
+ ["lose / loose","misplace / not tight"],
+ ["could have (not could of)","Also should have, would have"],
+ ["I vs. me","Cover the other person: \"Sam and I went\" / \"gave it to Sam and me\""],
+ ["Between you and ___","me (between is a preposition)"],
+ ["Taller than ___","I: finish the thought, \"than I am\""],
+ ["We / us + noun","Drop the noun to test: We students… / to us students"],
+ ["Who vs. whom","who = he/she (subject), whom = him/her (object)"],
+ ["Myself","Only when \"I\" is already in the sentence"]
+];
+
+{ const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
-const topics = [...new Set(BANK.map(b=>b.t))];
+let SUBJ=(()=>{try{return localStorage.getItem("ruby-subj")||"bio"}catch(e){return "bio"}})();
+let CUR="learn";
+function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))]; }
+function selOpts(){
+  const u = SUBJ==="bio"
+    ? '<option value="all">Everything (all Biology)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
+    : '<option value="all">Everything (all English)</option><option value="u:Roots">All Greek &amp; Latin Roots</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
+  return u+topicsFor().map(t=>`<option>${t}</option>`).join("");
+}
+function setSubj(x){ SUBJ=x; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
+  document.querySelectorAll("#subj button").forEach(b=>b.classList.toggle("on",b.dataset.s===x)); show(CUR); }
 
 /* ===== tabs ===== */
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function show(tab){
+  CUR=tab;
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
   ({learn:learnHome,quiz:quizHome,cards:cardsView,notes:notesView,stats:statsView})[tab]();
   window.scrollTo(0,0);
@@ -284,13 +493,13 @@ function show(tab){
 /* ===== QUIZ ===== */
 let Q=null;
 function quizHome(){
-  const missedCount = store.missed.length;
+  const myMissed = BANK.filter(b=>b.s===SUBJ&&store.missed.includes(b.id)); const missedCount = myMissed.length;
   app.innerHTML = `
   <div class="card">
     <h2 style="margin:0 0 4px">Practice Test</h2>
-    <p class="muted" style="margin:0">${BANK.length} questions in the bank. Answers shuffle every time.</p>
+    <p class="muted" style="margin:0">${BANK.filter(b=>b.s===SUBJ).length} questions in the bank. Answers shuffle every time.</p>
     <label for="topic">Topic</label>
-    <select id="topic"><option value="all">Everything (all units)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
+    <select id="topic">${selOpts()}</select>
     <label for="len">How many questions?</label>
     <select id="len"><option value="10">10 (quick)</option><option value="20" selected>20</option><option value="999">All of them</option></select>
     <button class="btn" id="go">Start quiz</button>
@@ -298,10 +507,10 @@ function quizHome(){
   </div>`;
   $("#go").onclick=()=>{
     const t=$("#topic").value, n=+$("#len").value;
-    let pool = BANK.filter(b=>t==="all"||(t.startsWith("u:")?b.t.startsWith(t.slice(2)):b.t===t));
+    let pool = poolFor(t);
     startQuiz(shuffle(pool).slice(0,n), $("#topic").selectedOptions[0].text);
   };
-  $("#redo").onclick=()=>startQuiz(shuffle(BANK.filter(b=>store.missed.includes(b.q))),"Missed questions");
+  $("#redo").onclick=()=>startQuiz(shuffle(myMissed),"Missed questions");
 }
 function startQuiz(items,label){
   Q={items:items.map(b=>({...b,opts:shuffle(b.a)})),i:0,score:0,wrong:[],label};
@@ -324,7 +533,7 @@ function answer(k){
   const it=Q.items[Q.i], pick=it.opts[k], correct=it.a[0], ok=pick===correct;
   document.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true;
     if(it.opts[j]===correct) b.classList.add("right"); else if(j===k) b.classList.add("wrong"); });
-  if(ok) Q.score++; else Q.wrong.push({q:it.q,pick,correct,why:it.why});
+  if(ok) Q.score++; else Q.wrong.push({id:it.id,q:it.q,pick,correct,why:it.why});
   const last=Q.i===Q.items.length-1;
   $("#after").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?"Correct! 🎉":"Not quite."}</b> ${esc(it.why)}</div>
   <button class="btn" id="next">${last?"See my score":"Next question →"}</button>`;
@@ -334,8 +543,8 @@ function answer(k){
 function finish(){
   const n=Q.items.length, pct=Math.round(Q.score/n*100);
   // update missed list: add wrong ones, remove ones answered right this time
-  const wrongSet=new Set(Q.wrong.map(w=>w.q));
-  const asked=new Set(Q.items.map(i=>i.q));
+  const wrongSet=new Set(Q.wrong.map(w=>w.id));
+  const asked=new Set(Q.items.map(i=>i.id));
   store.missed=[...new Set([...store.missed.filter(q=>!asked.has(q)||wrongSet.has(q)),...wrongSet])];
   store.history.unshift({d:new Date().toISOString(),score:Q.score,n,pct,label:Q.label});
   store.history=store.history.slice(0,50); save(store);
@@ -355,7 +564,7 @@ function finish(){
       <div style="color:var(--bad)">Your answer: ${esc(w.pick)}</div>
       <div style="color:var(--good)">Correct: ${esc(w.correct)}</div>
       <div class="muted" style="margin-top:4px">${esc(w.why)}</div></div>`).join("")}</div>`:""}`;
-  const items=Q.items, wrongItems=BANK.filter(b=>wrongSet.has(b.q)), label=Q.label;
+  const items=Q.items, wrongItems=BANK.filter(b=>wrongSet.has(b.id)), label=Q.label;
   $("#again").onclick=()=>startQuiz(shuffle(items),label);
   if($("#redoMiss")) $("#redoMiss").onclick=()=>startQuiz(shuffle(wrongItems),"Missed questions");
   $("#home").onclick=quizHome;
@@ -363,9 +572,10 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKS={"Cells":CARDS,"Evolution":EVO_CARDS};
+const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Roots":ROOT_CARDS,"Grammar Rules":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
+  const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
   const D=DECKS[F.name]; const c=D[F.deck[F.i]];
   const front=F.reverse?c[1]:c[0], back=F.reverse?c[0]:c[1];
   app.innerHTML=`
@@ -384,6 +594,11 @@ function cardsView(){
 
 /* ===== NOTES ===== */
 function notesView(){
+  if(SUBJ==="eng"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
+    <table>${ENG_RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
+    <div class="card"><h2 style="margin:0 0 6px">🏛️ Greek &amp; Latin Roots</h2>
+    <table><tr><th>Root</th><th>Meaning</th><th>Examples</th></tr>${ROOTS.map(r=>`<tr><td><b>${esc(r[0])}</b><div class="muted" style="font-size:.8rem">${r[2]}</div></td><td>${esc(r[1])}</td><td>${esc(r[3])}</td></tr>`).join("")}</table>
+    <p class="muted">Tip: break long words into pieces. <b>tele</b> + <b>phon</b> = "far sound."</p></div>`; return; }
   app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🔬 Cells (Ch. 8)</h2>
   <details open><summary>⚠️ Fix These in Your Notes</summary>
    <p><b>Nucleus:</b> your vocab sheet says "center of an atom." That's the chemistry meaning! In biology the nucleus is the organelle that holds the cell's DNA and controls the cell.</p>
@@ -487,8 +702,8 @@ function lload(){ try{ return JSON.parse(localStorage.getItem(LKEY))||{}; }catch
 function lsave(){ try{ localStorage.setItem(LKEY,JSON.stringify(LP)); }catch(e){} }
 let LP=lload();               // { [question]: {lvl:0|1|2, miss:n} }
 let L=null;                   // current session
-const lv = it => (LP[it.q]||{lvl:0}).lvl;
-function poolFor(sel){ return BANK.filter(b=>sel==="all"||(sel.startsWith("u:")?b.t.startsWith(sel.slice(2)):b.t===sel)); }
+const lv = it => (LP[it.id]||{lvl:0}).lvl;
+function poolFor(sel){ return BANK.filter(b=>b.s===SUBJ).filter(b=>sel==="all"||(sel.startsWith("u:")?b.t.startsWith(sel.slice(2)):b.t===sel)); }
 function norm(s){ return String(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,""); }
 function close(a,b){ a=norm(a); b=norm(b); if(a===b) return true; if(!a) return false;
   if(Math.abs(a.length-b.length)>2) return false;
@@ -497,7 +712,7 @@ function close(a,b){ a=norm(a); b=norm(b); if(a===b) return true; if(!a) return 
   return d[a.length][b.length] <= (b.length>7?2:1); }
 
 function bar(pool){
-  const n=pool.length, m=pool.filter(i=>lv(i)===2).length, l=pool.filter(i=>lv(i)===1||(LP[i.q]&&LP[i.q].miss&&lv(i)===0)).length;
+  const n=pool.length, m=pool.filter(i=>lv(i)===2).length, l=pool.filter(i=>lv(i)===1||(LP[i.id]&&LP[i.id].miss&&lv(i)===0)).length;
   return `<div style="display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--line);margin:8px 0 6px">
     <i style="width:${m/n*100}%;background:var(--good)"></i><i style="width:${l/n*100}%;background:var(--warn)"></i></div>
     <div class="muted" style="display:flex;justify-content:space-between;font-size:.85rem">
@@ -505,31 +720,31 @@ function bar(pool){
 }
 
 function learnHome(){
-  const sel = L?L.sel:"⭐ Ones I Missed Before";
+  const sel = L&&L.s===SUBJ?L.sel:(SUBJ==="bio"?"⭐ Ones I Missed Before":"all");
   app.innerHTML=`<div class="card">
     <h2 style="margin:0 0 4px">Learn</h2>
     <p class="muted" style="margin:0">Study in rounds of ${ROUND}. Anything you miss comes back until you get it. Vocab words switch to typing once you know them.</p>
     <label for="lsel">What do you want to learn?</label>
-    <select id="lsel"><option value="all">Everything (all units)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>${topics.map(t=>`<option>${t}</option>`).join("")}</select>
+    <select id="lsel">${selOpts()}</select>
     <div id="lbar"></div>
     <button class="btn" id="lgo">Start learning</button>
     <button class="btn ghost" id="lreset">Reset progress for this set</button>
   </div>`;
   const s=$("#lsel"); s.value=sel;
   const upd=()=>{ const p=poolFor(s.value); $("#lbar").innerHTML=bar(p);
-    const done=p.every(i=>lv(i)===2), any=p.some(i=>LP[i.q]);
+    const done=p.every(i=>lv(i)===2), any=p.some(i=>LP[i.id]);
     $("#lgo").textContent = done?"🎉 All mastered: review again":(any?"Continue learning":"Start learning"); };
   s.onchange=upd; upd();
   $("#lgo").onclick=()=>{ const p=poolFor(s.value);
-    if(p.every(i=>lv(i)===2)) p.forEach(i=>delete LP[i.q]), lsave();
-    L={sel:s.value,label:s.selectedOptions[0].text,pool:p,roundNo:0}; nextRound(); };
-  $("#lreset").onclick=()=>{ if(confirm("Start this set over from scratch?")){ poolFor(s.value).forEach(i=>delete LP[i.q]); lsave(); upd(); } };
+    if(p.every(i=>lv(i)===2)) p.forEach(i=>delete LP[i.id]), lsave();
+    L={s:SUBJ,sel:s.value,label:s.selectedOptions[0].text,pool:p,roundNo:0}; nextRound(); };
+  $("#lreset").onclick=()=>{ if(confirm("Start this set over from scratch?")){ poolFor(s.value).forEach(i=>delete LP[i.id]); lsave(); upd(); } };
 }
 
 function nextRound(){
   const p=L.pool, notDone=p.filter(i=>lv(i)<2);
   if(!notDone.length) return learnDone();
-  const learning=shuffle(notDone.filter(i=>LP[i.q])), fresh=shuffle(notDone.filter(i=>!LP[i.q]));
+  const learning=shuffle(notDone.filter(i=>LP[i.id])), fresh=shuffle(notDone.filter(i=>!LP[i.id]));
   L.queue=[...learning.slice(0,4),...fresh,...learning.slice(4)].slice(0,ROUND);
   L.queue=shuffle(L.queue); L.results=[]; L.retry=[]; L.roundNo++; L.i=0;
   learnAsk();
@@ -545,19 +760,21 @@ function learnAsk(){
   let body;
   if(typed){
     const def = it.def;
-    body=`<span class="tag">✍️ Type the term</span>
+    body=`<span class="tag">${it.say?"✍️ Spell it":"✍️ Type the answer"}</span>
       <div class="q">${esc(def)}</div>
+      ${it.say?'<button class="btn ghost" id="spk" style="margin:0 0 10px">🔊 Hear the word</button>':''}
       <input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" style="width:100%;padding:14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem">
       <div class="row"><button class="btn ghost" id="dk">Don't know</button><button class="btn" id="sub">Answer</button></div>
       <div id="after"></div>`;
   } else {
     let opts;
-    if(it.term){ const others=shuffle(BANK.filter(b=>b.term&&b.t===it.t&&b.term!==it.term).map(b=>b.term)).slice(0,3); opts=shuffle([it.term,...others]); }
+    if(it.alts) opts=shuffle([it.term||it.a[0],...it.alts]);
+    else if(it.term){ const others=shuffle(BANK.filter(b=>b.term&&b.t===it.t&&b.term!==it.term).map(b=>b.term)).slice(0,3); opts=shuffle([it.term,...others]); }
     else opts=shuffle(it.a);
     it._opts=opts;
     body=`<span class="tag">${esc(it.t)}</span>
-      <div class="q">${esc(it.term?it.def:it.q)}</div>
-      ${it.term?'<div class="muted" style="margin:-6px 0 8px">Choose the matching term</div>':''}
+      <div class="q">${esc(it.term&&!it.alts?it.def:it.q)}</div>
+      ${it.term&&!it.alts?'<div class="muted" style="margin:-6px 0 8px">Choose the matching term</div>':''}
       <div id="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div>
       <div class="row"><button class="btn ghost" id="dk" style="margin-top:4px">Don't know</button></div>
       <div id="after"></div>`;
@@ -568,6 +785,7 @@ function learnAsk(){
     ${body}</div>`;
   if(typed){
     const inp=$("#ans"); inp.focus();
+    if(it.say){ const sp=()=>{ try{ const u=new SpeechSynthesisUtterance(it.term); u.rate=.8; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }; $("#spk").onclick=sp; sp(); }
     const go=()=>gradeTyped(it,inp.value);
     $("#sub").onclick=go; inp.onkeydown=e=>{ if(e.key==="Enter") go(); };
     $("#dk").onclick=()=>gradeTyped(it,"");
@@ -578,9 +796,9 @@ function learnAsk(){
 }
 
 function record(it,ok){
-  const r=LP[it.q]||{lvl:0,miss:0};
+  const r=LP[it.id]||{lvl:0,miss:0};
   if(ok) r.lvl=Math.min(2,r.lvl+1); else { r.lvl=0; r.miss=(r.miss||0)+1; }
-  LP[it.q]=r; lsave();
+  LP[it.id]=r; lsave();
   const prev=L.results.find(x=>x.it===it);
   if(prev) prev.ok = prev.ok && ok; else L.results.push({it,ok});
   if(!ok && !L.retry.includes(it)) L.retry.push(it);
@@ -616,7 +834,7 @@ function feedback(ok, extra, it, canOverride){
   const go=()=>{ L.i++; learnAsk(); };
   $("#next").onclick=go;
   if(canOverride) $("#ovr").onclick=()=>{
-    const r=LP[it.q]; r.lvl=2; r.miss=Math.max(0,r.miss-1); lsave();
+    const r=LP[it.id]; r.lvl=2; r.miss=Math.max(0,r.miss-1); lsave();
     const res=L.results.find(x=>x.it===it); if(res) res.ok=true;
     L.retry=L.retry.filter(x=>x!==it); go(); };
   if(ok){ const t=setTimeout(go,1100); $("#next").onclick=()=>{clearTimeout(t);go();}; }
@@ -643,7 +861,7 @@ function roundSummary(){
 }
 
 function learnDone(){
-  const p=L.pool, tough=p.filter(i=>(LP[i.q]||{}).miss>0).sort((a,b)=>LP[b.q].miss-LP[a.q].miss).slice(0,8);
+  const p=L.pool, tough=p.filter(i=>(LP[i.id]||{}).miss>0).sort((a,b)=>LP[b.id].miss-LP[a.id].miss).slice(0,8);
   app.innerHTML=`<div class="card center">
     <div style="font-size:3rem">🏆</div><h2 style="margin:4px 0">You mastered all ${p.length}!</h2>
     <p class="muted">${esc(L.label)}</p>
@@ -652,11 +870,12 @@ function learnDone(){
     <button class="btn ghost" id="home2">Pick another set</button></div>
     ${tough.length?`<div class="card"><h3 style="margin:0 0 6px">Trickiest for you</h3>${tough.map(i=>`<div class="miss"><b>${esc(i.term||i.q)}</b><div class="muted">${esc(i.term?i.def:i.a[0])}</div></div>`).join("")}</div>`:""}`;
   $("#tst").onclick=()=>{ show("quiz"); $("#topic").value=L.sel; };
-  $("#again").onclick=()=>{ p.forEach(i=>delete LP[i.q]); lsave(); L.roundNo=0; nextRound(); };
+  $("#again").onclick=()=>{ p.forEach(i=>delete LP[i.id]); lsave(); L.roundNo=0; nextRound(); };
   $("#home2").onclick=learnHome;
 }
 
-learnHome();
+document.querySelectorAll("#subj button").forEach(b=>b.onclick=()=>setSubj(b.dataset.s));
+setSubj(SUBJ);
 </script>
 </body>
 </html>
