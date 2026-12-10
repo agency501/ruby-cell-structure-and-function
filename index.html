@@ -28,7 +28,7 @@ header{padding:20px 0 8px}
 h1{font-size:1.5rem;margin:0}
 .sub{color:var(--muted);margin:4px 0 0;font-size:.95rem}
 nav{display:flex;gap:6px;margin:14px 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;position:sticky;top:6px;z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 2px;border-radius:10px;font-size:.9rem;font-weight:600}
+nav button{flex:1;border:0;background:none;color:var(--ink);padding:10px 1px;border-radius:10px;font-size:.8rem;font-weight:600}
 nav button.on{background:var(--brand);color:var(--brand-ink)}
 #subj button{background:var(--brand-soft);color:var(--ink)}
 #subj button.on{background:var(--brand);color:var(--brand-ink)}
@@ -78,6 +78,7 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <nav>
   <button data-tab="learn" class="on">Learn</button>
   <button data-tab="quiz">Test</button>
+  <button data-tab="lab">Lab</button>
   <button data-tab="cards">Cards</button>
   <button data-tab="notes">Notes</button>
   <button data-tab="stats">Scores</button>
@@ -812,6 +813,115 @@ LIT.push(["Foreshadowing","Hints or clues about what is to come later in the sto
 GATSBY_CARDS.push(["Foreshadowing","Hints or clues about what is to come later in the story"],["Atmosphere","The overall mood or feeling of a setting"]);
 const POETRY_CARDS=[...Object.values(POETRY).flat().map(([n,d,ex])=>[n,ex?`${d}. Example: ${ex}`:d]),...FEET.map(([n,d,ex])=>[n,`${d}. Example: ${ex}`]),...STANZAS.map(([n,k])=>[n,`${k} lines`])];
 
+/* ===== BIOLOGY: Semester Final Mock Test + Photosynthesis + Microscopes ===== */
+const BG=(t,q,right,wrongs,why)=>BANK.push({s:"bio",t,q,a:[right,...wrongs],why});
+
+/* --- The mock test itself (answers from the key) --- */
+const MK="📝 Mock Final Test";
+BG(MK,"A breeder repeatedly chooses the sweetest tomato plants to produce the next generation.","Artificial selection",["Adaptation","Biogeography","Fitness"],"Humans choosing which plants reproduce = artificial selection.");
+BG(MK,"A researcher maps where a group of related lizards lives on an island chain.","Biogeography",["Adaptation","Fitness","Artificial selection"],"Biogeography = the study of where organisms live (past and present).");
+BG(MK,"An inherited coat pattern helps an animal avoid predators and leave more offspring.","Adaptation",["Fitness","Biogeography","Artificial selection"],"The helpful inherited TRAIT = adaptation.");
+BG(MK,"A measure of how successfully an individual survives and reproduces in its environment.","Fitness",["Adaptation","Biogeography","Artificial selection"],"Fitness = the \"score\" for surviving and reproducing.");
+BG(MK,"Which observation would most interest Darwin as evidence of a link between island and mainland species?","Island birds resemble mainland birds but have different beak shapes",["The islands have more rain","The islands have different soils","The mainland has larger lakes"],"Similar but different = related species that changed.");
+BG(MK,"Which claim applies Lyell's reasoning?","Ancient dunes formed by wind processes like those we see today",["Ancient landforms always appeared suddenly","Wind moved sand only after people observed it","Physical laws changed when the dunes formed"],"Lyell: the same processes we see today shaped the past.");
+BG(MK,"A fish species releases thousands of eggs, but food is limited. What follows from Malthus's reasoning?","Some offspring will fail to survive and reproduce",["All young fish survive","Food increases as soon as eggs hatch","Each fish will change its inherited traits"],"More offspring than resources → not all survive.");
+BG(MK,"In dry years, birds with deeper inherited beaks crack more seeds and raise more chicks. What change is likely after several dry generations?","Deep beaks will become more common",["Adult birds will decide to grow deeper beaks","Shallow beaks will become more common","The beak distribution must stay the same"],"Natural selection: the trait that helps leave more offspring spreads.");
+BG(MK,"A mole's forelimb and a dolphin's flipper share the same basic bone pattern. What best explains that pattern?","Inheritance from a common ancestor",["Identical environments","Identical functions","Independent origins"],"Homologous structures = shared ancestry.");
+BG(MK,"A cave fish has greatly reduced eyes inherited from sighted ancestors. How are its eyes best described?","Vestigial",["Analogous to every other fish eye","A newly acquired trait","A fossil"],"Vestigial = inherited, but lost most of its function.");
+BG(MK,"A cell uses this structure to assemble a chain of amino acids.","Ribosome",["Cytoskeleton","Golgi apparatus","Lysosome"],"A chain of amino acids = a protein. Ribosomes make proteins.");
+BG(MK,"A cell uses this network to support its shape and help move structures inside it.","Cytoskeleton",["Ribosome","Golgi apparatus","Lysosome"],"Cytoskeleton = support + movement.");
+BG(MK,"A cell uses this compartment to digest worn-out cell parts.","Lysosome",["Ribosome","Cytoskeleton","Golgi apparatus"],"Lysosomes = the cleanup crew.");
+BG(MK,"A cell uses this structure to modify, sort, and package material arriving from the ER.","Golgi apparatus",["Lysosome","Ribosome","Cytoskeleton"],"Golgi = the post office.");
+BG(MK,"A student wants to watch living cheek cells over time and then examine fine details inside a prepared cell. Which tools fit, in order?","Light microscope, TEM",["SEM, light microscope","TEM, SEM","Light microscope, SEM"],"Living = light microscope. INSIDE details = TEM (transmission). SEM shows only the surface.");
+BG(MK,"A microbe has DNA, ribosomes, and a cell membrane. Its DNA is in a region with no surrounding membrane. What supports classifying it as prokaryotic?","It has no membrane-enclosed nucleus",["It contains a cell membrane","It has ribosomes","It contains DNA"],"ALL cells have DNA, ribosomes, and a membrane. No nucleus = prokaryote.");
+BG(MK,"Which one represents active transport?","A pump uses energy to move ions toward higher ion concentration",["Water moves through a channel toward higher solute concentration","Oxygen crosses directly from higher to lower concentration","Ions move downhill through an open protein channel"],"Energy + moving AGAINST the gradient (low → high) = active transport.");
+BG(MK,"A plant cell is placed in a solution with fewer solute particles per mL than the cell. What happens at first?","Water enters overall and the cell becomes firmer",["Water leaves overall and the cell becomes firmer","Water enters overall and the cell loses firmness","Water stops moving across the membrane"],"Outside is hypotonic → water moves IN (toward more solute). The cell wall pushes back, so the cell gets firm (turgid).");
+BG(MK,"What happens to water molecules after a cell reaches equilibrium in an isotonic solution?","They cross in both directions at equal rates",["They stop crossing the membrane","They cross only toward the inside","They cross only toward the outside"],"Molecules never stop moving. At equilibrium, in = out.");
+BG(MK,"Which sequence goes from least to most complex?","Cardiac muscle cell → cardiac tissue → heart → circulatory system",["Heart → cardiac muscle cell → cardiac tissue → circulatory system","Cardiac tissue → heart → cardiac muscle cell → circulatory system","Cardiac muscle cell → heart → cardiac tissue → circulatory system"],"Cell → tissue → organ → organ system.");
+BG(MK,"Fluid that surrounds the thylakoids inside a chloroplast.","Stroma",["Photosystem","NADP⁺","ATP synthase"],"Stroma = the fluid. That's where the Calvin cycle happens.");
+BG(MK,"A group of pigments and proteins in a thylakoid membrane.","Photosystem",["Stroma","NADP⁺","ATP synthase"],"Photosystems I and II capture light energy.");
+BG(MK,"Electron carrier before it accepts high-energy electrons and forms NADPH.","NADP⁺",["Photosystem","Stroma","ATP synthase"],"NADP⁺ (empty) + electrons + H⁺ → NADPH (full).");
+BG(MK,"Enzyme that makes ATP using the flow of H⁺ across a membrane.","ATP synthase",["Photosystem","Stroma","NADP⁺"],"H⁺ flows through ATP synthase like water through a turbine.");
+BG(MK,"A cell uses energy from food to add a phosphate group to ADP. What is the result?","ATP forms and can later power cellular work",["ATP is hydrolyzed","DNA is copied","ADP releases energy as the phosphate is added"],"ADP + P + energy → ATP (a charged battery).");
+BG(MK,"A chlorophyll molecule absorbs a photon. What happens next?","An electron is raised to a higher energy level",["A glucose molecule splits","Carbon dioxide replaces oxygen gas","ATP synthase stops turning"],"Light energy \"excites\" an electron.");
+BG(MK,"What supplies replacement electrons to photosystem II after excited electrons leave?","H₂O",["CO₂","O₂","ATP"],"Water is split. That gives electrons, H⁺, and releases O₂.");
+BG(MK,"Which pair of products from the light-dependent reactions helps drive the Calvin cycle?","ATP and NADPH",["Water and oxygen","Carbon dioxide and glucose","Chlorophyll and oxygen"],"Light reactions make ATP + NADPH; the Calvin cycle spends them to build sugar.");
+BG(MK,"A plant gets enough light. Which change directly reduces the supply of carbon atoms available for building sugar?","Less CO₂ reaches the leaf",["More oxygen leaves the leaf","More water reaches the roots","More photons reach chlorophyll"],"Carbon in glucose comes from CO₂.");
+BG(MK,"Which statement explains why a waxy leaf coating can help a plant keep photosynthesizing during a dry spell?","It slows water loss from the leaf",["It absorbs carbon dioxide for the Calvin cycle","It keeps leaf temperature constant","It directly makes ATP"],"The waxy cuticle keeps water in; photosynthesis needs water.");
+
+/* --- Written-response practice (as multiple choice, with model answers in Notes) --- */
+const WR="📝 Mock Final: Written Responses";
+BG(WR,"A land-mammal fossil is 48 million years old, and a related fully aquatic fossil is 36 million years old. What rock age should you search for a transitional fossil?","About 42 million years ago (between 48 and 36)",["About 60 million years ago","About 10 million years ago","Today's rocks"],"A transitional form should be BETWEEN the two known ages.");
+BG(WR,"Which three traits would you expect in a transitional fossil between a land mammal and an aquatic mammal?","Paddle-like front limbs, shorter hind limbs, a more streamlined body",["Hooves, long legs, fur-covered tail","Gills, scales, fins","Wings, feathers, beak"],"In-between features: part land, part water.");
+BG(WR,"Which microscope is best for FILMING a living, swimming protist?","Light microscope",["SEM","TEM","Electron microscope of any kind"],"Only a light microscope can show living, moving cells.");
+BG(WR,"Which microscope shows a cell's SURFACE in fine 3-D detail?","SEM (scanning electron microscope)",["TEM (transmission electron microscope)","Light microscope","Hand lens"],"Scanning = Surface.");
+BG(WR,"Which microscope shows INTERNAL structures, like membranes inside a cell?","TEM (transmission electron microscope)",["SEM (scanning electron microscope)","Light microscope","Hand lens"],"Transmission = Through (beams pass through thin slices).");
+BG(WR,"Why is an electron microscope unsuitable for filming a living protist?","Samples must be specially prepared and viewed in a vacuum, which kills them",["Electron microscopes can't magnify protists","They only work in color","They're too slow to focus"],"Preparation and vacuum conditions prevent observing living, moving cells.");
+BG(WR,"In a chloroplast, what is a single flattened sac called?","Thylakoid",["Granum","Stroma","Inner membrane"],"Thylakoid = one sac. Granum = a STACK of thylakoids.");
+BG(WR,"In a chloroplast, what is a stack of thylakoids called?","Granum (plural: grana)",["Stroma","Thylakoid","Outer membrane"],"Like a stack of pancakes.");
+BG(WR,"How many membranes surround a chloroplast?","Two: an outer membrane and an inner membrane",["One","Three","None"],"The two envelope boundaries.");
+BG(WR,"During the light reactions, electron transport provides energy to pump H⁺ ions…","into the thylakoid interior (space)",["out into the stroma","out of the chloroplast","into the nucleus"],"This builds up a high concentration of H⁺ inside the thylakoid.");
+BG(WR,"Which way do H⁺ ions flow through ATP synthase?","From inside the thylakoid back out to the stroma, down their gradient",["From the stroma into the thylakoid, against the gradient","Out of the cell","They don't move"],"High → low, through ATP synthase, which uses that flow to make ATP from ADP + phosphate.");
+BG(WR,"What is the balanced summary equation for photosynthesis?","6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂",["C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy","6O₂ + 6H₂O → C₆H₁₂O₆ + 6CO₂","CO₂ + H₂O → O₂ + ATP"],"Carbon dioxide + water + light → glucose + oxygen. (The reverse is cellular respiration.)");
+BG(WR,"Where do the CARBON atoms in glucose come from?","Carbon dioxide (CO₂)",["Water (H₂O)","Oxygen gas","Chlorophyll"],"CO₂ is the carbon source.");
+BG(WR,"Where do the HYDROGEN atoms in glucose come from?","Water (H₂O)",["Carbon dioxide","Sunlight","ATP"],"Water is split, giving hydrogen.");
+BG(WR,"Where does the OXYGEN GAS (O₂) released by plants come from?","Water (H₂O), when it is split",["Carbon dioxide","Glucose","The air"],"Trick question! The O₂ comes from water, not CO₂.");
+BG(WR,"Why do green leaves turn yellow in the fall?","Chlorophyll breaks down, revealing yellow carotenoid pigments that were already there",["The leaves make new yellow pigment","Sunlight bleaches the chlorophyll yellow","Carotenoids replace water in the leaf"],"The yellow was there all along, hidden by green chlorophyll.");
+
+/* --- Photosynthesis concepts --- */
+const PS="Photosynthesis";
+const PS_CARDS=[
+ ["Photosynthesis","Plants use light energy to turn CO₂ and water into glucose and oxygen: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂"],
+ ["Chloroplast","Organelle where photosynthesis happens"],
+ ["Thylakoid","A single flattened sac inside a chloroplast; the light-dependent reactions happen in its membrane"],
+ ["Granum","A stack of thylakoids (plural: grana)"],
+ ["Stroma","The fluid around the thylakoids; where the Calvin cycle happens"],
+ ["Chlorophyll","Green pigment that absorbs light (mostly red and blue, reflects green)"],
+ ["Carotenoids","Yellow and orange pigments that help absorb light; visible in fall when chlorophyll breaks down"],
+ ["Photosystem","A cluster of pigments and proteins in the thylakoid membrane that captures light (Photosystem II and I)"],
+ ["Light-dependent reactions","Happen in the thylakoid membrane; use light and water to make ATP, NADPH, and release O₂"],
+ ["Calvin cycle (light-independent reactions)","Happens in the stroma; uses ATP, NADPH, and CO₂ to build sugar"],
+ ["NADP⁺","Electron carrier that picks up high-energy electrons and H⁺ to become NADPH"],
+ ["NADPH","Carries high-energy electrons from the light reactions to the Calvin cycle"],
+ ["ATP","Adenosine triphosphate: the cell's energy \"currency,\" with 3 phosphates (a charged battery)"],
+ ["ADP","Adenosine diphosphate: 2 phosphates (an uncharged battery); add a phosphate to make ATP"],
+ ["ATP synthase","Enzyme that makes ATP as H⁺ ions flow through it"],
+ ["Electron transport chain","Proteins that pass high-energy electrons along, using their energy to pump H⁺ into the thylakoid"],
+ ["Photon","A packet of light energy"],
+ ["Stomata","Tiny openings in leaves that let CO₂ in and O₂ and water vapor out"],
+ ["Cuticle","Waxy coating on leaves that slows water loss"]
+];
+PS_CARDS.forEach(([n,d])=>BANK.push({s:"bio",t:PS,q:`Which term is this? "${d}"`,a:[n,...shuffle(PS_CARDS.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+BG(PS,"Where do the light-dependent reactions take place?","Thylakoid membranes",["Stroma","Mitochondria","Cell wall"],"Light reactions = thylakoids. Calvin cycle = stroma.");
+BG(PS,"Where does the Calvin cycle take place?","Stroma",["Thylakoid membrane","Nucleus","Cytoplasm outside the chloroplast"],"S for Stroma, S for Sugar-building.");
+BG(PS,"What are the reactants (inputs) of photosynthesis?","Carbon dioxide, water, and light energy",["Glucose and oxygen","Oxygen and water","ATP and glucose"],"Products (outputs) = glucose and oxygen.");
+BG(PS,"What are the products (outputs) of photosynthesis?","Glucose and oxygen",["Carbon dioxide and water","ATP and water","Chlorophyll and glucose"],"C₆H₁₂O₆ + 6O₂.");
+BG(PS,"Why do most plants look green?","Chlorophyll reflects green light and absorbs red and blue",["Chlorophyll absorbs green light","Plants make green sugar","Water in leaves is green"],"We see the color that's REFLECTED.");
+BG(PS,"What is the difference between ATP and ADP?","ATP has 3 phosphates (stores more energy); ADP has 2",["ADP has 3 phosphates; ATP has 2","They are the same molecule","ATP has no phosphates"],"Tri = 3, di = 2. Breaking off a phosphate releases energy.");
+BG(PS,"What happens when water is split during the light reactions?","It provides electrons and H⁺ ions, and releases oxygen gas",["It makes glucose","It absorbs carbon dioxide","It produces ATP directly"],"That's where the O₂ we breathe comes from!");
+BG(PS,"Which factor would most likely INCREASE the rate of photosynthesis (up to a point)?","More light intensity",["Less carbon dioxide","Closing the stomata","Very high temperatures"],"More light, more CO₂, and a good temperature all raise the rate, until something else limits it.");
+BG(PS,"Photosynthesis and cellular respiration are related because…","the products of one are the reactants of the other",["they both happen only in animals","they both release oxygen","they both happen in the nucleus"],"Photosynthesis makes glucose + O₂; respiration uses glucose + O₂ to make CO₂ + H₂O + ATP.");
+BG(PS,"Plants close their stomata on hot, dry days. How does this affect photosynthesis?","It slows photosynthesis because less CO₂ can enter",["It speeds up photosynthesis","It has no effect","It makes more oxygen"],"Closing stomata saves water but cuts off CO₂.");
+
+/* --- Microscopes --- */
+const MC_="Cells: Microscopes";
+BG(MC_,"Which microscope can be used to look at LIVING cells?","Light microscope",["TEM","SEM","Both electron microscopes"],"Electron microscopes need dead, specially prepared samples in a vacuum.");
+BG(MC_,"Which microscope gives the highest magnification of the inside of a cell?","TEM (transmission electron microscope)",["Light microscope","Hand lens","SEM"],"Electrons pass THROUGH a thin slice.");
+BG(MC_,"An image shows the 3-D surface of a pollen grain in black and white. Which microscope made it?","SEM (scanning electron microscope)",["TEM","Light microscope","Telescope"],"SEM scans the surface for a 3-D look.");
+BG(MC_,"What do electron microscopes use instead of light?","Beams of electrons",["Sound waves","Magnets only","X-rays from the sun"],"Electrons have much smaller wavelengths, so you see more detail.");
+BG(MC_,"A light microscope has a 10x eyepiece and a 40x objective. What is the total magnification?","400x",["50x","40x","4,000x"],"Multiply: 10 × 40 = 400.");
+const MICRO_CARDS=[["Light microscope","Uses light and lenses; can view LIVING cells; lower magnification"],["SEM (scanning electron microscope)","Electron beam scans the SURFACE; 3-D images; sample must be dead and prepared"],["TEM (transmission electron microscope)","Electron beam passes THROUGH thin slices; shows INTERNAL structures; sample must be dead"]];
+MICRO_CARDS.forEach(([n,d])=>BANK.push({s:"bio",t:MC_,q:`Which microscope is this? "${d}"`,a:[n,...MICRO_CARDS.filter(x=>x[0]!==n).map(x=>x[0]),"Hand lens"],why:`${n}: ${d}.`,term:n,def:d}));
+/* Study guide "Practice and self-check" as quick questions */
+BG(WR,"On a windy island, beetles with an inherited tendency to stay near the ground leave more offspring. What will happen to the population?","Staying near the ground will become more common over generations",["Beetles will learn to stay near the ground","Nothing will change","Beetles will grow bigger wings"],"Inherited + more offspring → the trait spreads.");
+BG(WR,"Two unrelated animals evolved similar digging structures with different origins. These structures are…","Analogous",["Homologous","Vestigial","Identical"],"Same job, different origin = analogous.");
+BG(WR,"A land lineage lives 30 million years ago and a fully aquatic form 10 million years ago. What rock age should you search for a transitional form?","About 20 million years ago",["About 40 million years ago","About 5 million years ago","Today"],"Between the two known forms.");
+BG(WR,"A membrane protein moves ions from more to fewer, without using ATP. What process is this?","Facilitated diffusion",["Active transport","Osmosis","Simple diffusion through the lipids"],"Downhill through a protein, no energy.");
+BG(WR,"What happens to a plant cell's firmness in a HYPERtonic solution?","It loses water and becomes less firm (wilts)",["It gains water and becomes firmer","It bursts","Nothing happens"],"Water leaves toward the saltier outside.");
+BG(WR,"H⁺ builds up inside thylakoids but can't flow through ATP synthase. What happens to ATP production by that enzyme?","It falls, because H⁺ flow powers ATP synthase",["It increases","It stays the same","It switches to making glucose"],"No flow through the turbine = no ATP.");
+BG(WR,"On a chloroplast sketch, where should you mark the two stages of photosynthesis?","Light-dependent reactions on the thylakoid membranes; Calvin cycle in the stroma",["Both in the stroma","Light reactions in the stroma; Calvin cycle in the thylakoids","Both on the outer membrane"],"Light → thylakoids. Calvin → stroma.");
+BG(PS,"Which spelling is correct for a stack of thylakoids?","granum",["granium","granuum","granim"],"G-R-A-N-U-M (plural: grana). Your sketch says \"granium,\" so fix it!");
+
 for(let i=BANK.length-1;i>=0;i--) if(/^Roots: (Meanings|Practice Sentences|Break It Apart)/.test(BANK[i].t)) BANK.splice(i,1);
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
@@ -820,11 +930,11 @@ let CUR="learn";
 function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))]; }
 function selOpts(){
   const u = SUBJ==="bio"
-    ? '<option value="all">Everything (all Biology)</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
+    ? '<option value="all">Everything (all Biology)</option><option value="u:📝">📝 Mock Final (test + written)</option><option value="u:Photosynthesis">All of Photosynthesis</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
     : '<option value="all">Everything (all English)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
   return u+topicsFor().map(t=>`<option>${t}</option>`).join("");
 }
-function setSubj(x){ SUBJ=x; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
+function setSubj(x){ SUBJ=x; const lb=document.querySelector('nav [data-tab="lab"]'); if(lb) lb.style.display=x==="bio"?"":"none"; if(x!=="bio"&&CUR==="lab") CUR="learn"; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
   document.querySelectorAll("#subj button").forEach(b=>b.classList.toggle("on",b.dataset.s===x)); show(CUR); }
 
 /* ===== tabs ===== */
@@ -832,7 +942,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.
 function show(tab){
   CUR=tab;
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
-  ({learn:learnHome,quiz:quizHome,cards:cardsView,notes:notesView,stats:statsView})[tab]();
+  ({learn:learnHome,quiz:quizHome,lab:labView,cards:cardsView,notes:notesView,stats:statsView})[tab]();
   window.scrollTo(0,0);
 }
 
@@ -918,7 +1028,7 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKSET={bio:{"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
+const DECKSET={bio:{"Photosynthesis":[...PS_CARDS,...MICRO_CARDS],"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
   const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
@@ -981,7 +1091,33 @@ function notesView(){
     <div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
     <table>${ENG_RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
     `; return; }
-  app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🔬 Cells (Ch. 8)</h2>
+  app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">📝 Semester Final Study Guide</h2>
+  <details open><summary>⚠️ Fix These (from your chloroplast sketch)</summary>
+   <p><b>"Granium" → granum.</b> One stack = granum; more than one = grana.</p>
+   <p><b>Write the FULL equation, with the numbers:</b> 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. Say <b>glucose (C₆H₁₂O₆)</b>, not just "sugars." The test asks for the balanced version.</p>
+   <p><b>Mark the two stages on your drawing:</b> light-dependent reactions on the thylakoid membranes, Calvin cycle in the stroma.</p>
+   <p class="muted">Practice all of this in the <b>Lab</b> tab: label it, draw it, build the equation, and practice written answers.</p></details>
+  <details><summary>Photosynthesis</summary>
+   <div style="margin:6px 0">${chloroSVG("labels")}</div>
+   <p><b>Equation:</b> 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</p>
+   <p><b>Trace the atoms:</b> carbon ← CO₂ · hydrogen ← H₂O (carried by NADPH) · released O₂ ← splitting H₂O.</p>
+   <p><b>Light-dependent reactions</b> (thylakoid membranes): use light + water → make ATP, NADPH, and release O₂. Water splitting replaces electrons in photosystem II. Electron transport pumps H⁺ INTO the thylakoid; H⁺ flows back to the stroma through ATP synthase, which makes ATP.</p>
+   <p><b>Calvin cycle</b> (stroma): uses CO₂ + ATP + NADPH to build sugar. It doesn't absorb light directly.</p>
+   <p><b>Pigments:</b> chlorophyll absorbs light and excites electrons. In fall it breaks down, revealing yellow/orange carotenoids that were already there.</p>
+   <p><b>ATP / ADP:</b> energy adds a phosphate to ADP → ATP. Breaking ATP → ADP + P releases energy for cell work. NADP⁺ picks up electrons + H⁺ → NADPH.</p>
+   <p><b>Rate:</b> low light limits the light reactions; drought makes stomata close so less CO₂ enters; temperature affects enzymes; a waxy cuticle reduces water loss.</p></details>
+  <details><summary>Microscopes</summary><table>${MICRO_CARDS.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table>
+   <p class="muted">Living + moving → light microscope. Surface → SEM. Inside → TEM.</p></details>
+  <details><summary>Cells &amp; Transport (final review)</summary>
+   <p>Prokaryotes and eukaryotes both have DNA; only eukaryotes have a membrane-enclosed nucleus. The nucleus has a double membrane with pores. Ribosomes (free or on rough ER) build proteins. The Golgi modifies, sorts, and packages. Lysosomes digest worn-out parts. The cytoskeleton supports shape and movement. The central vacuole presses against the cell wall to keep a plant firm.</p>
+   <p><b>Transport:</b> simple diffusion (high → low, through the membrane) · facilitated diffusion (high → low, through a channel/carrier) · neither uses energy. Active transport uses a pump + energy to go low → high.</p>
+   <p><b>Tonicity:</b> water moves both ways, with NET movement toward more solute. Hypertonic outside → cell loses water. Hypotonic outside → cell gains water (plant cell gets firmer). Isotonic → equal both ways.</p></details>
+  <details><summary>Evolution (final review)</summary>
+   <p><b>Evolution</b> = change in a population's inherited traits over generations. <b>Fitness</b> = reproductive success in a given environment. <b>Adaptation</b> = inherited trait that improves survival and reproduction there. <b>Biogeography</b> = where organisms live now and lived in the past.</p>
+   <p><b>Lyell:</b> processes we see today explain ancient features. <b>Malthus:</b> more offspring than resources can support. <b>Artificial selection:</b> humans choose who reproduces.</p>
+   <p><b>Homologous</b> = shared origin, can have different jobs. <b>Analogous</b> = evolved independently, similar jobs. <b>Vestigial</b> = lost most or all of its function. Transitional fossils fall BETWEEN the older and younger forms in age.</p></details>
+  </div>
+  <div class="card"><h2 style="margin:0 0 6px">🔬 Cells (Ch. 8)</h2>
   <details open><summary>⚠️ Fix These in Your Notes</summary>
    <p><b>Nucleus:</b> your vocab sheet says "center of an atom." That's the chemistry meaning! In biology the nucleus is the organelle that holds the cell's DNA and controls the cell.</p>
    <p><b>Hypertonic vs. hypotonic got swapped:</b> HYPERtonic = MORE solute. HYPOtonic = LESS solute. (Hyper = extra, hypo = under.)</p>
@@ -1253,6 +1389,210 @@ function learnDone(){
   $("#tst").onclick=()=>{ show("quiz"); $("#topic").value=L.sel; };
   $("#again").onclick=()=>{ p.forEach(i=>delete LP[i.id]); lsave(); L.roundNo=0; nextRound(); };
   $("#home2").onclick=learnHome;
+}
+
+/* ===== BIOLOGY LAB: label the chloroplast, draw it, build the equation, written responses ===== */
+const PARTS=[
+ {id:"outer",name:"Outer membrane",pin:[318,40],pt:[255,62]},
+ {id:"inner",name:"Inner membrane",pin:[342,118],pt:[299,101]},
+ {id:"thylakoid",name:"Thylakoid",pin:[30,70],pt:[103,109]},
+ {id:"granum",name:"Granum",pin:[338,196],pt:[281,137]},
+ {id:"stroma",name:"Stroma",pin:[180,252],pt:[180,203]}
+];
+function chloroSVG(mode,nums){
+  // mode: "pins" (numbered pins), "labels" (show names), "tap" (no labels, tappable)
+  const stacks=[115,180,245].map(cx=>`<g data-part="granum" class="gr">
+    <rect x="${cx-27}" y="100" width="54" height="70" rx="6" fill="transparent"/>
+    ${[0,1,2,3,4,5].map(i=>`<rect data-part="thylakoid" x="${cx-22}" y="${104+i*11}" width="44" height="9" rx="4.5" fill="#3f9142" stroke="#1d5420" stroke-width="1.5"/>`).join("")}</g>`).join("");
+  const lam=`<path d="M137 120 H158 M202 142 H223 M137 153 H158 M202 109 H223" stroke="#3f9142" stroke-width="3" fill="none"/>`;
+  let ann="";
+  if(mode!=="tap") ann=PARTS.map((p,i)=>{
+    const [px,py]=p.pin,[tx,ty]=p.pt;
+    const lab = mode==="labels"
+      ? `<text x="${px}" y="${py+4}" text-anchor="${px<100?"start":px>260?"end":"middle"}" font-size="12.5" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="4">${p.name}</text>`
+      : `<circle cx="${px}" cy="${py}" r="12" fill="var(--brand)"/><text x="${px}" y="${py+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--brand-ink)">${nums[i]}</text>`;
+    const br = p.id==="granum" ? `<path d="M271 104 H277 V170 H271" fill="none" stroke="var(--ink)" stroke-width="1.8"/>` : "";
+    return br+`<line x1="${px}" y1="${py}" x2="${tx}" y2="${ty}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${tx}" cy="${ty}" r="3" fill="var(--ink)"/>${lab}`;
+  }).join("");
+  return `<svg viewBox="0 0 360 265" style="width:100%;height:auto;display:block;touch-action:manipulation" id="chl">
+   <ellipse data-part="outer" cx="180" cy="140" rx="150" ry="90" fill="#cfe9c4" stroke="#2f6b2f" stroke-width="4"/>
+   <ellipse data-part="stroma" cx="180" cy="140" rx="138" ry="78" fill="#e6f5df" stroke="#2f6b2f" stroke-width="3"/>
+   ${mode==="tap"?`<ellipse data-part="inner" cx="180" cy="140" rx="138" ry="78" fill="none" stroke="transparent" stroke-width="10" pointer-events="stroke"/>
+   <ellipse data-part="outer" cx="180" cy="140" rx="150" ry="90" fill="none" stroke="transparent" stroke-width="10" pointer-events="stroke"/>`:""}
+   ${lam}${stacks}${ann}</svg>`;
+}
+
+let LAB="label";
+function labView(){
+  const tabs=[["label","🏷️ Label"],["draw","✏️ Draw"],["eq","🧪 Equation"],["write","📝 Written"]];
+  app.innerHTML=`<div class="row" style="flex-wrap:wrap;gap:6px">${tabs.map(([k,v])=>`<button class="btn ${k===LAB?"":"ghost"}" data-lab="${k}" style="flex:1 1 40%;margin:0;padding:10px">${v}</button>`).join("")}</div><div id="labbox"></div>`;
+  document.querySelectorAll("[data-lab]").forEach(b=>b.onclick=()=>{LAB=b.dataset.lab;labView();});
+  ({label:labLabel,draw:labDraw,eq:labEq,write:labWrite})[LAB]();
+}
+function logScore(label,score,n){ store.history.unshift({d:new Date().toISOString(),score,n,pct:Math.round(score/n*100),label}); store.history=store.history.slice(0,50); save(store); }
+
+/* --- Label the chloroplast --- */
+let LBmode="name";
+function labLabel(){
+  const box=$("#labbox");
+  if(LBmode==="tap") return labTap();
+  const nums=shuffle([1,2,3,4,5]);
+  const order=PARTS.map((p,i)=>({p,n:nums[i]})).sort((a,b)=>a.n-b.n);
+  box.innerHTML=`<div class="card">
+   <div class="row" style="margin-bottom:6px"><button class="btn" style="margin:0">Name the parts</button><button class="btn ghost" id="totap" style="margin:0">Tap the part</button></div>
+   <p class="muted" style="margin:6px 0">Pick the name for each number. The numbers move every time you try.</p>
+   ${chloroSVG("pins",nums)}
+   ${order.map(o=>`<label style="display:flex;align-items:center;gap:10px;margin:8px 0"><span class="tag" style="margin:0;min-width:26px;text-align:center">${o.n}</span>
+     <select data-want="${o.p.id}" style="flex:1"><option value="">Choose…</option>${PARTS.map(p=>`<option value="${p.id}">${p.name}</option>`).join("")}</select></label>`).join("")}
+   <h3 style="margin:16px 0 4px">Where does each stage happen?</h3>
+   ${[["light","Light-dependent reactions","thylakoid"],["calvin","Calvin cycle","stroma"]].map(([k,n,w])=>`<label style="display:block;margin:8px 0">${n}
+     <select data-stage="${w}" style="margin-top:4px"><option value="">Choose…</option><option value="thylakoid">Thylakoid membranes</option><option value="stroma">Stroma</option><option value="outer">Outer membrane</option><option value="mito">Mitochondria</option></select></label>`).join("")}
+   <button class="btn" id="chk">Check my labels</button><div id="res"></div></div>`;
+  $("#totap").onclick=()=>{LBmode="tap";labLabel();};
+  $("#chk").onclick=()=>{
+    let ok=0,n=0; const miss=[];
+    document.querySelectorAll("select[data-want],select[data-stage]").forEach(s=>{ n++;
+      const want=s.dataset.want||s.dataset.stage, good=s.value===want; if(good) ok++;
+      s.style.borderColor=good?"var(--good)":"var(--bad)"; s.style.borderWidth="2px";
+      if(!good) miss.push(s.dataset.want?`#${s.closest("label").querySelector(".tag").textContent} is the <b>${PARTS.find(p=>p.id===want).name}</b>`:`${s.closest("label").firstChild.textContent.trim()} happen in the <b>${want==="thylakoid"?"thylakoid membranes":"stroma"}</b>`);
+    });
+    logScore("Lab: Label the chloroplast",ok,n);
+    $("#res").innerHTML=`<div class="fb ${ok===n?"good":"bad"}"><b>${ok} / ${n} correct ${ok===n?"🎉":""}</b>${miss.length?`<ul style="margin:6px 0 0;padding-left:18px">${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:""}
+     <div style="margin-top:8px">${chloroSVG("labels")}</div>
+     <div class="muted">Remember: <b>thylakoid</b> = ONE flat sac · <b>granum</b> = a STACK of thylakoids · <b>stroma</b> = the fluid around the stacks.</div></div>
+     <button class="btn" id="again">Try again (new numbers)</button>`;
+    $("#again").onclick=labLabel; $("#again").scrollIntoView({behavior:"smooth",block:"nearest"});
+  };
+}
+function labTap(){
+  const box=$("#labbox"); const qs=shuffle(PARTS.map(p=>p.id)); let i=0,score=0,tries=0;
+  const name=id=>PARTS.find(p=>p.id===id).name;
+  box.innerHTML=`<div class="card">
+   <div class="row" style="margin-bottom:6px"><button class="btn ghost" id="toname" style="margin:0">Name the parts</button><button class="btn" style="margin:0">Tap the part</button></div>
+   <div class="q" id="tq" style="margin:10px 0"></div>${chloroSVG("tap")}<div id="tfb"></div></div>`;
+  $("#toname").onclick=()=>{LBmode="name";labLabel();};
+  const ask=()=>{ $("#tq").innerHTML = i<qs.length?`Tap the <span style="color:var(--brand)">${name(qs[i])}</span> (${i+1}/${qs.length})`:""; tries=0; };
+  ask();
+  $("#chl").addEventListener("click",e=>{
+    if(i>=qs.length) return;
+    const want=qs[i], hit=e.target.closest(`[data-part="${want}"]`);
+    if(hit){ if(!tries) score++; $("#tfb").innerHTML=`<div class="fb good"><b>Yes!</b> That's the ${name(want)}.</div>`; i++;
+      if(i===qs.length){ logScore("Lab: Tap the chloroplast part",score,qs.length);
+        $("#tq").innerHTML=`Done! ${score}/${qs.length} on the first tap`; $("#tfb").innerHTML+=`<button class="btn" id="tagain">Go again</button>`; $("#tagain").onclick=labTap; }
+      else setTimeout(ask,500);
+    } else { tries++; const got=e.target.closest("[data-part]"); $("#tfb").innerHTML=`<div class="fb bad">Not quite${got?`: that's the ${name(got.dataset.part)}`:""}. Try again!</div>`; }
+  });
+}
+
+/* --- Draw it from memory --- */
+function labDraw(){
+  const box=$("#labbox");
+  box.innerHTML=`<div class="card">
+   <p style="margin:0 0 8px"><b>Draw a chloroplast from memory</b> with your finger, and write the labels: outer membrane, inner membrane, thylakoid, granum, stroma. Mark where the light reactions and the Calvin cycle happen.</p>
+   <canvas id="cv" style="width:100%;height:340px;border:2px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;display:block"></canvas>
+   <div class="row" style="flex-wrap:wrap"><button class="btn ghost" data-c="#111">⚫</button><button class="btn ghost" data-c="#2e7d32">🟢</button><button class="btn ghost" data-c="#1565c0">🔵</button><button class="btn ghost" id="undo">↩️ Undo</button><button class="btn ghost" id="clr">🗑️</button></div>
+   <button class="btn" id="done">I'm done: compare with the model</button><div id="cmp"></div></div>`;
+  const cv=$("#cv"), ctx=cv.getContext("2d"); let strokes=[], cur=null, color="#111";
+  const fit=()=>{ const r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1; cv.width=r.width*d; cv.height=r.height*d; ctx.setTransform(d,0,0,d,0,0); redraw(); };
+  const redraw=()=>{ ctx.clearRect(0,0,cv.width,cv.height); ctx.lineCap="round"; ctx.lineJoin="round"; ctx.lineWidth=3;
+    strokes.forEach(s=>{ ctx.strokeStyle=s.c; ctx.beginPath(); s.p.forEach(([x,y],k)=>k?ctx.lineTo(x,y):ctx.moveTo(x,y)); ctx.stroke(); }); };
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+  cv.onpointerdown=e=>{ cv.setPointerCapture(e.pointerId); cur={c:color,p:[pos(e)]}; strokes.push(cur); };
+  cv.onpointermove=e=>{ if(!cur) return; cur.p.push(pos(e)); redraw(); };
+  cv.onpointerup=cv.onpointercancel=()=>{ cur=null; };
+  document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{ color=b.dataset.c; document.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("ghost",x!==b)); });
+  $("#undo").onclick=()=>{ strokes.pop(); redraw(); };
+  $("#clr").onclick=()=>{ strokes=[]; redraw(); };
+  fit(); window.addEventListener("resize",fit,{once:true});
+  const checks=["Two boundary lines around the outside (outer AND inner membrane)","Labeled the outer membrane","Labeled the inner membrane","Drew stacks of flat discs and labeled ONE disc as a thylakoid","Labeled a whole STACK as a granum (spelled g-r-a-n-u-m)","Labeled the fluid around the stacks as stroma","Marked the light-dependent reactions on the thylakoid membranes","Marked the Calvin cycle in the stroma"];
+  $("#done").onclick=()=>{
+    $("#cmp").innerHTML=`<h3 style="margin:14px 0 4px">Model answer</h3>${chloroSVG("labels")}
+     <p class="muted" style="margin:4px 0 10px">Light-dependent reactions → <b>thylakoid membranes</b>. Calvin cycle → <b>stroma</b>.</p>
+     <b>Check your drawing (be honest!):</b>${checks.map((c,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0"><input type="checkbox" data-ck="${i}" style="width:22px;height:22px;flex:none"> ${c}</label>`).join("")}
+     <button class="btn" id="score">Save my score</button><div id="sres"></div>`;
+    $("#score").onclick=()=>{ const n=checks.length, s=document.querySelectorAll("[data-ck]:checked").length; logScore("Lab: Draw the chloroplast",s,n);
+      $("#sres").innerHTML=`<div class="fb ${s===n?"good":"bad"}"><b>${s}/${n}</b> ${s===n?"Perfect, you've got it! 🎉":"Clear the board and draw it again until you get all of them."}</div>`; };
+    $("#cmp").scrollIntoView({behavior:"smooth"});
+  };
+}
+
+/* --- Build the equation --- */
+function labEq(){
+  const box=$("#labbox");
+  const tiles=shuffle(["6CO₂","6H₂O","light energy","C₆H₁₂O₆","6O₂","+","+","+","→","CO₂","O₂","ATP","6C₆H₁₂O₆","heat"]).map((t,i)=>({t,i}));
+  let ans=[];
+  box.innerHTML=`<div class="card">
+   <p style="margin:0 0 6px"><b>Build the balanced equation for photosynthesis.</b> Tap tiles to add them; tap a tile in your answer to remove it. Some tiles are traps!</p>
+   <div id="ans" style="min-height:58px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"></div>
+   <div id="bank" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px"></div>
+   <button class="btn" id="eqchk">Check</button><div id="eqres"></div>
+   <h3 style="margin:18px 0 4px">Trace the atoms</h3>
+   ${[["Carbon in glucose comes from…","co2"],["Hydrogen in glucose comes from…","h2o"],["The oxygen gas (O₂) released comes from…","h2o"]].map(([q,w])=>`<label style="display:block;margin:8px 0">${q}<select data-atom="${w}" style="margin-top:4px"><option value="">Choose…</option><option value="co2">CO₂ (carbon dioxide)</option><option value="h2o">H₂O (water)</option><option value="glu">Glucose</option><option value="light">Light energy</option></select></label>`).join("")}
+   <button class="btn" id="atchk">Check atoms</button><div id="atres"></div></div>`;
+  const tile=(t,cls)=>`<button class="opt ${cls}" style="width:auto;margin:0;padding:10px 12px;font-weight:700">${esc(t)}</button>`;
+  const render=()=>{
+    $("#ans").innerHTML = ans.length?ans.map((x,k)=>`<span data-k="${k}">${tile(x.t,"")}</span>`).join(""):'<span class="muted">Your equation goes here…</span>';
+    $("#bank").innerHTML = tiles.filter(x=>!ans.includes(x)).map(x=>`<span data-i="${x.i}">${tile(x.t,"")}</span>`).join("");
+    document.querySelectorAll("#ans [data-k]").forEach(s=>s.onclick=()=>{ ans.splice(+s.dataset.k,1); render(); });
+    document.querySelectorAll("#bank [data-i]").forEach(s=>s.onclick=()=>{ ans.push(tiles.find(x=>x.i===+s.dataset.i)); render(); });
+  };
+  render();
+  $("#eqchk").onclick=()=>{
+    const toks=ans.map(x=>x.t), ar=toks.indexOf("→"); let msg=[];
+    const side=a=>{ const items=[],ops=[]; a.forEach((t,k)=>(k%2?ops:items).push(t)); return {items,okOps:ops.every(o=>o==="+")&&a.length%2===1}; };
+    let good=false;
+    if(ar<0||toks.filter(t=>t==="→").length!==1) msg.push("You need exactly one arrow (→) between the reactants and products.");
+    else { const L=side(toks.slice(0,ar)), R=side(toks.slice(ar+1));
+      const same=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+      const lOK=same(L.items,["6CO₂","6H₂O","light energy"]), rOK=same(R.items,["C₆H₁₂O₆","6O₂"]);
+      if(!L.okOps||!R.okOps) msg.push("Put a + between each item, and no + next to the arrow.");
+      if(!lOK) msg.push("Left side (reactants): 6CO₂ + 6H₂O + light energy.");
+      if(!rOK) msg.push("Right side (products): C₆H₁₂O₆ (glucose) + 6O₂.");
+      if(toks.some(t=>["CO₂","O₂","ATP","6C₆H₁₂O₆","heat"].includes(t))) msg.push("Watch the traps: it's balanced with 6s on CO₂, H₂O and O₂ but just ONE glucose. ATP and heat aren't in the summary equation.");
+      good=lOK&&rOK&&L.okOps&&R.okOps; }
+    logScore("Lab: Build the equation",good?1:0,1);
+    $("#eqres").innerHTML=`<div class="fb ${good?"good":"bad"}"><b>${good?"Perfect! 🎉":"Not yet."}</b>${good?"":`<ul style="margin:6px 0 0;padding-left:18px">${msg.map(m=>`<li>${m}</li>`).join("")}</ul>`}
+     <div style="margin-top:8px;font-size:1.1rem"><b>6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</b></div>
+     <div class="muted">Say it: "Six carbon dioxide plus six water plus light makes one glucose plus six oxygen." Count: 6 C, 12 H, 18 O on each side.</div></div>
+     <button class="btn ghost" id="eqagain">Shuffle and try again</button>`;
+    $("#eqagain").onclick=labEq;
+  };
+  $("#atchk").onclick=()=>{ let ok=0; document.querySelectorAll("[data-atom]").forEach(s=>{ const g=s.value===s.dataset.atom; if(g) ok++; s.style.borderColor=g?"var(--good)":"var(--bad)"; s.style.borderWidth="2px"; });
+    $("#atres").innerHTML=`<div class="fb ${ok===3?"good":"bad"}"><b>${ok}/3</b> Carbon ← CO₂. Hydrogen ← H₂O. Released O₂ ← H₂O (water is split in the light reactions). <i>The O₂ does NOT come from CO₂!</i></div>`; };
+}
+
+/* --- Written responses with rubric self-check --- */
+const WRP=[
+ {t:"Mock #31 · Transitional fossil",q:"A fossil from 48 million years ago shows a land mammal with weight-bearing legs. A related fossil from 36 million years ago shows a fully aquatic mammal. Predict an age for rocks you'd search, describe three traits of a possible transitional fossil, and explain your age choice.",model:"I would search rocks about 42 million years old, because a transitional form should be between the older land form (48 mya) and the younger water form (36 mya). I'd look for paddle-like front limbs, shorter hind limbs, and a more streamlined body, which are a mix of land and swimming traits.",pts:["An age between 48 and 36 million years (like 42) WITH a reason","Trait: paddle-like front limbs","Trait: shorter / smaller hind limbs","Trait: streamlined body (or another land + water mix)"]},
+ {t:"Mock #32 · Microscopes",q:"A pond protist swims rapidly. A student wants to film it swimming, see its surface in fine detail, and then look for internal membranes. Choose the best microscope for each task and explain why an electron microscope is unsuitable for filming the living protist.",model:"Use a light microscope to film it swimming, an SEM to see its surface in fine detail, and a TEM to see internal membranes. An electron microscope can't film it alive because the sample has to be specially prepared and viewed in a vacuum, which kills it.",pts:["Light microscope → filming the living, moving protist","SEM → surface details","TEM → internal membranes","Electron microscopes need preparation and a vacuum, so the cell can't be alive"]},
+ {t:"Mock #34 · Electron transport & ATP",q:"Explain how electron movement in the thylakoid membrane helps ATP synthase make ATP. Include the hydrogen ion gradient and the direction of H⁺ flow through ATP synthase.",model:"As high-energy electrons move along the electron transport chain, their energy is used to pump H⁺ ions into the thylakoid. This builds a high concentration (gradient) of H⁺ inside. The H⁺ then flows back out into the stroma, down its gradient, through ATP synthase. ATP synthase uses that flow to make ATP from ADP and phosphate.",pts:["Electron transport provides energy to move H⁺ INTO the thylakoid","H⁺ flows back to the STROMA, down its gradient, through ATP synthase","ATP synthase uses that flow to make ATP from ADP + phosphate"]},
+ {t:"Mock #35 · Equation & atom sources",q:"Write the balanced summary equation for photosynthesis. Identify the original source of the carbon and hydrogen atoms in glucose and the source of the oxygen gas released.",model:"6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. The carbon in glucose comes from CO₂. The hydrogen comes from water (H₂O). The oxygen gas released comes from splitting water.",pts:["6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂ (with the 6s!)","Carbon comes from CO₂","Hydrogen comes from H₂O","Released O₂ comes from H₂O"]},
+ {t:"Mock #36 · Fall colors",q:"A tree's green leaves turn yellow in the fall. Explain what happens to chlorophyll and why the yellow color becomes visible.",model:"In the fall, chlorophyll breaks down. The yellow and orange carotenoid pigments were already in the leaf the whole time, but the green chlorophyll covered them up. Once the chlorophyll is gone, the yellow shows.",pts:["Chlorophyll breaks down / declines","Yellow carotenoids were ALREADY in the leaf and become visible"]},
+ {t:"Study guide #1 · Beetles",q:"On a windy island, beetles with an inherited tendency to stay near the ground leave more offspring. Predict how the population will change and explain why.",model:"Over generations, the tendency to stay near the ground will become more common, because beetles with that inherited trait survive the wind and leave more offspring, who inherit it too.",pts:["Staying near the ground becomes MORE COMMON over generations","Because it's inherited AND those beetles leave more offspring"]},
+ {t:"Study guide #2 · Homologous vs. analogous",q:"Two animals have forelimbs with the same basic bone pattern but different uses. Two unrelated animals evolved similar digging structures with different origins. Classify each pair and give your evidence.",model:"The forelimbs are homologous because they share the same bone pattern from a common ancestor. The digging structures are analogous because they do a similar job but evolved independently.",pts:["Forelimbs = homologous (shared origin / common ancestor)","Digging structures = analogous (similar function, independent origins)"]},
+ {t:"Study guide #3 · Fossil prediction",q:"The fossil record shows a land-dwelling lineage at 30 million years ago and a fully aquatic form at 10 million years ago. Describe three traits of a plausible transitional form and suggest a rock age.",model:"Look in rocks about 20 million years old, between the two forms. The transitional form might have shortened hind limbs, paddle-like forelimbs, and a streamlined body.",pts:["Rock age between 30 and 10 mya (about 20) with a reason","Three land + water traits (shorter hind limbs, paddle forelimbs, streamlined body)"]},
+ {t:"Study guide #5 · Transport & firmness",q:"A membrane protein moves ions from the side with more ions to the side with fewer, without using ATP. Name the process. What happens to a plant cell's firmness in a hypertonic solution?",model:"That's facilitated diffusion (downhill through a protein, no energy). In a hypertonic solution, the plant cell loses water and becomes less firm (it wilts).",pts:["Facilitated diffusion","Hypertonic → the cell LOSES water and becomes LESS firm"]},
+ {t:"Study guide #7 · Blocked ATP synthase",q:"Suppose H⁺ can build up inside thylakoids but cannot flow through ATP synthase. Predict what happens to ATP production by that enzyme and explain why.",model:"ATP production by ATP synthase drops (stops), because the flow of H⁺ through ATP synthase is what powers it to make ATP.",pts:["ATP production FALLS","Because H⁺ flowing through ATP synthase is what powers it"]}
+];
+let WRi=0;
+function labWrite(){
+  const w=WRP[WRi], box=$("#labbox");
+  box.innerHTML=`<div class="card">
+   <div class="muted" style="display:flex;justify-content:space-between"><span>${WRi+1} of ${WRP.length}</span><span>${esc(w.t)}</span></div>
+   <div class="q" style="margin-top:8px">${esc(w.q)}</div>
+   <textarea id="wa" rows="5" placeholder="Type your answer (or say it out loud), then check it." style="width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;font-family:inherit"></textarea>
+   <button class="btn" id="show">Show model answer &amp; checklist</button><div id="wm"></div>
+   <div class="row"><button class="btn ghost" id="wp">← Back</button><button class="btn ghost" id="wn">Next →</button></div></div>`;
+  $("#wp").onclick=()=>{WRi=(WRi-1+WRP.length)%WRP.length;labWrite();};
+  $("#wn").onclick=()=>{WRi=(WRi+1)%WRP.length;labWrite();};
+  $("#show").onclick=()=>{
+    $("#wm").innerHTML=`<div class="fb good"><b>Model answer:</b> ${esc(w.model)}</div>
+     <p style="margin:10px 0 4px"><b>Did your answer include… (1 point each)</b></p>
+     ${w.pts.map((p,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;margin:8px 0"><input type="checkbox" data-wp="${i}" style="width:22px;height:22px;flex:none"> ${esc(p)}</label>`).join("")}
+     <button class="btn" id="wsave">Score it</button><div id="wres"></div>`;
+    $("#wsave").onclick=()=>{ const s=document.querySelectorAll("[data-wp]:checked").length,n=w.pts.length; logScore("Written: "+w.t,s,n);
+      $("#wres").innerHTML=`<div class="fb ${s===n?"good":"bad"}"><b>${s}/${n} points.</b> ${s===n?"Full credit! 🎉":"Read the model answer, then try writing it again from memory."}</div>`; };
+  };
 }
 
 document.querySelectorAll("#subj button").forEach(b=>b.onclick=()=>setSubj(b.dataset.s));
