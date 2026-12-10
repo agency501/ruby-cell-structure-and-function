@@ -69,7 +69,7 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <div class="wrap">
 <header>
   <h1>📖 Ruby's Study Guide</h1>
-  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Poetry, Gatsby, Vocab, Grammar ch. 1–3). Pick a subject, then learn, test, flip cards, or review notes.</p>
+  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Poetry, Gatsby, Vocab, Grammar Ch. 1). Pick a subject, then learn, test, flip cards, or review notes.</p>
 </header>
 <div id="subj" style="display:flex;gap:8px;margin-top:10px">
   <button data-s="bio" class="btn" style="margin:0">🔬 Biology</button>
@@ -133,7 +133,7 @@ const BANK = [
  {t:"Cells: Transport", q:"A solution with LESS solute than the solution it's compared to is…", a:["Hypotonic","Hypertonic","Isotonic","Permeable"], why:"HYPO = less (like hypo-thermia = too little heat). Hypotonic = less solute."},
  {t:"Cells: Transport", q:"When two solutions have the same concentration, they are…", a:["Isotonic","Hypertonic","Hypotonic","Selectively permeable"], why:"ISO = same."},
  {t:"Cells: Transport", q:"An animal cell is placed in a HYPERtonic (very salty) solution. What happens?", a:["Water leaves the cell and it shrinks","Water enters the cell and it swells","Nothing changes","The cell grows a cell wall"], why:"Water moves toward MORE solute. Outside is saltier, so water leaves and the cell shrivels."},
- {t:"Cells: Transport", q:"An animal cell is placed in a HYPOtonic solution (like pure water). What happens?", a:["Water enters the cell and it swells (it may burst)","Water leaves the cell and it shrinks","Nothing changes","Salt rushes out until the cell dies"], why:"Inside the cell has more solute, so water rushes IN. Plant cells don't burst because the cell wall pushes back."},
+ {t:"Cells: Transport", q:"An animal cell is placed in a HYPOtonic solution (like pure water). What happens?", a:["Water enters the cell (it gains water and swells)","Water leaves the cell and it shrinks","Nothing changes","Salt rushes out until the cell dies"], why:"Inside the cell has more solute, so water rushes IN. Plant cells don't burst because the cell wall pushes back."},
  {t:"Cells: Transport", q:"In osmosis, water moves toward the side with…", a:["More solute (lower water concentration)","Less solute","More water","The cell wall"], why:"Water follows the solute: it moves to dilute the saltier side."},
  {t:"Cells: Transport", q:"The pressure that must be applied to prevent osmotic movement across a membrane is…", a:["Osmotic pressure","Homeostasis","Facilitated diffusion","Isotonic pressure"], why:"Osmotic pressure is why cells in fresh water can swell and burst."},
  {t:"Cells: Transport", q:"The flexible double layer that makes up the cell membrane is the…", a:["Lipid bilayer","Cell wall","Cytoskeleton","Endoplasmic reticulum"], why:"Two layers of phospholipids, a barrier between the cell and its surroundings."}
@@ -375,19 +375,9 @@ EG(C1,"Some of the pizza ___ left.","is",["are"],"SOME, ALL, MOST, ANY, NONE: lo
 EG(C1,"Some of the pizzas ___ left.","are",["is"],"SOME depends on the noun after \"of.\" Pizzas = plural → are.");
 EG(C1,"All of the milk ___ gone.","is",["are"],"ALL + milk (singular) → is.");
 EG(C1,"Most of the players ___ tired.","are",["is"],"MOST + players (plural) → are.");
-EG(C1,"Maya and her brother ___ to the same school.","go",["goes"],"Two subjects joined by AND = plural.");
-EG(C1,"Either the coach or the players ___ the equipment.","carry",["carries"],"With OR / NOR, the verb agrees with the subject CLOSER to it: players → carry.");
-EG(C1,"Neither the players nor the coach ___ happy about the call.","is",["are"],"OR/NOR: agree with the closer subject: coach → is.");
-EG(C1,"There ___ three books on my desk.","are",["is"],"In THERE/HERE sentences the subject comes AFTER the verb: books → are.");
-EG(C1,"Here ___ the answer to your question.","is",["are"],"Flip it: \"The answer is here.\" Answer = singular.");
-EG(C1,"The team ___ celebrating its win.","is",["are"],"A collective noun (team, class, family, band) acting as one unit = singular.");
-EG(C1,"The news ___ good today.","is",["are"],"Some nouns end in -s but are singular: news, mathematics, physics.");
-EG(C1,"Ten dollars ___ too much for that snack.","is",["are"],"Amounts of money, time, or distance treated as one amount = singular.");
-EG(C1,"She ___ like spicy food.","doesn't",["don't"],"He/she/it + DOESN'T. (Say \"does not\" to check.)");
 EG(C1,"Which sentence is correct?","One of my friends plays the drums.",["One of my friends play the drums."],"Cross out \"of my friends.\" Subject = ONE → plays.");
 EG(C1,"Which sentence is correct?","The list of chores was taped to the fridge.",["The list of chores were taped to the fridge."],"Subject = LIST (singular), not chores.");
 EG(C1,"Which sentence is correct?","Nobody in the classes was absent.",["Nobody in the classes were absent."],"NOBODY = singular.");
-EG(C1,"Which sentence is correct?","Peanut butter and jelly is my favorite sandwich.",["Peanut butter and jelly are my favorite sandwich."],"When two things joined by AND are thought of as ONE thing, use a singular verb.");
 EG(C1,"Find the subject: \"The color of the leaves changes in the fall.\"","color",["leaves","fall","changes"],"Prepositional phrases (of the leaves, in the fall) never contain the subject.");
 
 /* ----- Chapter 2: Common Errors (confusing words) ----- */
@@ -441,31 +431,10 @@ EG(C3,"What is wrong with this sentence: \"When Jess talked to Ava, she was upse
 EG(C3,"I did the whole project ___.","myself",["me","I"],"Reflexive (myself) is correct when it refers back to I.");
 
 const ENG_RULES = [
- ["Prepositional phrases","Cross them out; the subject is never inside one (The box OF TOYS is…)"],
- ["Each, every, either, neither, everyone, anybody, nobody","Always singular → is / has / his or her"],
- ["Both, few, many, several","Always plural → are / have / their"],
- ["Some, all, most, any, none","Look at the noun after \"of\": some of the pie IS / some of the pies ARE"],
- ["Subjects joined by AND","Plural (Mia and Leo ARE)"],
- ["Subjects joined by OR / NOR","Verb agrees with the closer subject"],
- ["There / here sentences","Subject comes after the verb; flip it to check"],
- ["Collective nouns (team, class, family)","Usually singular when acting as one group"],
- ["Don't vs. doesn't","He/she/it DOESN'T; I/you/we/they DON'T"],
- ["their / there / they're","belongs to them / a place / they are"],
- ["its / it's","belongs to it / it is"],
- ["your / you're","belongs to you / you are"],
- ["to / too / two","direction / also, too much / the number 2"],
- ["whose / who's","belongs to whom / who is"],
- ["than / then","compare / time"],
- ["affect / effect","verb (action) / noun (result)"],
- ["accept / except","receive / leave out"],
- ["lose / loose","misplace / not tight"],
- ["could have (not could of)","Also should have, would have"],
- ["I vs. me","Cover the other person: \"Sam and I went\" / \"gave it to Sam and me\""],
- ["Between you and ___","me (between is a preposition)"],
- ["Taller than ___","I: finish the thought, \"than I am\""],
- ["We / us + noun","Drop the noun to test: We students… / to us students"],
- ["Who vs. whom","who = he/she (subject), whom = him/her (object)"],
- ["Myself","Only when \"I\" is already in the sentence"]
+ ["Prepositional phrases","Cross them out; the subject is never inside one (The list OF SUPPLIES is…)"],
+ ["Each, everyone, everybody, nobody, neither, one","Always singular → is / has / wants"],
+ ["Many, several, few, both","Always plural → are / were / drive"],
+ ["Some, all, most","Look at the noun after \"of\": all of the money HAS / most of the students ARE"]
 ];
 
 /* ===== ENGLISH: The Great Gatsby unit + Ch. 1 test misses (built from Ruby's notes) ===== */
@@ -488,7 +457,7 @@ EG(C1,"Which sentence is correct?","Some of the milk has spilled.",["Some of the
 /* --- F. Scott Fitzgerald's life --- */
 const GF="Gatsby: Fitzgerald's Life";
 EG(GF,"F. Scott Fitzgerald was born in 1896 in…","St. Paul, Minnesota",["Montgomery, Alabama","New York City","Louisville, Kentucky"],"Born September 24, 1896, St. Paul, MN. Like Nick, he's from the Midwest.");
-EG(GF,"Which university did Fitzgerald attend?","Princeton",["Yale","Harvard","Oxford"],"He started at Princeton but left to join the army.");
+EG(GF,"Which university did Fitzgerald begin?","Princeton",["Yale","Harvard","Oxford"],"Scott begins Princeton University.");
 EG(GF,"Where was Fitzgerald stationed in the army?","Camp Sheridan, near Montgomery, Alabama",["Camp Sheridan, near Chicago","Paris, France","Long Island, New York"],"That's where he met Zelda.");
 EG(GF,"Why did Fitzgerald hurry to write his first novel, The Romantic Egotist?","He expected to die in the war",["He needed money for his wedding","Zelda asked him to","He was failing at Princeton"],"He thought he'd die in WWI, so he rushed it to Scribner's. It was rejected, but they wanted revisions.");
 EG(GF,"Which publisher did Fitzgerald send his novels to?","Scribner's",["Penguin","Random House","Harper's"],"Scribner's rejected his first try, then accepted This Side of Paradise.");
@@ -498,9 +467,9 @@ EG(GF,"Why did Zelda finally accept Scott's proposal?","This Side of Paradise wa
 EG(GF,"In 1920, Scott and Zelda…","married, and his first novel was published",["moved to Hollywood","had their daughter Scottie","published The Great Gatsby"],"They became celebrities and symbols of the Roaring '20s.");
 EG(GF,"Fitzgerald invented which term for the 1920s?","The Jazz Age",["The Lost Generation","The Roaring Twenties","The Gilded Age"],"Careful: Gertrude Stein coined \"Lost Generation.\" Fitzgerald coined \"Jazz Age.\"");
 EG(GF,"Fitzgerald wrote short stories about young, modern women called…","flappers",["suffragettes","debutantes","socialites"],"Like his wife, Zelda.");
-EG(GF,"Where did Fitzgerald get the idea for Gatsby?","Living on Long Island (Great Neck), New York",["Living in Paris","Living in Hollywood","Living in Montgomery"],"Great Neck became \"West Egg\" in the novel. (Your notes say \"Europe\" here, so fix it!)");
-EG(GF,"Why did the Fitzgeralds move to France (Europe)?","Cheaper living; Scott wrote Gatsby there",["To escape Prohibition","For Zelda's ballet career","Scott was stationed there"],"They moved to the French Riviera, where he finished Gatsby.");
-EG(GF,"Scott and Zelda's daughter, born in 1921, was named…","Scottie",["Daisy","Jordan","Frances Zelda Sr."],"Her full name was Frances \"Scottie\" Fitzgerald.");
+EG(GF,"After traveling Europe, where did the Fitzgeralds move, where Scott got the idea for Gatsby?","Long Island, New York",["Hollywood","Montgomery, Alabama","St. Paul, Minnesota"],"Your notes say \"Europe\" in this blank. It was Long Island, NY (that's where West Egg and East Egg come from). Ask your teacher if you're unsure.");
+EG(GF,"Why did the Fitzgeralds move to Europe (France)?","For cheaper living; Scott wrote Gatsby there",["To escape Prohibition","For Zelda's ballet career","Scott was stationed there"],"They move for cheaper living, and Scott writes Gatsby.");
+EG(GF,"Scott and Zelda's baby girl, born in 1921, was named…","Scottie",["Daisy","Jordan","Pammy"],"1921: baby girl Scottie is born.");
 EG(GF,"When was The Great Gatsby published, and how did it do at first?","1925; not very successful",["1925; an instant bestseller","1920; very successful","1940; not very successful"],"It didn't become a \"classic\" until the 1940s–60s.");
 EG(GF,"By the late 1930s, Fitzgerald was living in…","Hollywood, as a film writer",["Paris, as a journalist","St. Paul, with his parents","Cuba, with Zelda"],"He worked away from his family.");
 EG(GF,"How and when did Fitzgerald die?","Heart attack in 1940, age 44",["Hospital fire in 1948","Car accident in 1939","Heart attack in 1925"],"The hospital fire (1948) is how ZELDA died.");
@@ -513,12 +482,31 @@ EG(G20,"The Nineteenth Amendment (1920) gave…","women the right to vote",["cit
 EG(G20,"The Twenty-first Amendment (1933)…","repealed the 18th Amendment (ended Prohibition)",["gave women the vote","started Prohibition","ended immigration quotas"],"21st cancels the 18th.");
 EG(G20,"In 1921 the U.S. set its first immigration quotas. Xenophobia means…","fear or dislike of foreigners",["love of travel","fear of small spaces","pride in your country"],"Xeno = foreign/stranger (Greek), phob = fear. Roots!");
 EG(G20,"In 1923 President ___ died, and ___ took over.","Harding; Coolidge",["Coolidge; Hoover","Wilson; Harding","Hoover; Roosevelt"],"Harding → Coolidge (1923) → Hoover (1929).");
-EG(G20,"Which 1927 film was the first big \"talkie\" (movie with sound)?","The Jazz Singer",["Steamboat Willie","The Love Nest","Gone with the Wind"],"1927 Jazz Singer; 1928 Steamboat Willie (Mickey Mouse).");
-EG(G20,"Steamboat Willie (1928) introduced…","Mickey Mouse",["sound in movies","color film","Charlie Chaplin"],"Disney's famous cartoon.");
+EG(G20,"Which film came out in 1927?","The Jazz Singer",["Steamboat Willie","The Love Nest","This Side of Paradise"],"1927: The Jazz Singer. 1928: Steamboat Willie.");
+EG(G20,"Which film came out in 1928?","Steamboat Willie",["The Jazz Singer","The Great Gatsby","The Love Nest"],"1928: Steamboat Willie.");
 EG(G20,"What happened in 1929?","Hoover became president and the stock market crashed",["Prohibition ended","WWI ended","The Great Gatsby was published"],"The crash began the Great Depression, which hurt authors' income too.");
-EG(G20,"The \"Lost Generation\" was…","the group that came of age during/after WWI, including 1920s writers like Hemingway",["immigrants who arrived in 1921","soldiers missing after WWI","the children of flappers"],"They felt disillusioned; many lived in Paris.");
-EG(G20,"Who coined the phrase \"Lost Generation\"?","Gertrude Stein",["F. Scott Fitzgerald","Ernest Hemingway","Zelda Fitzgerald"],"Stein said it; Hemingway made it famous.");
+EG(G20,"The \"Lost Generation\" was…","people who came of age after WWI, including a group of 1920s writers like Ernest Hemingway",["immigrants who arrived in 1921","soldiers missing after WWI","the children of flappers"],"Lost Generation: came of age after WWI; 1920s writers; Paris, France; loss of morals; novels focused on society's flaws.");
+EG(G20,"Who is connected to the phrase \"Lost Generation\" in your notes?","Gertrude Stein",["F. Scott Fitzgerald","Zelda Fitzgerald","Meyer Wolfsheim"],"Gertrude Stein: \"lost generation.\" Ernest Hemingway was one of its writers.");
 EG(G20,"Lost Generation novels often focused on…","society's flaws and a loss of morals",["happy endings and heroes","farm life","science fiction"],"Gatsby criticizes the wealthy and the American Dream.");
+
+const TIMELINE=[
+ ["1896","F. Scott Fitzgerald is born in St. Paul, MN (September 24)"],
+ ["1918","End of WWI; Scott and Zelda meet at a country club dance in Montgomery"],
+ ["1918–1920","Spanish flu"],
+ ["1919","Eighteenth Amendment: Prohibition"],
+ ["1920","Nineteenth Amendment: women's right to vote; Scott and Zelda marry and his first novel is published"],
+ ["1921","First immigration quotas in the U.S.; baby girl Scottie is born"],
+ ["1923","President Harding dies; Coolidge succeeds him"],
+ ["1925","The Great Gatsby is published; not very successful"],
+ ["1927","The Jazz Singer film"],
+ ["1928","Steamboat Willie film"],
+ ["1929","Hoover becomes president; the crash!"],
+ ["1933","Twenty-first Amendment: repealed the 18th Amendment"],
+ ["1939","Scott and Zelda take a romantic trip to Cuba"],
+ ["1940","Scott dies of a heart attack at 44"],
+ ["1948","Zelda dies in a hospital fire"]
+];
+TIMELINE.forEach(([y,e])=>BANK.push({s:"eng",t:"Gatsby: The 1920s",q:`What happened in ${y}?`,a:[e,...shuffle(TIMELINE.filter(x=>x[0]!==y).map(x=>x[1])).slice(0,3)],why:`${y}: ${e}.`}));
 
 /* --- Literary terms --- */
 const GL="Gatsby: Literary Terms";
@@ -547,7 +535,7 @@ const LIT=[
  ["Metaphor","Comparing two unlike things WITHOUT using like or as"],
  ["Simile","Comparing two unlike things USING like or as"],
  ["Tone","The author's attitude, shown through word choice"],
- ["Setting","Where and when a story takes place (Gatsby: summer 1922, Long Island and New York City)"],
+ ["Setting","Time and place of a story (Gatsby: time, the 1920s; place, New York City)"],
  ["Symbol","An object, person, or place that stands for a bigger idea"]
 ];
 EG(GL,"What point of view is The Great Gatsby told in?","First person, narrated by Nick Carraway",["Third person, narrated by an outside voice","First person, narrated by Gatsby","Second person"],"Nick says \"I\". He's a character telling the story.");
@@ -565,15 +553,15 @@ EG(GL,"The protagonist of a story is…","the main character who goes through a 
 /* --- Plot & chapters --- */
 const GP="Gatsby: Plot & Chapters";
 const CH=[
- ["Chapter 1","Nick (the narrator) moves to West Egg, next door to Gatsby, and visits Tom and Daisy in East Egg; he first sees Gatsby reaching toward the green light."],
- ["Chapter 2","Tom takes Nick through the valley of ashes to meet his mistress, Myrtle; they party at an apartment in New York, and Tom breaks Myrtle's nose."],
- ["Chapter 3","Nick goes to one of Gatsby's huge parties and finally meets Gatsby."],
- ["Chapter 4","Gatsby tells Nick (partly false) stories about his past and introduces Meyer Wolfsheim; Jordan reveals Gatsby loved Daisy years ago."],
- ["Chapter 5","Gatsby and Daisy reunite at Nick's house for tea and realize they still love each other."],
- ["Chapter 6","Gatsby's real past (James Gatz, Dan Cody) is revealed; Tom and Daisy come to a party, and Daisy doesn't enjoy it."],
- ["Chapter 7","Tom and Gatsby fight at the Plaza Hotel; driving Gatsby's yellow car home, Daisy hits and kills Myrtle."],
- ["Chapter 8","Gatsby waits for Daisy's call; George Wilson shoots Gatsby in his pool, then kills himself."],
- ["Chapter 9","Nick arranges Gatsby's funeral, and almost no one comes; Nick moves back to the Midwest."]
+ ["Chapter 1","Nick (the narrator) moves to West Egg and is neighbors with Gatsby."],
+ ["Chapter 2","Tom takes Nick to meet his mistress, Myrtle; they go to an apartment in New York City and have a party."],
+ ["Chapter 3","Nick goes to one of Gatsby's parties along with many other people."],
+ ["Chapter 4","We find out that Gatsby has many untold secrets."],
+ ["Chapter 5","Gatsby and Daisy reunite and realize how much they love each other."],
+ ["Chapter 6","They all go out, and Gatsby even kisses Daisy in front of Tom."],
+ ["Chapter 7","Tom and Gatsby get into a fight; Daisy kills Myrtle by running into her with Gatsby's car."],
+ ["Chapter 8","Gatsby watches and waits for Daisy; George kills Gatsby, then kills himself."],
+ ["Chapter 9","Nick arranges Gatsby's funeral, and few people show up; Nick moves back to the Midwest."]
 ];
 CH.forEach(([c,s],i)=>EG(GP,`Which chapter is this? "${s}"`,c,shuffle(CH.filter(x=>x[0]!==c).map(x=>x[0])).slice(0,3),`${c}: ${s}`));
 EG(GP,"Who is Nick Carraway?","The narrator of the story (not the author)",["The author of the novel","Daisy's husband","Gatsby's father"],"Fitzgerald is the author. Nick narrates. (Your Ch. 1 summary called Nick the author, so fix it!)");
@@ -584,20 +572,20 @@ EG(GP,"What happens at Gatsby's funeral?","Almost no one comes",["Hundreds of pa
 /* --- Characters --- */
 const GC="Gatsby: Characters";
 const CHARS=[
- ["Jay Gatsby","Mysterious millionaire from North Dakota (born James Gatz) who lives in West Egg; a dreamer in love with Daisy; killed by George Wilson"],
- ["Nick Carraway","The narrator; from Minnesota (Midwest), lives in West Egg; Daisy's cousin; dates Jordan; \"inclined to reserve all judgments\""],
- ["Tom Buchanan","Daisy's rich, rude, aggressive husband from Chicago; former football star; lives in East Egg; Myrtle's lover"],
- ["Daisy Buchanan","Charming, careless woman from Louisville, Kentucky; married to Tom; Gatsby's lost love; kills Myrtle with the car"],
- ["Jordan Baker","Daisy's friend from Louisville; dishonest professional golfer; a \"new woman\"; dates Nick"],
- ["Myrtle Wilson","Tom's mistress; married to George; loud and unrefined; killed by the yellow car Daisy was driving"],
- ["George Wilson","Myrtle's husband; spiritless, weak mechanic in the valley of ashes; kills Gatsby, then himself"],
- ["Dan Cody","Rich yacht owner and Gatsby's mentor; left Gatsby money, but his mistress (Ella Kaye) took it"],
- ["Ewing Klipspringer","Man who plays piano at Gatsby's house and stays there so often he's called \"the boarder\""],
- ["Michaelis","Owns the coffee shop next to Wilson's garage; witness to Myrtle's death"],
- ["Owl Eyes","Drunk man in Gatsby's library amazed the books are real; one of the only people at Gatsby's funeral"],
- ["Meyer Wolfsheim","Gatsby's gangster business partner who fixed the 1919 World Series; based on a real person"],
- ["Catherine","Myrtle's sister, with reddish hair; at the apartment party"],
- ["Henry C. Gatz","Gatsby's father; proud of his son; comes to the funeral"]
+ ["Jay Gatsby","Mysterious millionaire in his 30s, good-looking, a dreamer; born James Gatz in North Dakota; lives in West Egg near Nick; Daisy's \"boyfriend\"; killed by George"],
+ ["Nick Carraway","The narrator; from the Midwest (Minnesota); moves to West Egg, Long Island to become a bond trader; confident and nice; Daisy's cousin; dating Jordan; \"inclined to reserve all judgments\""],
+ ["Tom Buchanan","Daisy's husband from Chicago, Illinois; lives in East Egg; rude, strong, aggressive football star from a wealthy family; Myrtle's lover"],
+ ["Daisy Buchanan","Nick's cousin from Louisville, Kentucky; beautiful, cute, charming, flighty and superficial, with a pretty voice \"full of money\"; married to Tom; likes Gatsby; kills Myrtle"],
+ ["Jordan Baker","Daisy's friend from Louisville; pro golfer; pretty, blond, cynical, and dishonest; a \"new woman\"; dating Nick"],
+ ["Myrtle Wilson","Tom's mistress; married to George Wilson; busty, tacky, cheap, and unrefined; killed by Daisy"],
+ ["George Wilson","Myrtle's exhausted husband; a spiritless, weak, sad mechanic who runs a garage; killed Gatsby"],
+ ["Dan Cody","Gatsby's mentor; owned a yacht and left all of his money to Gatsby, but his mistress took it; the life Gatsby wanted"],
+ ["Ewing Klipspringer","Man who plays piano at Gatsby's house during parties and stays there often"],
+ ["Michaelis","Coffee shop owner/worker who saw Myrtle's death in the valley of ashes and found her"],
+ ["Owl Eyes","Drunk man at Gatsby's party, amazed to see the library books are real; tells information about Gatsby; went to Gatsby's funeral"],
+ ["Meyer Wolfsheim","Based on a real person; gambler who fixed the 1919 World Series; kingpin of the mob in New York City; can't get \"mixed up in\" Gatsby's funeral"],
+ ["Catherine","Myrtle's sister, described with reddish hair; hosts the apartment party"],
+ ["Henry C. Gatz","Father of Gatsby; cares and is proud of his son; came to the funeral"],
 ];
 CHARS.forEach(([n,d])=>BANK.push({s:"eng",t:GC,q:`Who is this? "${d}"`,a:[n,...shuffle(CHARS.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
 EG(GC,"Who says, \"I hope she'll be a fool — that's the best thing a girl can be in this world, a beautiful little fool\"?","Daisy, about her daughter",["Jordan, about Daisy","Myrtle, about herself","Tom, about Daisy"],"It shows how Daisy sees women's choices in her world.");
@@ -608,21 +596,21 @@ EG(GC,"Gatsby bought his house so that…","Daisy's house would be right across 
 /* --- Places & symbols --- */
 const GS="Gatsby: Places & Symbols";
 const PLACES=[
- ["West Egg","New money (newly rich, less social standing); where Nick and Gatsby live"],
- ["East Egg","Old money (inherited wealth); where Tom and Daisy live"],
- ["Valley of Ashes","Desolate, poor industrial wasteland between West Egg and New York City"],
- ["Eyes of Doctor T. J. Eckleburg","Faded billboard eyes over the valley of ashes, like the eyes of God watching"],
- ["Green light","Light at the end of Daisy's dock; Gatsby's hopes and dreams (the most important symbol)"],
- ["Yellow car","Gatsby's flashy car showing new wealth; the \"death car\" that kills Myrtle"],
+ ["West Egg","\"New rich\": new money, lacking social standing; where Nick and Gatsby live"],
+ ["East Egg","\"Old money\": inherited wealth; where Tom and Daisy live"],
+ ["Valley of Ashes","Desolate, poor industrial wasteland between West Egg and New York City; moral and social decay; people spiritually and physically worn down"],
+ ["Eyes of Doctor T. J. Eckleburg","Decaying billboard of a defunct oculist; \"the eyes of God,\" a higher power looking over"],
+ ["Green light","The most important symbol; Gatsby's ultimate dream"],
+ ["Yellow car","Symbol of wealth; flashy; new-wealth lifestyle; Gatsby's car, which Daisy was driving in the crash"],
  ["Tuolomee","Dan Cody's yacht, where young James Gatz starts his new life as Jay Gatsby"],
- ["Hopalong Cassidy","Childhood cowboy book where young Gatsby wrote his schedule for self-improvement"],
- ["The Love Nest","1920 song Klipspringer plays on Gatsby's piano"],
- ["Queensboro Bridge","View of New York City as a symbol of new beginnings and possibilities"]
+ ["Hopalong Cassidy","Gatsby's childhood \"want to be\" cowboy hero"],
+ ["The Love Nest","1920 song/film; the romantic mood of the chapter with Daisy and Gatsby; resembles the love between Tom and Daisy and Daisy and Gatsby"],
+ ["Queensboro Bridge","Symbol of beginnings and possibilities; a gateway; a key moment"],
 ];
 PLACES.forEach(([n,d])=>BANK.push({s:"eng",t:GS,q:`What is this? "${d}"`,a:[n,...shuffle(PLACES.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
 EG(GS,"What is the Tuolomee?","Dan Cody's yacht",["The billboard with the giant eyes","Gatsby's yellow car","Tom's polo horse"],"Your notes mix this up! The billboard eyes are Dr. T. J. Eckleburg's.");
 EG(GS,"The difference between West Egg and East Egg is…","new money vs. old money",["rich vs. poor","city vs. country","North vs. South"],"Both are rich. East Egg's money is inherited; West Egg's is newly earned.");
-EG(GS,"The green light mostly symbolizes…","Gatsby's hopes and dreams (Daisy and the American Dream)",["money","danger","jealousy"],"Gatsby reaches toward it in Chapter 1.");
+EG(GS,"The green light symbolizes…","Gatsby's ultimate dream",["money","danger","jealousy"],"Green light: the most important symbol, Gatsby's ultimate dream.");
 
 const GATSBY_CARDS=[...CHARS,...PLACES,...LIT];
 LIT.forEach(([n,d])=>BANK.push({s:"eng",t:GL,q:`Which term is this? "${d}"`,a:[n,...shuffle(LIT.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
@@ -687,8 +675,6 @@ const POETRY={
  ["Onomatopoeia","Words that imitate the sound they describe","buzz, sizzle, boom, crash"],
  ["Archaism","Old-fashioned words no longer in everyday use","thee, thou, hath, 'tis, doth"],
  ["Words of different types/themes","Grouping words by theme or feeling (connotation) to build mood, like words of death, nature, or light","\"dark, cold, hollow, grave\" → a gloomy mood"],
- ["Connotation","The feelings a word suggests (beyond its dictionary meaning)","\"home\" feels warm; \"house\" is neutral"],
- ["Denotation","A word's literal dictionary meaning","\"home\" = a place where someone lives"]
 ],
 "Poetry: Imagery":[
  ["Imagery","Language that appeals to the five senses","\"the crisp, cold, pine-scented air\""],
@@ -739,7 +725,7 @@ const FEET=[["Iamb","unstressed-STRESSED (u /), rising","de-STROY, to-DAY"],["Tr
 FEET.forEach(([n,d,ex])=>BANK.push({s:"eng",t:PM,q:`Which foot is this? ${d}. Example: ${ex}`,a:[n,...shuffle(FEET.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:`${d}, as in ${ex}`}));
 const METERS=["Monometer","Dimeter","Trimeter","Tetrameter","Pentameter","Hexameter","Heptameter","Octometer","Nonameter"];
 METERS.forEach((m,i)=>EG(PM,`A line with ${i+1} feet is called…`,m,shuffle(METERS.filter(x=>x!==m)).slice(0,3),`${i+1} = ${m}. (mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octo 8, nona 9)`));
-[["intertwine","Anapest","in-ter-TWINE (u u /)"],["football","Spondee","FOOT-BALL (/ /)"],["delight","Iamb","de-LIGHT (u /)"],["dinosaur","Dactyl","DI-no-saur (/ u u)"],["rather","Trochee","RA-ther (/ u)"],["merrily","Dactyl","MER-ri-ly (/ u u)"],["today","Iamb","to-DAY (u /)"],["nature","Trochee","NA-ture (/ u)"],["understand","Anapest","un-der-STAND (u u /)"],["heartbreak","Spondee","HEART-BREAK (/ /)"]]
+[["intertwine","Anapest","in-ter-TWINE (u u /)"],["football","Spondee","FOOT-BALL (/ /)"],["delight","Iamb","de-LIGHT (u /)"],["dinosaur","Dactyl","DI-no-saur (/ u u)"],["rather","Trochee","RA-ther (/ u)"],["merrily","Dactyl","MER-ri-ly (/ u u)"],["today","Iamb","to-DAY (u /)"],["nature","Trochee","NA-ture (/ u)"]]
  .forEach(([w,f,why])=>EG(PM,`Mark the stresses in "${w}". What foot is it?`,f,FEET.map(x=>x[0]).filter(x=>x!==f).slice(0,4).sort(()=>Math.random()-.5).slice(0,3),why));
 EG(PM,"\"Double, double, toil and trouble\" is…","Trochaic tetrameter",["Iambic tetrameter","Trochaic trimeter","Dactylic tetrameter"],"DOU-ble DOU-ble TOIL and TROU-ble: 4 trochees (/ u).");
 EG(PM,"\"Love again, song again, nest again, young again\" is…","Dactylic tetrameter",["Trochaic tetrameter","Dactylic trimeter","Anapestic tetrameter"],"LOVE a-gain (/ u u) × 4.");
@@ -756,30 +742,30 @@ EG(PM,"What is the rhyme scheme? \"I see a cat / It wears a hat / It likes to pl
 /* Ruby's class roots vocab list (definitions corrected where her notes were off) */
 const RV="Vocab: Class List";
 const CLASS_VOCAB=[
- ["phototropic","Turning or growing toward light (photo = light, trop = turn)"],
- ["phosphorescent","Giving off light without heat or burning (phos = light)"],
- ["photogenic","Looking good in photographs (photo = light, gen = produce)"],
- ["lucid","Clear and easy to understand; thinking clearly (luc = light)"],
- ["elucidate","To explain or make clear (e = out, luc = light)"],
- ["translucent","Letting some light pass through, but not completely clear (trans = through, luc = light)"],
- ["circumspect","Cautious; careful to consider everything before acting (circum = around, spect = look)"],
- ["prospect","The possibility or likelihood of something happening in the future (pro = forward, spect = look)"],
- ["specter","A ghost or phantom; something frightening that haunts you (spect = look/see)"],
- ["invidious","Likely to cause resentment or envy; unfair (vid = see)"],
- ["providential","Lucky, as if planned by fate or God; happening at just the right time (pro = before, vid = see)"],
- ["improvise","To make up or do something without preparing (im = not, pro + vis = foresee)"],
- ["infantile","Childish; immature (in = not, fant = speak: a baby can't speak)"],
- ["affable","Friendly and easy to talk to (fa = speak)"],
- ["edict","An official order or command (e = out, dict = say)"],
- ["indict","To formally charge someone with a crime (in + dict = say against)"],
- ["dictum","A formal statement of opinion; a saying (dict = say)"],
- ["enunciate","To pronounce words clearly (nunci = announce/speak)"],
- ["renounce","To formally give up or reject (re = back, nounce = speak)"],
- ["pronouncement","A formal or official announcement or judgment (pro = forth, nounce = speak)"],
- ["invoke","To call on for help or support; to cite as a reason (voc/vok = call)"],
- ["provocative","Causing a strong reaction, like anger, interest, or debate (pro = forth, voc = call)"],
- ["revoke","To officially cancel or take back (re = back, vok = call)"],
- ["ineffable","Too great or extreme to be described in words (in = not, ef/fa = speak)"]
+ ["phototropic","To turn towards light"],
+ ["phosphorescent","Shows light without energy or heat"],
+ ["photogenic","Suitable for photographs"],
+ ["lucid","Clear; understanding"],
+ ["elucidate","Explaining something clearly"],
+ ["translucent","Light passing through"],
+ ["circumspect","\"Follows rules\""],
+ ["prospect","Following expectations"],
+ ["specter","Ghost or phantom"],
+ ["invidious","Dislike"],
+ ["providential","To look forward to"],
+ ["improvise","Unprepared; make up"],
+ ["infantile","Childish, immature"],
+ ["affable","Easy to talk to"],
+ ["edict","Speak out officially; direct"],
+ ["indict","Speak against"],
+ ["dictum","A formal or declarative statement"],
+ ["enunciate","To speak clearly"],
+ ["renounce","To reject or go back"],
+ ["pronouncement","To announce forth; judgment"],
+ ["invoke","To rely on or call to for support"],
+ ["provocative","Outgoing; can't forget"],
+ ["revoke","To bring back; make invalid"],
+ ["ineffable","Unable to describe"]
 ];
 CLASS_VOCAB.forEach(([w,d])=>BANK.push({s:"eng",t:RV,q:`Which word means: "${d}"`,a:[w,...shuffle(CLASS_VOCAB.filter(x=>x[0]!==w).map(x=>x[0])).slice(0,3)],why:`${w}: ${d}.`,term:w,def:d}));
 [
@@ -793,10 +779,7 @@ CLASS_VOCAB.forEach(([w,d])=>BANK.push({s:"eng",t:RV,q:`Which word means: "${d}"
  ["The beauty of the sunrise was ___; no words could describe it.","ineffable",["affable","infantile","invidious"]],
  ["The school can ___ your parking pass if you speed.","revoke",["invoke","provoke","renounce"]],
  ["Our new neighbor is ___ and always stops to chat.","affable",["infantile","invidious","circumspect"]],
- ["Be ___ when posting online: think before you share.","circumspect",["provocative","providential","infantile"]],
  ["Throwing a tantrum over a game is ___.","infantile",["affable","lucid","ineffable"]],
- ["The ___ of a snow day made everyone excited.","prospect",["specter","dictum","edict"]],
- ["Running into her old friend right when she needed help felt ___.","providential",["invidious","provocative","translucent"]]
 ].forEach(([s,w,alts])=>BANK.push({s:"eng",t:RV,q:s,a:[w,...alts],alts,why:`${w}: ${CLASS_VOCAB.find(x=>x[0]===w)[1]}.`,term:w,def:s}));
 
 /* Extra Gatsby test-note facts */
@@ -862,7 +845,7 @@ BG(WR,"In a chloroplast, what is a stack of thylakoids called?","Granum (plural:
 BG(WR,"How many membranes surround a chloroplast?","Two: an outer membrane and an inner membrane",["One","Three","None"],"The two envelope boundaries.");
 BG(WR,"During the light reactions, electron transport provides energy to pump H⁺ ions…","into the thylakoid interior (space)",["out into the stroma","out of the chloroplast","into the nucleus"],"This builds up a high concentration of H⁺ inside the thylakoid.");
 BG(WR,"Which way do H⁺ ions flow through ATP synthase?","From inside the thylakoid back out to the stroma, down their gradient",["From the stroma into the thylakoid, against the gradient","Out of the cell","They don't move"],"High → low, through ATP synthase, which uses that flow to make ATP from ADP + phosphate.");
-BG(WR,"What is the balanced summary equation for photosynthesis?","6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂",["C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy","6O₂ + 6H₂O → C₆H₁₂O₆ + 6CO₂","CO₂ + H₂O → O₂ + ATP"],"Carbon dioxide + water + light → glucose + oxygen. (The reverse is cellular respiration.)");
+BG(WR,"What is the balanced summary equation for photosynthesis?","6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂",["C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy","6O₂ + 6H₂O → C₆H₁₂O₆ + 6CO₂","CO₂ + H₂O → O₂ + ATP"],"Carbon dioxide + water + light → glucose + oxygen.");
 BG(WR,"Where do the CARBON atoms in glucose come from?","Carbon dioxide (CO₂)",["Water (H₂O)","Oxygen gas","Chlorophyll"],"CO₂ is the carbon source.");
 BG(WR,"Where do the HYDROGEN atoms in glucose come from?","Water (H₂O)",["Carbon dioxide","Sunlight","ATP"],"Water is split, giving hydrogen.");
 BG(WR,"Where does the OXYGEN GAS (O₂) released by plants come from?","Water (H₂O), when it is split",["Carbon dioxide","Glucose","The air"],"Trick question! The O₂ comes from water, not CO₂.");
@@ -876,15 +859,15 @@ const PS_CARDS=[
  ["Thylakoid","A single flattened sac inside a chloroplast; the light-dependent reactions happen in its membrane"],
  ["Granum","A stack of thylakoids (plural: grana)"],
  ["Stroma","The fluid around the thylakoids; where the Calvin cycle happens"],
- ["Chlorophyll","Green pigment that absorbs light (mostly red and blue, reflects green)"],
+ ["Chlorophyll","The main light-absorbing pigment in green plants; absorbs light and excites electrons"],
  ["Carotenoids","Yellow and orange pigments that help absorb light; visible in fall when chlorophyll breaks down"],
  ["Photosystem","A cluster of pigments and proteins in the thylakoid membrane that captures light (Photosystem II and I)"],
  ["Light-dependent reactions","Happen in the thylakoid membrane; use light and water to make ATP, NADPH, and release O₂"],
  ["Calvin cycle (light-independent reactions)","Happens in the stroma; uses ATP, NADPH, and CO₂ to build sugar"],
  ["NADP⁺","Electron carrier that picks up high-energy electrons and H⁺ to become NADPH"],
  ["NADPH","Carries high-energy electrons from the light reactions to the Calvin cycle"],
- ["ATP","Adenosine triphosphate: the cell's energy \"currency,\" with 3 phosphates (a charged battery)"],
- ["ADP","Adenosine diphosphate: 2 phosphates (an uncharged battery); add a phosphate to make ATP"],
+ ["ATP","Made when cells use energy to add a phosphate to ADP; breaking ATP into ADP + phosphate makes energy available for cell work"],
+ ["ADP","Cells add a phosphate to ADP to make ATP"],
  ["ATP synthase","Enzyme that makes ATP as H⁺ ions flow through it"],
  ["Electron transport chain","Proteins that pass high-energy electrons along, using their energy to pump H⁺ into the thylakoid"],
  ["Photon","A packet of light energy"],
@@ -896,11 +879,11 @@ BG(PS,"Where do the light-dependent reactions take place?","Thylakoid membranes"
 BG(PS,"Where does the Calvin cycle take place?","Stroma",["Thylakoid membrane","Nucleus","Cytoplasm outside the chloroplast"],"S for Stroma, S for Sugar-building.");
 BG(PS,"What are the reactants (inputs) of photosynthesis?","Carbon dioxide, water, and light energy",["Glucose and oxygen","Oxygen and water","ATP and glucose"],"Products (outputs) = glucose and oxygen.");
 BG(PS,"What are the products (outputs) of photosynthesis?","Glucose and oxygen",["Carbon dioxide and water","ATP and water","Chlorophyll and glucose"],"C₆H₁₂O₆ + 6O₂.");
-BG(PS,"Why do most plants look green?","Chlorophyll reflects green light and absorbs red and blue",["Chlorophyll absorbs green light","Plants make green sugar","Water in leaves is green"],"We see the color that's REFLECTED.");
 BG(PS,"What is the difference between ATP and ADP?","ATP has 3 phosphates (stores more energy); ADP has 2",["ADP has 3 phosphates; ATP has 2","They are the same molecule","ATP has no phosphates"],"Tri = 3, di = 2. Breaking off a phosphate releases energy.");
 BG(PS,"What happens when water is split during the light reactions?","It provides electrons and H⁺ ions, and releases oxygen gas",["It makes glucose","It absorbs carbon dioxide","It produces ATP directly"],"That's where the O₂ we breathe comes from!");
-BG(PS,"Which factor would most likely INCREASE the rate of photosynthesis (up to a point)?","More light intensity",["Less carbon dioxide","Closing the stomata","Very high temperatures"],"More light, more CO₂, and a good temperature all raise the rate, until something else limits it.");
-BG(PS,"Photosynthesis and cellular respiration are related because…","the products of one are the reactants of the other",["they both happen only in animals","they both release oxygen","they both happen in the nucleus"],"Photosynthesis makes glucose + O₂; respiration uses glucose + O₂ to make CO₂ + H₂O + ATP.");
+BG(PS,"What can limit the light-dependent reactions?","Low light",["Extra carbon dioxide","A waxy cuticle","More water"],"Study guide: low light can limit the light-dependent reactions.");
+BG(PS,"Temperature affects photosynthesis because it affects…","enzyme activity",["the color of chlorophyll","the number of chloroplasts","the shape of the cell wall"],"Study guide: temperature affects enzyme activity.");
+BG(PS,"How can a water shortage slow photosynthesis?","Stomata close, so less CO₂ enters",["Chlorophyll turns yellow","ATP synthase speeds up","More oxygen enters"],"Study guide: water shortages can slow photosynthesis, in part when stomata close and less CO₂ enters.");
 BG(PS,"Plants close their stomata on hot, dry days. How does this affect photosynthesis?","It slows photosynthesis because less CO₂ can enter",["It speeds up photosynthesis","It has no effect","It makes more oxygen"],"Closing stomata saves water but cuts off CO₂.");
 
 /* --- Microscopes --- */
@@ -909,8 +892,7 @@ BG(MC_,"Which microscope can be used to look at LIVING cells?","Light microscope
 BG(MC_,"Which microscope gives the highest magnification of the inside of a cell?","TEM (transmission electron microscope)",["Light microscope","Hand lens","SEM"],"Electrons pass THROUGH a thin slice.");
 BG(MC_,"An image shows the 3-D surface of a pollen grain in black and white. Which microscope made it?","SEM (scanning electron microscope)",["TEM","Light microscope","Telescope"],"SEM scans the surface for a 3-D look.");
 BG(MC_,"What do electron microscopes use instead of light?","Beams of electrons",["Sound waves","Magnets only","X-rays from the sun"],"Electrons have much smaller wavelengths, so you see more detail.");
-BG(MC_,"A light microscope has a 10x eyepiece and a 40x objective. What is the total magnification?","400x",["50x","40x","4,000x"],"Multiply: 10 × 40 = 400.");
-const MICRO_CARDS=[["Light microscope","Uses light and lenses; can view LIVING cells; lower magnification"],["SEM (scanning electron microscope)","Electron beam scans the SURFACE; 3-D images; sample must be dead and prepared"],["TEM (transmission electron microscope)","Electron beam passes THROUGH thin slices; shows INTERNAL structures; sample must be dead"]];
+const MICRO_CARDS=[["Light microscope","Used to observe LIVING cells in motion"],["SEM (scanning electron microscope)","Shows SURFACE details; preparation and conditions prevent live-cell filming"],["TEM (transmission electron microscope)","Reveals fine INTERNAL details in thin specimens; preparation and conditions prevent live-cell filming"]];
 MICRO_CARDS.forEach(([n,d])=>BANK.push({s:"bio",t:MC_,q:`Which microscope is this? "${d}"`,a:[n,...MICRO_CARDS.filter(x=>x[0]!==n).map(x=>x[0]),"Hand lens"],why:`${n}: ${d}.`,term:n,def:d}));
 /* Study guide "Practice and self-check" as quick questions */
 BG(WR,"On a windy island, beetles with an inherited tendency to stay near the ground leave more offspring. What will happen to the population?","Staying near the ground will become more common over generations",["Beetles will learn to stay near the ground","Nothing will change","Beetles will grow bigger wings"],"Inherited + more offspring → the trait spreads.");
@@ -922,6 +904,13 @@ BG(WR,"H⁺ builds up inside thylakoids but can't flow through ATP synthase. Wha
 BG(WR,"On a chloroplast sketch, where should you mark the two stages of photosynthesis?","Light-dependent reactions on the thylakoid membranes; Calvin cycle in the stroma",["Both in the stroma","Light reactions in the stroma; Calvin cycle in the thylakoids","Both on the outer membrane"],"Light → thylakoids. Calvin → stroma.");
 BG(PS,"Which spelling is correct for a stack of thylakoids?","granum",["granium","granuum","granim"],"G-R-A-N-U-M (plural: grana). Your sketch says \"granium,\" so fix it!");
 
+[["bio","Cells: Vocabulary",()=>CARDS],["bio","Evolution: Vocabulary",()=>EVO_CARDS],["bio","Photosynthesis",()=>PS_CARDS],["bio","Cells: Microscopes",()=>MICRO_CARDS],
+ ["eng","Gatsby: Literary Terms",()=>LIT],["eng","Grammar Ch. 1: Rules",()=>ENG_RULES],["eng","Vocab: Class List",()=>CLASS_VOCAB]].forEach(([sj,t,get])=>{
+  const list=get();
+  list.forEach(([n,d])=>{ if(BANK.some(b=>b.s===sj&&b.term===n)) return;
+    BANK.push({s:sj,t,q:`Which is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}); });
+});
+for(let i=BANK.length-1;i>=0;i--) if(/^(Spelling|Grammar Ch\. 2|Grammar Ch\. 3)/.test(BANK[i].t)) BANK.splice(i,1);
 for(let i=BANK.length-1;i>=0;i--) if(/^Roots: (Meanings|Practice Sentences|Break It Apart)/.test(BANK[i].t)) BANK.splice(i,1);
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
@@ -931,7 +920,7 @@ function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))
 function selOpts(){
   const u = SUBJ==="bio"
     ? '<option value="all">Everything (all Biology)</option><option value="u:📝">📝 Mock Final (test + written)</option><option value="u:Photosynthesis">All of Photosynthesis</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
-    : '<option value="all">Everything (all English)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">All Grammar (Ch. 1–3)</option>';
+    : '<option value="all">Everything (all English)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">Grammar Ch. 1: Subject-Verb Agreement</option>';
   return u+topicsFor().map(t=>`<option>${t}</option>`).join("");
 }
 function setSubj(x){ SUBJ=x; const lb=document.querySelector('nav [data-tab="lab"]'); if(lb) lb.style.display=x==="bio"?"":"none"; if(x!=="bio"&&CUR==="lab") CUR="learn"; try{localStorage.setItem("ruby-subj",x)}catch(e){} L=null;
@@ -1056,39 +1045,25 @@ function notesView(){
      <p><b>Meter</b> = foot type + number of feet: mono 1, di 2, tri 3, tetra 4, penta 5, hexa 6, hepta 7, octo 8, nona 9. Iambic pentameter = 5 iambs.</p>
      <p><b>Stanzas:</b> couplet 2 · tercet 3 · quatrain 4 · quintain 5 · sestet 6 · septet 7 · octave 8 · sonnet 14</p>
      <p><b>Rhyme scheme:</b> label line endings with letters (ABAB, AABB).</p></details></div>
-    <div class="card"><h2 style="margin:0 0 6px">🔤 Class Vocab List</h2>
+    <div class="card"><h2 style="margin:0 0 6px">🔤 Class Vocab List (Latin &amp; Greek Roots)</h2>
     <details open><summary>⚠️ Fix These in Your Notes</summary>
-     <p><b>Phosphorescent</b> (not "photosphorescent"): gives off light without heat.</p>
-     <p><b>Circumspect</b> = cautious, careful (not "follows rules").</p>
-     <p><b>Prospect</b> = the possibility of something in the future (not "following expectations").</p>
-     <p><b>Invidious</b> = likely to cause resentment; unfair (more than just "dislike").</p>
-     <p><b>Providential</b> = lucky, perfectly timed, as if by fate (not "look forward to").</p>
-     <p><b>Provocative</b> = causing a strong reaction (not "outgoing").</p>
-     <p><b>Indict</b> = formally charge with a crime. <b>Edict</b> = an official order.</p>
-     <p><b>Renounce</b> = formally give up. <b>Revoke</b> = officially cancel or take back.</p></details>
+     <p>These definitions are copied from your notes. Your notes spell it "photosphorescent"; the real word is <b>phosphorescent</b>.</p>
+     <p class="muted">Heads up: a few of your definitions don't match the dictionary. Check these with your teacher: <b>circumspect</b> (dictionary: cautious), <b>prospect</b> (a future possibility), <b>invidious</b> (likely to cause resentment), <b>providential</b> (lucky, perfectly timed), <b>provocative</b> (causing a strong reaction).</p></details>
     <table>${CLASS_VOCAB.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
     <div class="card"><h2 style="margin:0 0 6px">📗 The Great Gatsby</h2>
     <details open><summary>⚠️ Fix These in Your Notes</summary>
      <p><b>The Tuolomee</b> is Dan Cody's yacht, not the billboard. The giant billboard eyes are <b>Dr. T. J. Eckleburg's</b>.</p>
      <p><b>Nick is the narrator,</b> not the author. Fitzgerald is the author.</p>
-     <p><b>Where Fitzgerald got the idea for Gatsby:</b> living on Long Island (Great Neck), NY, not Europe. <i>Then</i> they moved to France for cheaper living, and he wrote it there.</p>
-     <p><b>"The Love Nest"</b> in the book is a 1920 song Klipspringer plays on the piano.</p>
+     <p><b>Where Fitzgerald got the idea for Gatsby:</b> your notes say "Europe" in both blanks. They traveled Europe, moved to <b>Long Island, NY</b> (idea for Gatsby), then moved to Europe for cheaper living. <i>Then</i> they moved to France for cheaper living, and he wrote it there.</p>
      <p><b>Xenophobia</b> (left blank) = fear or dislike of foreigners.</p>
      <p><b>Ch. 1 test:</b> "Neither of my sisters <b>likes</b>." NEITHER is always singular.</p></details>
     <details><summary>Chapter Summaries</summary><table>${CH.map(c=>`<tr><td><b>${c[0].replace("Chapter ","Ch. ")}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
     <details><summary>Characters</summary><table>${CHARS.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
     <details><summary>Places &amp; Symbols</summary><table>${PLACES.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
     <details><summary>Literary Terms</summary><table>${LIT.map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
-    <details><summary>Fitzgerald &amp; the 1920s Timeline</summary><table>
-     <tr><td><b>1896</b></td><td>Fitzgerald born, St. Paul, MN</td></tr><tr><td><b>1918</b></td><td>WWI ends; Scott meets Zelda in Montgomery, AL</td></tr>
-     <tr><td><b>1919</b></td><td>18th Amendment: Prohibition</td></tr><tr><td><b>1920</b></td><td>19th Amendment: women vote; Scott &amp; Zelda marry; This Side of Paradise published</td></tr>
-     <tr><td><b>1921</b></td><td>First immigration quotas; daughter Scottie born</td></tr><tr><td><b>1923</b></td><td>Harding dies; Coolidge president</td></tr>
-     <tr><td><b>1925</b></td><td>The Great Gatsby published (not very successful)</td></tr><tr><td><b>1927</b></td><td>The Jazz Singer (first big talkie)</td></tr>
-     <tr><td><b>1928</b></td><td>Steamboat Willie</td></tr><tr><td><b>1929</b></td><td>Hoover president; stock market crash</td></tr>
-     <tr><td><b>1933</b></td><td>21st Amendment repeals Prohibition</td></tr><tr><td><b>1940</b></td><td>Scott dies of a heart attack at 44</td></tr>
-     <tr><td><b>1948</b></td><td>Zelda dies in a hospital fire</td></tr></table>
-     <p><b>Lost Generation:</b> came of age during/after WWI; term from Gertrude Stein; Hemingway; many in Paris; novels about society's flaws and loss of morals. <b>Jazz Age</b> = Fitzgerald's term.</p></details></div>
-    <div class="card"><h2 style="margin:0 0 6px">📚 Grammar Rules (Ch. 1–3)</h2>
+    <details><summary>Fitzgerald &amp; the 1920s Timeline</summary><table>${TIMELINE.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+     <p><b>Lost Generation:</b> people who came of age after WWI · Ernest Hemingway · Gertrude Stein, \"lost generation\" · group of 1920s writers · loss of morals · novels focused on society's flaws · Paris, France. Fitzgerald chronicles the dawn of the <b>Jazz</b> Age (a term he invents). Xenophobia = fear or dislike of foreigners.</p></details></div>
+    <div class="card"><h2 style="margin:0 0 6px">📚 Grammar Ch. 1: Subject-Verb Agreement</h2>
     <table>${ENG_RULES.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></div>
     `; return; }
   app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">📝 Semester Final Study Guide</h2>
@@ -1135,33 +1110,30 @@ function notesView(){
    <p>Water moves toward MORE solute.</p>
    <table><tr><th>Cell placed in…</th><th>Water moves</th><th>Animal cell</th></tr>
    <tr><td>Hypertonic (salty)</td><td>OUT</td><td>Shrinks</td></tr>
-   <tr><td>Hypotonic (pure water)</td><td>IN</td><td>Swells / may burst</td></tr>
+   <tr><td>Hypotonic (pure water)</td><td>IN</td><td>Gains water / swells</td></tr>
    <tr><td>Isotonic</td><td>Equal both ways</td><td>Stays the same</td></tr></table></details>
   <details><summary>Cell Theory</summary>
    <ol><li>All living things are made of one or more cells.</li><li>The cell is the basic unit of structure and function.</li><li>All cells come from pre-existing cells.</li></ol>
-   <p><b>Scientists:</b> Hooke (named cells, cork) · Leeuwenhoek (first living cells) · Schleiden (plants) · Schwann (animals) · Virchow (cells from cells).</p></details>
+</details>
   <details><summary>Prokaryotic vs. Eukaryotic</summary>
    <table><tr><th></th><th>Prokaryotic</th><th>Eukaryotic</th></tr>
    <tr><td>Nucleus</td><td>No</td><td>Yes</td></tr>
    <tr><td>Membrane organelles</td><td>No</td><td>Yes</td></tr>
-   <tr><td>Size</td><td>Small, simple</td><td>Larger, complex</td></tr>
-   <tr><td>Examples</td><td>Bacteria</td><td>Plants, animals, fungi, protists</td></tr>
    <tr><td>Both have</td><td colspan="2">Cell membrane, cytoplasm, ribosomes, DNA</td></tr></table>
    <p class="muted">Memory trick: <b>Pro</b> = \"no\" nucleus. <b>Eu</b> = \"do\" have one.</p></details>
   <details><summary>Organelles &amp; Jobs</summary>
    <table>${CARDS.slice(8,22).map(c=>`<tr><td><b>${esc(c[0])}</b></td><td>${esc(c[1])}</td></tr>`).join("")}</table></details>
   <details><summary>Plant vs. Animal Cells</summary>
-   <p><b>Only plants:</b> cell wall, chloroplasts, large central vacuole. Shape is boxy/rectangular.</p>
-   <p><b>Only animals:</b> centrioles, small vacuoles (if any). Shape is round/irregular.</p>
-   <p><b>Both:</b> nucleus, cell membrane, cytoplasm, mitochondria, ribosomes, ER, Golgi.</p>
-   <p class="muted">Trick question alert: plants have mitochondria too!</p></details>
+   <p>Plant cells have a cell wall AND a cell membrane; animal cells have a cell membrane but no cell wall.</p>
+   <p>Plants have chloroplasts and a central vacuole that keeps the cell firm by pressing against the cell wall.</p>
+   <p>Plants need mitochondria too: chloroplasts store sunlight energy in food; mitochondria convert food energy into usable compounds.</p></details>
   <details><summary>Moving Things In &amp; Out</summary>
    <p><b>Passive transport</b> (no energy): <i>diffusion</i> = high → low; <i>osmosis</i> = water diffusing across a membrane.</p>
    <p><b>Active transport</b> (needs energy): low → high, \"uphill\".</p>
    <p>The membrane is <b>selectively permeable</b>.</p></details>
   <details><summary>Levels of Organization</summary>
-   <p>Cell → Tissue → Organ → Organ System → Organism</p>
-   <p class="muted">Example: muscle cell → muscle tissue → heart → circulatory system → you.</p></details>
+   <p>Cell → Tissue → Organ → Organ System</p>
+   <p class="muted">Example: cardiac muscle cell → cardiac tissue → heart → circulatory system.</p></details>
   </div>
   <div class="card"><h2 style="margin:0 0 6px">🐢 Evolution (Ch. 17)</h2>
   <details><summary>People to Know</summary>
