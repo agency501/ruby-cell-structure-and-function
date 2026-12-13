@@ -40,7 +40,7 @@ nav button.on{background:var(--brand);color:var(--brand-ink)}
 .muted{color:var(--muted)}
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 14px}
 .progress i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
-.q{font-size:1.15rem;font-weight:650;line-height:1.4;margin:4px 0 14px}
+.q{font-size:1.15rem;font-weight:650;line-height:1.4;margin:4px 0 14px;white-space:pre-line}
 .opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px 14px;margin:8px 0;font-size:1rem;line-height:1.35}
 .opt.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
@@ -69,9 +69,9 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <div class="wrap">
 <header>
   <h1>📖 Ruby's Study Guide</h1>
-  <p class="sub">Biology (Cells, Evolution, Science Skills) and English (Poetry, Gatsby, Vocab, Grammar Ch. 1). Pick a subject, then learn, test, flip cards, or review notes.</p>
+  <p class="sub">Literacy final: academic vocabulary, nouns, parts of speech, and verbs. Learn in rounds, test yourself, flip cards, or review notes.</p>
 </header>
-<div id="subj" style="display:flex;gap:8px;margin-top:10px">
+<div id="subj" style="display:none;gap:8px;margin-top:10px">
   <button data-s="bio" class="btn" style="margin:0">🔬 Biology</button>
   <button data-s="eng" class="btn" style="margin:0">📚 English</button>
 </div>
@@ -904,6 +904,272 @@ BG(WR,"H⁺ builds up inside thylakoids but can't flow through ATP synthase. Wha
 BG(WR,"On a chloroplast sketch, where should you mark the two stages of photosynthesis?","Light-dependent reactions on the thylakoid membranes; Calvin cycle in the stroma",["Both in the stroma","Light reactions in the stroma; Calvin cycle in the thylakoids","Both on the outer membrane"],"Light → thylakoids. Calvin → stroma.");
 BG(PS,"Which spelling is correct for a stack of thylakoids?","granum",["granium","granuum","granim"],"G-R-A-N-U-M (plural: grana). Your sketch says \"granium,\" so fix it!");
 
+/* ===== LITERACY (semester 1 final): from Ruby's papers + practice sentences ===== */
+const LT=(t,q,right,wrongs,why)=>BANK.push({s:"lit",t,q,a:[right,...wrongs],why});
+const LTERM=(t,list)=>list.forEach(([n,d])=>BANK.push({s:"lit",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d}));
+
+/* ---------- NOUNS (pink chart + Types of Nouns worksheets) ---------- */
+const NOUN_TYPES=[
+ ["Common noun","Not capitalized; general (restaurant, country)"],
+ ["Proper noun","Always capitalized; specific (Mr. Davis, Austin)"],
+ ["Abstract noun","Cannot see, touch, taste, smell, or hear (skill, information)"],
+ ["Concrete noun","Can see, touch, taste, smell, or hear (pizza, rain)"],
+ ["Count noun","Can add a number or an -s to make it plural (pig/pigs, book/books)"],
+ ["Noncount noun","Only singular; cannot add an -s (flour, weather)"],
+ ["Collective noun","Names groups of things and people (family, team, majority, class)"],
+ ["Compound noun","Two words join together to make one: closed (doghouse), hyphenated (son-in-law), or open (post office)"]
+];
+const NN="Nouns: Types";
+LTERM(NN,NOUN_TYPES);
+LT(NN,"What is a noun?","A person, place, thing, or idea",["A word that shows action","A word that describes a noun","A word that replaces a noun"],"Nouns = person, place, thing, idea.");
+LT(NN,"How many types of nouns are on your list?","8",["4","6","10"],"Common, proper, abstract, concrete, count, noncount, collective, compound.");
+LT(NN,"Which pair goes together (one OR the other)?","Common or proper",["Common or collective","Proper or compound","Count or concrete"],"The pairs: common/proper, abstract/concrete, count/noncount.");
+LT(NN,"Which pair goes together (one OR the other)?","Abstract or concrete",["Abstract or count","Concrete or common","Collective or compound"],"Abstract = can't sense it. Concrete = can sense it.");
+LT(NN,"Which pair goes together (one OR the other)?","Count or noncount",["Count or collective","Noncount or proper","Compound or concrete"],"Count = can make it plural. Noncount = only singular.");
+LT(NN,"One type of noun has 3 different forms. Which type?","Compound",["Collective","Abstract","Proper"],"Compound nouns can be closed, hyphenated, or open.");
+LT(NN,"What are the 3 forms of compound nouns?","Closed, hyphenated, open",["Common, proper, collective","Singular, plural, possessive","Count, noncount, concrete"],"doghouse (closed) · son-in-law (hyphenated) · post office (open).");
+
+/* sentences: [noun, sentence, common/proper, abstract/concrete (or null), count/noncount (or null)] */
+const NOUN_SENT=[
+ ["restaurant","We ate dinner at a new RESTAURANT downtown.","common","concrete","count"],
+ ["Mr. Davis","MR. DAVIS graded our essays over the weekend.","proper","concrete",null],
+ ["Austin","My cousin just moved to AUSTIN.","proper","concrete",null],
+ ["skill","Drawing is a SKILL that takes practice.","common","abstract","count"],
+ ["information","The website gave us useful INFORMATION.","common","abstract","noncount"],
+ ["pizza","The PIZZA was still hot when it arrived.","common","concrete","count"],
+ ["rain","The RAIN soaked our shoes.","common","concrete","noncount"],
+ ["flour","Add two cups of FLOUR to the bowl.","common","concrete","noncount"],
+ ["weather","The WEATHER changed quickly during the game.","common","abstract","noncount"],
+ ["courage","It took COURAGE to give that speech.","common","abstract","noncount"],
+ ["book","She returned the BOOK to the library.","common","concrete","count"],
+ ["snow","SNOW covered the whole yard.","common","concrete","noncount"],
+ ["Wyoming","WYOMING has huge open plains.","proper","concrete",null],
+ ["country","Canada is a large COUNTRY.","common","concrete","count"],
+ ["pig","The PIG rolled in the mud.","common","concrete","count"],
+ ["happiness","Her HAPPINESS was easy to see.","common","abstract","noncount"],
+ ["Taco Bell","We stopped at TACO BELL after practice.","proper","concrete",null],
+ ["friendship","Their FRIENDSHIP lasted for years.","common","abstract","count"]
+];
+const NS="Nouns: Identify in Sentences";
+NOUN_SENT.forEach(([n,sent,cp,ac,cn])=>{
+  LT(NS,`${sent}\nIs "${n}" common or proper?`,cp==="common"?"Common":"Proper",[cp==="common"?"Proper":"Common"],cp==="common"?"Not capitalized and general → common.":"Capitalized and specific → proper.");
+  if(ac) LT(NS,`${sent}\nIs "${n}" abstract or concrete?`,ac==="abstract"?"Abstract":"Concrete",[ac==="abstract"?"Concrete":"Abstract"],ac==="abstract"?"You can't see, touch, taste, smell, or hear it → abstract.":"You can see, touch, taste, smell, or hear it → concrete.");
+  if(cn) LT(NS,`${sent}\nIs "${n}" count or noncount?`,cn==="count"?"Count":"Noncount",[cn==="count"?"Noncount":"Count"],cn==="count"?`You can add a number or -s (two ${n}s) → count.`:`Only singular; you can't say "${n}s" → noncount.`);
+});
+/* collective */
+[["The TEAM celebrated after the big win.","team"],["My FAMILY goes camping every summer.","family"],["The CLASS lined up for the fire drill.","class"],["A MAJORITY of students voted for longer lunch.","majority"],["Our GROUP finished the project first.","group"]].forEach(([s,w])=>
+  LT("Nouns: Collective & Compound",`${s}\nWhat type of noun is "${w}"?`,"Collective",["Compound","Proper","Abstract"],`"${w}" names a group of people → collective.`));
+LT("Nouns: Collective & Compound","Which noun is collective?","team",["teacher","pencil","Austin"],"A collective noun names a group.");
+LT("Nouns: Collective & Compound","Which noun is collective?","class",["desk","student","happiness"],"A class is a group of students.");
+/* compound forms */
+[["doghouse","Closed"],["firefighter","Closed"],["racecar","Closed"],["son-in-law","Hyphenated"],["mother-in-law","Hyphenated"],["post office","Open"],["Taco Bell","Open"],["ice cream","Open"],["sunflower","Closed"],["check-in","Hyphenated"]].forEach(([w,f])=>
+  LT("Nouns: Collective & Compound",`"${w}" is a compound noun. Which form is it?`,f,["Closed","Hyphenated","Open"].filter(x=>x!==f),f==="Closed"?"Written as one word → closed.":f==="Hyphenated"?"Joined with hyphens → hyphenated.":"Two separate words → open."));
+/* classify like the worksheet */
+const CLASSIFY=[
+ ["firefighter","common, concrete, count, compound",["common, concrete, noncount","proper, concrete, count, compound","common, abstract, count"]],
+ ["snow","common, concrete, noncount",["common, concrete, count","common, abstract, noncount","proper, concrete, noncount"]],
+ ["weather","common, abstract, noncount",["common, concrete, count","proper, abstract, noncount","common, concrete, noncount, compound"]],
+ ["Wyoming","proper",["common","proper, collective","common, concrete, count"]],
+ ["group","common, collective",["proper, collective","common, compound","common, abstract, noncount"]],
+ ["Taco Bell","proper, compound",["common, compound","proper, collective","common, concrete, count"]],
+ ["courage","common, abstract, noncount",["common, concrete, noncount","proper, abstract, count","common, abstract, count, compound"]],
+ ["racecar","common, concrete, count, compound",["common, concrete, noncount","proper, concrete, count","common, abstract, count, compound"]]
+];
+CLASSIFY.forEach(([w,r,wr])=>LT("Nouns: Classify (Worksheet)",`Classify the noun "${w}". Which list is correct?`,r,wr,`${w}: ${r}. (From your Types of Nouns worksheet.)`));
+
+/* ---------- PARTS OF SPEECH (her notes) ---------- */
+const POS=[
+ ["Noun","Person, place, thing, or idea"],
+ ["Pronoun","Word that replaces a noun and can show ownership"],
+ ["Adjective","Word that describes or modifies a noun"],
+ ["Article","One of 3 specific words (a, an, the) that act like adjectives and describe nouns"],
+ ["Action verb","Word that shows action"],
+ ["Linking verb","Connects the subject of the verb to additional information about the subject"],
+ ["Auxiliary (helping) verb","Accompanies another verb to help express its tense, mood, or voice"],
+ ["Adverb","Word that describes or modifies verbs, adjectives, or other adverbs"],
+ ["Preposition","Word or phrase that connects nouns/pronouns to other parts of the sentence (location in time or space)"],
+ ["Conjunction","Word or phrase that connects words, phrases, and sentences (3 types: coordinating, subordinating, correlative)"],
+ ["Interjection","Word that shows emotion, greeting, agreement, or sounds; sets the tone of the sentence"]
+];
+const CONJ=[
+ ["Coordinating conjunction","Joins words, phrases, and independent clauses: FANBOYS (for, and, nor, but, or, yet, so)"],
+ ["Subordinating conjunction","Starts off the dependent clause and connects it to an independent clause (because, although, when)"],
+ ["Correlative conjunctions","2 conjunctions that must be used together (either/or, neither/nor, both/and)"]
+];
+LTERM("Parts of Speech: Definitions",POS);
+LTERM("Parts of Speech: Conjunctions",CONJ);
+LT("Parts of Speech: Conjunctions","What does FANBOYS stand for?","for, and, nor, but, or, yet, so",["for, an, not, but, or, yes, so","first, and, now, but, only, yet, since","for, all, nor, be, or, yet, so"],"The 7 coordinating conjunctions.");
+LT("Parts of Speech: Definitions","What are the 3 articles?","a, an, the",["this, that, these","and, but, or","is, am, are"],"Articles act like adjectives and describe nouns.");
+const POS_SENT=[
+ ["The FLUFFY cat slept on the couch.","Adjective","Describes the noun cat."],
+ ["She ran QUICKLY to catch the bus.","Adverb","Describes HOW she ran (modifies the verb)."],
+ ["The test was VERY hard.","Adverb","Modifies the adjective hard."],
+ ["He sings REALLY well.","Adverb","Modifies the adverb well."],
+ ["WOW, that was an amazing game!","Interjection","Shows emotion."],
+ ["HEY, are you coming with us?","Interjection","A greeting."],
+ ["The book is ON the table.","Preposition","Shows location in space."],
+ ["We went to the park AFTER school.","Preposition","Shows location in time."],
+ ["The cat hid UNDER the bed.","Preposition","Connects \"bed\" to the rest of the sentence (location)."],
+ ["THEY went to the movies on Friday.","Pronoun","Replaces the names of the people."],
+ ["That is HER backpack.","Pronoun","Shows ownership."],
+ ["THE dog barked all night.","Article","One of the 3 articles: a, an, the."],
+ ["AN apple fell from the tree.","Article","A, an, the."],
+ ["Marcus KICKED the ball across the field.","Action verb","Shows action."],
+ ["Our teacher gave us HOMEWORK.","Noun","A thing."],
+ ["The FREEDOM to choose matters.","Noun","An idea (abstract noun)."],
+ ["I wanted pizza, BUT we had tacos.","Conjunction","Connects two sentences (coordinating: FANBOYS)."],
+ ["The GREEN light flashed.","Adjective","Describes the noun light."]
+];
+POS_SENT.forEach(([s,a,why])=>LT("Parts of Speech: In Sentences",`What part of speech is the word in CAPS?\n${s}`,a,shuffle(["Noun","Pronoun","Adjective","Article","Action verb","Adverb","Preposition","Conjunction","Interjection"].filter(x=>x!==a)).slice(0,3),why));
+[["BECAUSE it rained, the game was canceled.","Subordinating conjunction"],["ALTHOUGH she studied, the test was hard.","Subordinating conjunction"],["We were tired, SO we went home.","Coordinating conjunction"],["I like apples AND oranges.","Coordinating conjunction"],["EITHER Sam OR Lee will drive us.","Correlative conjunctions"],["NEITHER the coach NOR the players were late.","Correlative conjunctions"],["BOTH my sister AND my brother play soccer.","Correlative conjunctions"],["I'll call you WHEN I get home.","Subordinating conjunction"]].forEach(([s,a])=>
+  LT("Parts of Speech: Conjunctions",`What type of conjunction is in CAPS?\n${s}`,a,["Coordinating conjunction","Subordinating conjunction","Correlative conjunctions"].filter(x=>x!==a),a==="Coordinating conjunction"?"FANBOYS: for, and, nor, but, or, yet, so.":a==="Subordinating conjunction"?"Starts the dependent clause and connects it to the independent clause.":"Two conjunctions used together."));
+
+/* ---------- VERBS (yellow chart + linking/auxiliary sheet) ---------- */
+const VERBS=[
+ ["Verb","A word that represents an action, occurrence, or state of being"],
+ ["Action verb","A word that expresses an action that the subject of the sentence does (run, jump, ski, bake)"],
+ ["Linking verb","Connects the subject of a verb to additional information about the subject; doesn't show action (be, is, am, are, become, seem)"],
+ ["Auxiliary verb","Comes before the main verb in a sentence to assist it by showing time and meaning; helps express tense, mood, or voice (be, is, are, were, being, been, do, have)"],
+ ["Irregular verb","Does not follow the usual rules; don't add -ed (swim, dive, sing)"],
+ ["Main verb","The verb that the auxiliary verb helps (Louisa is WRITING; Jose can GO)"]
+];
+LTERM("Verbs: Types",VERBS);
+const VS=[
+ ["Marcus RUNS every morning.","Action verb","Shows an action the subject does."],
+ ["We BAKE cookies on Sundays.","Action verb","Bake is an action."],
+ ["They SKI every winter.","Action verb","Ski is an action."],
+ ["He LOOKS exhausted.","Linking verb","Connects \"he\" to information about him (exhausted). No action."],
+ ["Louisa IS a student.","Linking verb","Connects Louisa to more information (a student)."],
+ ["The class SEEMS interesting.","Linking verb","Seem is a linking verb: no action."],
+ ["They BECAME best friends.","Linking verb","Become links the subject to more information."],
+ ["I AM ready for the test.","Linking verb","Am links \"I\" to \"ready.\""],
+ ["Louisa IS writing the paper.","Auxiliary verb","Helps the main verb \"writing.\""],
+ ["Jose CAN go to the arcade.","Auxiliary verb","Helps the main verb \"go.\""],
+ ["DOES she have a dog?","Auxiliary verb","Does helps the main verb \"have.\""],
+ ["Does she HAVE a dog?","Main verb","\"Have\" is the main verb; \"does\" is the auxiliary."],
+ ["They HAVE finished their homework.","Auxiliary verb","Helps the main verb \"finished\" (shows time)."],
+ ["We WERE waiting for the bus.","Auxiliary verb","Helps the main verb \"waiting.\""],
+ ["She has BEEN practicing all week.","Auxiliary verb","Been helps the main verb \"practicing.\""],
+ ["The kids SWAM in the lake.","Irregular verb","Swim → swam (not \"swimmed\"): no -ed."]
+];
+VS.forEach(([s,a,why])=>LT("Verbs: In Sentences",`What kind of verb is in CAPS?\n${s}`,a,["Action verb","Linking verb","Auxiliary verb","Main verb","Irregular verb"].filter(x=>x!==a).sort(()=>Math.random()-.5).slice(0,3),why));
+LT("Verbs: In Sentences","Which word is the linking verb? \"The soup is hot.\"","is",["soup","hot","the"],"Is links \"soup\" to \"hot.\"");
+LT("Verbs: In Sentences","In \"Louisa is writing the paper,\" what is the main verb?","writing",["is","Louisa","paper"],"Is = auxiliary. Writing = main verb.");
+LT("Verbs: In Sentences","In \"Jose can go to the arcade,\" what is the auxiliary verb?","can",["go","arcade","to"],"Can helps the main verb go.");
+LT("Verbs: Irregular","Which verb is irregular?","swim",["jump","bake","walk"],"Swim → swam, not swimmed.");
+LT("Verbs: Irregular","Which verb is irregular?","sing",["play","cook","talk"],"Sing → sang, not singed.");
+LT("Verbs: Irregular","Which verb is irregular?","dive",["kick","climb","laugh"],"Dive → dove, not just adding -ed.");
+LT("Verbs: Irregular","What is the past tense of \"swim\"?","swam",["swimmed","swimed","swum"],"Irregular: don't add -ed.");
+LT("Verbs: Irregular","What is the past tense of \"sing\"?","sang",["singed","singing","sung"],"Irregular: don't add -ed.");
+LT("Verbs: Irregular","What is the past tense of \"dive\"?","dove",["dived up","diving","diven"],"Irregular: dive → dove.");
+LT("Verbs: Irregular","Why are irregular verbs \"irregular\"?","They don't follow the usual rule of adding -ed",["They never change","They are always linking verbs","They only show feelings"],"Swim, dive, sing.");
+LT("Verbs: Types","Which list has only linking verbs?","be, is, am, are, become, seem",["run, jump, ski, bake","swim, dive, sing","do, have, can"],"From your verbs chart.");
+LT("Verbs: Types","Which list has only action verbs?","run, jump, ski, bake",["be, is, am, are","become, seem, look","do, have, been"],"From your verbs chart.");
+
+/* ---------- ACADEMIC VOCABULARY (Lists 1-8) ---------- */
+const AV_DEF={
+ "annotation":"Notes or comments you add to a text while reading it",
+ "argument":"A claim supported by reasons and evidence",
+ "audience":"The people a writer or speaker is trying to reach",
+ "central idea":"The main point or most important idea of a text",
+ "citation":"A reference that gives credit to the source of information",
+ "claim":"A statement the writer argues is true",
+ "connotative":"Describing the feelings or ideas a word suggests beyond its dictionary meaning",
+ "counterclaim":"An opposing claim that argues against the main claim",
+ "credibility":"How believable or trustworthy a source or speaker is",
+ "denotative":"Describing the literal, dictionary meaning of a word",
+ "diction":"An author's word choice",
+ "ethos":"An appeal to credibility or good character",
+ "explicit":"Stated clearly and directly",
+ "fallacious reasoning":"Reasoning that is based on mistakes in logic",
+ "fallacy":"An error in reasoning that makes an argument weak",
+ "inference":"A conclusion you reach using evidence and what you already know (reading between the lines)",
+ "logos":"An appeal to logic, facts, and reason",
+ "pathos":"An appeal to emotion",
+ "point of view":"The perspective from which a story or text is told",
+ "purpose":"The reason an author writes (to inform, persuade, or entertain)",
+ "relevant":"Closely connected to the topic",
+ "rhetoric":"Using language effectively to persuade",
+ "sufficient":"Enough to support the claim",
+ "thesis":"The main claim of an essay, usually stated in one sentence",
+ "tone":"The author's attitude toward the subject",
+ "ambiguity":"When something can be understood in more than one way",
+ "analyze":"To break something down and examine it closely",
+ "cite":"To name or quote a source as evidence",
+ "evidence":"Facts, details, or quotes that support a claim",
+ "graphics":"Visuals like charts, graphs, maps, and pictures",
+ "index":"An alphabetical list of topics and page numbers at the back of a book",
+ "keyword":"An important word used to search for information",
+ "objective":"Based on facts, not personal feelings",
+ "paraphrase":"To restate someone else's ideas in your own words",
+ "research":"Careful study to find and gather information",
+ "parenthetical citation":"Source information placed in parentheses in a sentence, like (Smith 42)",
+ "periodical":"A publication that comes out regularly, like a magazine, newspaper, or journal",
+ "plagiarism":"Using someone else's words or ideas without giving credit",
+ "search engine":"An online tool that searches the internet, like Google",
+ "source":"Where information comes from",
+ "source card":"A card that records a source's information for research",
+ "works cited page":"A list of all the sources used, at the end of a paper",
+ "primary source":"A firsthand account or original document from the time",
+ "secondary source":"An account made later by someone who didn't experience the event",
+ "outline":"An organized plan of the main ideas and details",
+ "commentary":"The writer's explanation of how the evidence supports the claim",
+ "summarize":"To briefly state the main ideas in your own words",
+ "topic sentence":"The sentence that states the main idea of a paragraph",
+ "annotated bibliography":"A list of sources, each with a short summary or evaluation",
+ "supporting detail":"A fact or example that backs up the main idea",
+ "subjective":"Based on opinions or feelings",
+ "corroborative evidence":"Evidence from another source that confirms other evidence"
+};
+const AV_LISTS=[
+ ["annotation","argument","audience","central idea","citation"],
+ ["claim","connotative","counterclaim","credibility","denotative"],
+ ["diction","ethos","explicit","fallacious reasoning","fallacy"],
+ ["inference","logos","pathos","point of view","purpose"],
+ ["relevant","rhetoric","sufficient","thesis","tone"],
+ ["ambiguity","analyze","cite","citation","evidence","graphics","index","keyword","objective","paraphrase"],
+ ["research","parenthetical citation","periodical","plagiarism","search engine","source","source card","works cited page","primary source","secondary source"],
+ ["thesis","outline","commentary","summarize","topic sentence","annotated bibliography","supporting detail","objective","subjective","corroborative evidence"]
+];
+const AV_ALL=[...new Set(AV_LISTS.flat())];
+AV_LISTS.forEach((list,i)=>{
+  const t=`Academic Vocab: List ${i+1}`;
+  list.forEach(w=>{ if(BANK.some(b=>b.s==="lit"&&b.term===w)) return; const d=AV_DEF[w];
+    const pool=list.length>=4?list:AV_ALL;
+    BANK.push({s:"lit",t,q:`Which word means: "${d}"`,a:[w,...shuffle(pool.filter(x=>x!==w)).slice(0,3)],why:`${w}: ${d}.`,term:w,def:d}); });
+});
+const AVP="Academic Vocab: Practice";
+[
+ ["\"Studies show teens who sleep 8+ hours score 20% higher on tests.\" Which appeal is this?","Logos",["Pathos","Ethos","Diction"],"Facts and numbers → logos (logic)."],
+ ["\"Imagine a lonely puppy shivering in the cold, waiting for someone to love it.\" Which appeal is this?","Pathos",["Logos","Ethos","Tone"],"Makes you feel emotion → pathos."],
+ ["\"As a doctor with 20 years of experience, I recommend this.\" Which appeal is this?","Ethos",["Pathos","Logos","Inference"],"Credibility of the speaker → ethos."],
+ ["\"The Declaration of Independence\" read in its original form is a…","Primary source",["Secondary source","Periodical","Works cited page"],"An original document from the time."],
+ ["A textbook chapter written today about the American Revolution is a…","Secondary source",["Primary source","Annotation","Citation"],"Written later by someone who wasn't there."],
+ ["\"Pizza is the best food ever.\" This statement is…","Subjective",["Objective","Explicit","Corroborative"],"It's an opinion."],
+ ["\"Water freezes at 32°F.\" This statement is…","Objective",["Subjective","Ambiguous","Fallacious"],"It's a fact."],
+ ["\"Everyone is buying these shoes, so they must be good.\" This is an example of…","A fallacy",["A thesis","A citation","Commentary"],"Bad logic: popularity doesn't prove quality."],
+ ["(Smith 42) at the end of a sentence is a…","Parenthetical citation",["Works cited page","Index","Topic sentence"],"Source info in parentheses."],
+ ["Copying a paragraph from a website without giving credit is…","Plagiarism",["Paraphrase","Research","Summarize"],"Always cite your sources."],
+ ["The word \"home\" makes you feel warm and safe. That feeling is its ___ meaning.","Connotative",["Denotative","Explicit","Objective"],"Connotative = the feelings a word suggests."],
+ ["\"A house where someone lives\" is the ___ meaning of \"home.\"","Denotative",["Connotative","Ambiguous","Subjective"],"Denotative = dictionary meaning."],
+ ["Her shoes were muddy and she was holding an umbrella. You figure out it was raining. That's an…","Inference",["Explicit statement","Annotation","Outline"],"Reading between the lines using clues."],
+ ["\"Schools should start later because teens need more sleep.\" In an essay, this one sentence is the…","Thesis",["Counterclaim","Citation","Index"],"The main claim of the essay."],
+ ["\"Some people say starting school later would hurt sports schedules.\" In that essay, this is a…","Counterclaim",["Thesis","Topic sentence","Supporting detail"],"An opposing claim."],
+ ["Writing notes in the margin of a story while you read is…","Annotation",["Plagiarism","Citation","Index"],"Annotating = marking up a text."],
+ ["Who is the audience for a letter to your principal?","The principal",["You","The mail carrier","Your friends"],"The audience is who you're writing to."],
+ ["A magazine that comes out every month is a…","Periodical",["Primary source","Search engine","Works cited page"],"Published regularly."],
+ ["Two different news reports both confirm the same fact. The second report is…","Corroborative evidence",["Fallacious reasoning","Ambiguity","A counterclaim"],"It confirms the other evidence."],
+ ["After a quote in a paragraph, the writer explains how it proves the point. This explanation is…","Commentary",["Citation","Summary","Index"],"Commentary = your explanation of the evidence."]
+].forEach(([q,a,w,why])=>LT(AVP,q,a,w,why));
+
+/* "Ones I missed" from her worksheets */
+LT("⭐ Ones I Missed Before","\"List the 8 types of nouns.\" Which one is NOT a type of noun?","Pronoun",["Proper","Collective","Compound"],"You wrote \"Pronoun\" as #3. It should be PROPER (common OR proper). A pronoun is a different part of speech!");
+LT("⭐ Ones I Missed Before","Classify \"Wyoming.\" (1 type)","Proper",["Common","Collective","Compound"],"A specific, capitalized place → proper.");
+LT("⭐ Ones I Missed Before","Classify \"Taco Bell.\" (2 types)","Proper, compound",["Proper, collective","Common, compound","Proper only"],"Specific name (proper) made of 2 words (compound, open form).");
+LT("⭐ Ones I Missed Before","Is \"weather\" concrete or abstract (per your worksheet)?","Abstract",["Concrete"],"Your teacher marked weather as common, ABSTRACT, noncount.");
+LT("⭐ Ones I Missed Before","What form of compound noun is \"Taco Bell\"?","Open",["Closed","Hyphenated"],"Two separate words → open.");
+LT("⭐ Ones I Missed Before","What form of compound noun is \"firefighter\"?","Closed",["Open","Hyphenated"],"One word → closed.");
+
 [["bio","Cells: Vocabulary",()=>CARDS],["bio","Evolution: Vocabulary",()=>EVO_CARDS],["bio","Photosynthesis",()=>PS_CARDS],["bio","Cells: Microscopes",()=>MICRO_CARDS],
  ["eng","Gatsby: Literary Terms",()=>LIT],["eng","Grammar Ch. 1: Rules",()=>ENG_RULES],["eng","Vocab: Class List",()=>CLASS_VOCAB]].forEach(([sj,t,get])=>{
   const list=get();
@@ -914,10 +1180,11 @@ for(let i=BANK.length-1;i>=0;i--) if(/^(Spelling|Grammar Ch\. 2|Grammar Ch\. 3)/
 for(let i=BANK.length-1;i>=0;i--) if(/^Roots: (Meanings|Practice Sentences|Break It Apart)/.test(BANK[i].t)) BANK.splice(i,1);
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
-let SUBJ=(()=>{try{return localStorage.getItem("ruby-subj")||"bio"}catch(e){return "bio"}})();
+let SUBJ="lit"; /* Biology and English finals are done; Literacy only */
 let CUR="learn";
 function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))]; }
 function selOpts(){
+  if(SUBJ==="lit") return '<option value="all">Everything (all Literacy)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Academic Vocab">All Academic Vocab (Lists 1–8)</option><option value="u:Nouns">All Nouns</option><option value="u:Parts of Speech">All Parts of Speech</option><option value="u:Verbs">All Verbs</option>'+topicsFor().filter(t=>!t.startsWith("⭐")).map(t=>`<option>${t}</option>`).join("");
   const u = SUBJ==="bio"
     ? '<option value="all">Everything (all Biology)</option><option value="u:📝">📝 Mock Final (test + written)</option><option value="u:Photosynthesis">All of Photosynthesis</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
     : '<option value="all">Everything (all English)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Poetry">All Poetry Terms</option><option value="u:Gatsby">All of The Great Gatsby</option><option value="u:Grammar">Grammar Ch. 1: Subject-Verb Agreement</option>';
@@ -1017,7 +1284,7 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKSET={bio:{"Photosynthesis":[...PS_CARDS,...MICRO_CARDS],"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
+const DECKSET={lit:{"Nouns":NOUN_TYPES,"Parts of Speech":[...POS,...CONJ],"Verbs":VERBS,"Academic Vocab":AV_ALL.map(w=>[w,AV_DEF[w]])},bio:{"Photosynthesis":[...PS_CARDS,...MICRO_CARDS],"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
   const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
@@ -1039,6 +1306,21 @@ function cardsView(){
 
 /* ===== NOTES ===== */
 function notesView(){
+  if(SUBJ==="lit"){ const tbl=l=>`<table>${l.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;
+    app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">✏️ Literacy Final Review</h2>
+    <details open><summary>⚠️ Fix These in Your Notes</summary>
+     <p>On "List the 8 types of nouns," you wrote <b>Pronoun</b> for #3. It should be <b>Proper</b> (common OR proper). Pronoun is a part of speech, not a type of noun.</p>
+     <p>The 3 compound forms are <b>closed, hyphenated, open</b> (you wrote "hyphened").</p>
+     <p>Wyoming = <b>proper</b>. Taco Bell = <b>proper + compound (open)</b>. Weather = common, <b>abstract</b>, noncount (your teacher marked abstract).</p></details>
+    <details><summary>Nouns: person, place, thing, idea</summary>${tbl(NOUN_TYPES)}
+     <p class="muted">Pairs: common OR proper · abstract OR concrete · count OR noncount. Plus collective and compound.</p></details>
+    <details><summary>Parts of Speech</summary>${tbl(POS)}<p><b>3 types of conjunctions:</b></p>${tbl(CONJ)}</details>
+    <details><summary>Verbs</summary>${tbl(VERBS)}
+     <p><b>Linking:</b> Louisa <u>is</u> a student. The class <u>seems</u> interesting. He <u>looks</u> exhausted.</p>
+     <p><b>Auxiliary:</b> Louisa <u>is</u> writing the paper. Jose <u>can</u> go to the arcade. <u>Does</u> she <i>have</i> a dog? (does = auxiliary, have = main verb)</p></details>
+    <details><summary>Academic Vocabulary (20 will be on the exam)</summary>
+     <p class="muted">Your sheet lists only the words. These definitions are standard meanings, not from your teacher; check any that look different from class.</p>
+     ${AV_LISTS.map((l,i)=>`<p style="margin:12px 0 4px"><b>List ${i+1}</b></p>${tbl(l.map(w=>[w,AV_DEF[w]]))}`).join("")}</details></div>`; return; }
   if(SUBJ==="eng"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">✒️ Poetry Packet: Every Term</h2>
     ${Object.entries(POETRY).map(([tp,list],i)=>`<details ${i?"":"open"}><summary>${tp.replace("Poetry: ","")}</summary><table>${list.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}${r[2]?`<div class="muted" style="font-size:.85rem">e.g. ${esc(r[2])}</div>`:""}</td></tr>`).join("")}</table></details>`).join("")}
     <details><summary>Feet, Meter &amp; Stanzas</summary><table>${FEET.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}<div class="muted" style="font-size:.85rem">e.g. ${esc(r[2])}</div></td></tr>`).join("")}</table>
