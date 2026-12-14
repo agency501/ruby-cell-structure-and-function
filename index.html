@@ -1256,17 +1256,17 @@ const CIV_GROUPS=[
  ["Seniority system","A system that gives the member of the majority party with the longest uninterrupted service on a particular committee the leadership of that committee"],
  ["President pro tempore","The Senate member, elected by the Senate, who stands in as president of the Senate in the absence of the vice president"],
  ["Lobbyists","Interest group representatives"],
- ["Resolutions","Formal statements by one or both houses of Congress on matters that affect only that house or that need no law"],
- ["Special-interest group","An organization of people with shared goals that tries to influence government policy"],
- ["Pork-barrel project","Government spending on local projects that brings money and jobs to a lawmaker's home district"],
- ["Franking privilege","Members of Congress's right to send official mail free of charge"],
+ ["Resolutions","A simple resolution is a statement adopted to cover matters affecting only one house of Congress"],
+ ["Special-interest group","An interest group: a group of people with common goals who organize to influence government"],
+ ["Pork-barrel project","Pork-barrel legislation: laws passed by Congress that appropriate money for local federal projects"],
+ ["Franking privilege","Members of Congress may send job-related mail without paying postage; their signature, real or printed, is known as a frank and is accepted by the Post Office"],
  ["Casework","The work a lawmaker does to help constituents with problems"],
  ["Gerrymander","To draw a district's boundaries to gain an advantage in elections"],
  ["Constituents","People whom a member of Congress has been elected to represent"],
  ["Presidential succession","The order in which officials fill the office of president in case of a vacancy"]
 ]],
 ["Civics: President & Foreign Policy (85–95)",[
- ["Trade sanctions","Efforts to punish another nation by limiting or stopping trade with it"],
+ ["Trade sanctions","A sanction is a measure, such as withholding economic aid, intended to influence a foreign government's activities"],
  ["Amnesty","A group pardon to individuals for an offense against the government"],
  ["Treaty","A formal agreement between the governments of two or more countries"],
  ["Civil service system","Practice of government employment based on competitive examinations and merit"],
@@ -1281,10 +1281,10 @@ const CIV_GROUPS=[
 ["Civics: Courts (96–109)",[
  ["Stare decisis","Latin term meaning \"let the decision stand\"; the principle that once the Court rules on a case, its decision serves as a precedent on which to base other decisions"],
  ["Jurisdiction","The authority of a court to rule on certain cases"],
- ["Circuit","A geographic area in which a federal court of appeals hears cases"],
+ ["Circuit","A judicial circuit is a region containing a United States appellate court"],
  ["Docket","A court's list of cases to be heard"],
  ["States","Under federalism, the states share power with the national government and keep the powers not given to it (reserved powers); each state has its own courts"],
- ["Appeals courts","Courts that review decisions of lower courts to check that the law was applied fairly; they don't hold new trials"],
+ ["Appeals courts","Courts with appellate jurisdiction: authority held by a court to hear a case that is appealed from lower court"],
  ["Concurrent jurisdiction","Authority shared by both federal and state courts"],
  ["Judicial review","The power of the Supreme Court to declare laws and actions of local, state, or national governments unconstitutional"],
  ["Opinion","A written explanation of a Supreme Court decision; also, in some states, a written interpretation of a state constitution or state laws by the state's attorney general"],
@@ -1298,14 +1298,14 @@ const CIV_GROUPS=[
  ["Democratic-Republican Party","Early party led by Thomas Jefferson that favored strong state governments and a limited national government"],
  ["1828 election","Andrew Jackson won; it began the modern Democratic Party and the \"age of the common man\" as more people could vote"],
  ["Republican Party","Party formed in 1854 to oppose the spread of slavery; Abraham Lincoln was its first president"],
- ["Senators","Members of the Senate: 100 total, 2 per state, 6-year terms, at least 30 years old"],
+ ["Senators","Members of the Senate (2 per state); senators must be at least 30 years old and citizens of the United States for 9 years before election, and serve 6-year terms"],
  ["Chief Justice of the Supreme Court","Leader of the Supreme Court; also presides over the Senate trial when a president is impeached"],
  ["Federalist Party","Early party led by Alexander Hamilton and John Adams that favored a strong national government"],
  ["USPS","United States Postal Service: an independent federal agency that delivers the mail"]
 ]]];
 CIV_GROUPS.forEach(([t,list])=>list.forEach(([n,d])=>BANK.push({s:"civ",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d})));
 const CIV_ALL=CIV_GROUPS.flatMap(g=>g[1]);
-const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto","Articles 1–3","Amendment 2","Amendment 3","Amendment 4","Amendment 6","Amendment 8","Amendment 25","Marbury v. Madison","President of the Senate","House of Representatives","Thomas Hobbes","Second Treatise of Government"]);
+const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto","Articles 1–3","Amendment 2","Amendment 3","Amendment 4","Amendment 6","Amendment 8","Amendment 25","Marbury v. Madison","President of the Senate","House of Representatives","Thomas Hobbes","Second Treatise of Government","Pork-barrel project","Special-interest group","Resolutions","Circuit","Appeals courts","Trade sanctions","Franking privilege","Senators"]);
 
 /* scenario practice */
 const CP="Civics: Scenarios";
