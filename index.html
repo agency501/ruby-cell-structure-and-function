@@ -69,11 +69,11 @@ label{font-weight:600;display:block;margin:10px 0 6px}
 <div class="wrap">
 <header>
   <h1>📖 Ruby's Study Guide</h1>
-  <p class="sub">Literacy final: academic vocabulary, nouns, parts of speech, and verbs. Learn in rounds, test yourself, flip cards, or review notes.</p>
+  <p class="sub">Literacy (vocab, nouns, parts of speech, verbs) and Civics (exam terms 1–116). Pick a subject, then learn, test, flip cards, or review notes.</p>
 </header>
-<div id="subj" style="display:none;gap:8px;margin-top:10px">
-  <button data-s="bio" class="btn" style="margin:0">🔬 Biology</button>
-  <button data-s="eng" class="btn" style="margin:0">📚 English</button>
+<div id="subj" style="display:flex;gap:8px;margin-top:10px">
+  <button data-s="lit" class="btn" style="margin:0">✏️ Literacy</button>
+  <button data-s="civ" class="btn" style="margin:0">🏛️ Civics</button>
 </div>
 <nav>
   <button data-tab="learn" class="on">Learn</button>
@@ -1170,6 +1170,188 @@ LT("⭐ Ones I Missed Before","Is \"weather\" concrete or abstract (per your wor
 LT("⭐ Ones I Missed Before","What form of compound noun is \"Taco Bell\"?","Open",["Closed","Hyphenated"],"Two separate words → open.");
 LT("⭐ Ones I Missed Before","What form of compound noun is \"firefighter\"?","Closed",["Open","Hyphenated"],"One word → closed.");
 
+/* ===== CIVICS: Semester Exam Study Guide terms 1-116 ===== */
+const CV=(t,q,right,wrongs,why)=>BANK.push({s:"civ",t,q,a:[right,...wrongs],why});
+const CIV_GROUPS=[
+["Civics: Foundations of Government (1–26)",[
+ ["Spirit of the Laws","Book by Montesquieu (1748) that argued for separating government power into three branches (separation of powers)"],
+ ["Nation","A sizable group of people united by common bonds of race, language, custom, tradition, and sometimes religion"],
+ ["The Wealth of Nations","Book by Adam Smith (1776) arguing for a free-market economy with little government interference"],
+ ["Theocracy","A government run by religious leaders, based on religious law"],
+ ["Common Sense","Pamphlet by Thomas Paine (1776) that persuaded colonists to declare independence from Britain"],
+ ["Thomas Hobbes","English philosopher who wrote Leviathan; said people formed a social contract and gave power to a strong ruler to keep order"],
+ ["The Communist Manifesto","Book by Karl Marx and Friedrich Engels (1848) calling for workers to overthrow capitalism and share wealth"],
+ ["State","A political community that has territory, population, sovereignty, and government"],
+ ["Constitution","A plan that sets out the structure, powers, and limits of a government"],
+ ["Government","The institution through which a state makes and carries out its policies and laws"],
+ ["New Jersey Plan","Constitutional Convention plan for a one-house Congress with EQUAL representation for every state (favored small states)"],
+ ["Virginia Plan","Constitutional Convention plan (by James Madison) for a two-house Congress with representation based on POPULATION (favored large states)"],
+ ["Second Treatise of Government","Book by John Locke (1690) arguing people have natural rights to life, liberty, and property, and government gets power from the people"],
+ ["Great Compromise","Agreement creating a two-house Congress: the House based on population and the Senate with two members from every state"],
+ ["Civics","The study of the rights and duties of citizens and how government works"],
+ ["Sovereignty","Supreme and absolute authority within a territory"],
+ ["Federalism","A system that divides power between a national government and state governments"],
+ ["Glorious Revolution","The peaceful overthrow of King James II of England in 1688; it led to the English Bill of Rights"],
+ ["Jamestown","First permanent English settlement in America (1607); its House of Burgesses (1619) was the first representative assembly"],
+ ["Politics","The effort to control or influence the conduct and policies of government"],
+ ["Economics","The study of how people make choices to use limited resources to meet their wants and needs"],
+ ["Ben Franklin","Founding Father, inventor, and diplomat; signed the Declaration of Independence and was the oldest delegate at the Constitutional Convention"],
+ ["Abraham Lincoln","16th president; led the Union in the Civil War, issued the Emancipation Proclamation, and described \"government of the people, by the people, for the people\""],
+ ["Authoritarian government","A government in which one person or a small group holds all power and citizens have few rights (dictatorship, absolute monarchy)"],
+ ["Rhode Island","The only state that refused to send delegates to the Constitutional Convention"],
+ ["English Bill of Rights","1689 document that limited the English monarch's power and protected rights such as free elections and no cruel punishment"]
+]],
+["Civics: Constitution & U.S. History (27–42)",[
+ ["Magna Carta","1215 English document that limited the king's power and established that everyone, even the king, must obey the law"],
+ ["Petition of Right","1628 English document that limited the king's power: no taxes without Parliament, no jailing without cause, no housing soldiers in homes"],
+ ["George Washington","Presided over the Constitutional Convention and became the first president of the United States"],
+ ["Articles of Confederation","The first U.S. plan of government (1781); it created a weak national government with no power to tax or enforce laws"],
+ ["French and Indian War","1754–1763 war between Britain and France in North America; its debt led Britain to tax the colonies"],
+ ["William Harrison","9th president (William Henry Harrison); died after only one month, the first president to die in office"],
+ ["Dariano v. Morgan Hill","2014 case that allowed a school to stop students from wearing American-flag shirts on Cinco de Mayo because of safety threats"],
+ ["Articles","The seven main divisions of the body of the Constitution"],
+ ["Articles 1–3","Article 1 = Legislative branch (Congress); Article 2 = Executive branch (President); Article 3 = Judicial branch (courts)"],
+ ["WTO","World Trade Organization: international group that sets rules for trade between nations and settles trade disputes"],
+ ["NAACP","National Association for the Advancement of Colored People: civil rights group that fought segregation in court, including Brown v. Board"],
+ ["John Tyler","10th president; became the first vice president to take over as president when a president died (after Harrison)"],
+ ["Jim Crow","Laws in Southern states that enforced racial segregation of Black and white Americans"],
+ ["James Madison","\"Father of the Constitution\"; wrote the Virginia Plan and the Bill of Rights; 4th president"],
+ ["Civil liberties","Freedoms we have to think and act without government interference, protected by the Bill of Rights"],
+ ["Slander","Spoken false statements that damage a person's reputation"]
+]],
+["Civics: Rights, Amendments & Cases (43–60)",[
+ ["Libel","Written or published false statements that damage a person's reputation"],
+ ["Suffrage","The right to vote"],
+ ["Muller v. Allen","1983 case (spelled Mueller v. Allen) that allowed a state tax deduction for school expenses, even for parents of religious-school students"],
+ ["Tinker v. Des Moines","1969 case that said students keep free speech at school; they could wear black armbands to protest the Vietnam War"],
+ ["Ratify","To formally approve"],
+ ["Amendment 1","Freedom of religion, speech, press, assembly, and petition"],
+ ["Amendment 2","The right to keep and bear arms"],
+ ["Amendment 3","No quartering (housing) of soldiers in private homes without the owner's consent"],
+ ["Amendment 4","Protection against unreasonable searches and seizures; requires a warrant based on probable cause"],
+ ["Amendment 5","Rights of the accused: no double jeopardy, no self-incrimination (\"pleading the Fifth\"), due process of law"],
+ ["Amendment 6","Right to a speedy and public trial by jury, to know the charges, and to have a lawyer"],
+ ["Amendment 8","No excessive bail or fines and no cruel and unusual punishment"],
+ ["Amendment 10","Powers not given to the federal government are reserved to the states or the people"],
+ ["Amendment 25","Explains presidential succession and disability: the vice president takes over if the president dies, resigns, or can't serve"],
+ ["Harry Truman","33rd president; became president when Franklin Roosevelt died and desegregated the armed forces"],
+ ["Emma Lazarus","Poet who wrote \"The New Colossus\" (\"Give me your tired, your poor…\"), the poem on the Statue of Liberty"],
+ ["Lemon v. Kurtzman","1971 case that created the \"Lemon test\" for whether a law violates the separation of church and state"],
+ ["Brown v. Board of Education","1954 case that ruled segregated public schools unconstitutional, overturning \"separate but equal\""]
+]],
+["Civics: Congress (61–84)",[
+ ["Bicameral","A legislature with two houses (Congress = the House and the Senate)"],
+ ["President of the Senate","The vice president of the United States, who presides over the Senate and votes only to break a tie"],
+ ["Filibuster","A tactic of talking for a long time to delay or prevent a vote on a bill in the Senate"],
+ ["Cloture","A Senate vote (three-fifths, 60 senators) to end debate and stop a filibuster"],
+ ["Veto","The president's power to reject a bill passed by Congress"],
+ ["House of Representatives","The larger house of Congress: 435 members, seats based on state population, 2-year terms"],
+ ["Bill of attainder","A law that punishes a person without a trial (forbidden by the Constitution)"],
+ ["Writ of habeas corpus","A court order requiring that a jailed person be brought to court to show there is a lawful reason for holding them"],
+ ["Riders","Provisions on unrelated subjects attached to a bill"],
+ ["Expressed powers","Powers directly written in the Constitution (also called enumerated powers)"],
+ ["Ex post facto law","A law that makes an act a crime AFTER it was committed (forbidden by the Constitution)"],
+ ["Authorization bills","Bills that set up a federal program and specify how much money may be appropriated for the program"],
+ ["Census","A count of the population every 10 years; used to decide how many House seats each state gets"],
+ ["Seniority system","Giving the most powerful positions in Congress, like committee chairs, to the members who have served the longest"],
+ ["President pro tempore","Senator (usually from the majority party) who presides over the Senate when the vice president is absent; \"pro tempore\" means \"for the time being\""],
+ ["Lobbyists","People who represent interest groups and try to influence lawmakers"],
+ ["Resolutions","Formal statements by one or both houses of Congress on matters that affect only that house or that need no law"],
+ ["Special-interest group","An organization of people with shared goals that tries to influence government policy"],
+ ["Pork-barrel project","Government spending on local projects that brings money and jobs to a lawmaker's home district"],
+ ["Franking privilege","Members of Congress's right to send official mail free of charge"],
+ ["Casework","Work a member of Congress does to help constituents with problems involving the government"],
+ ["Gerrymander","Drawing district lines to give one political party an advantage"],
+ ["Constituents","The people that a member of Congress represents"],
+ ["Presidential succession","The order in which officials fill the presidency if it's vacant: vice president, Speaker of the House, president pro tempore, then Cabinet members"]
+]],
+["Civics: President & Foreign Policy (85–95)",[
+ ["Trade sanctions","Efforts to punish another nation by limiting or stopping trade with it"],
+ ["Amnesty","A group pardon to individuals for an offense against the government"],
+ ["Treaty","A formal agreement between nations; the president makes treaties, and two-thirds of the Senate must approve"],
+ ["Civil service system","Hiring and promoting government workers based on merit (exams and qualifications) instead of political favors"],
+ ["Ambassador","An official of the government who represents the nation in diplomatic matters"],
+ ["War Powers Act","1973 law that limits the president's power to send troops: Congress must be told within 48 hours, and troops must return within 60 days without Congress's approval"],
+ ["Embargo","An agreement or order that stops all trade with another country"],
+ ["Foreign policy","A nation's plan for dealing with other nations"],
+ ["Electors","People chosen in each state to cast that state's votes for president in the Electoral College"],
+ ["Federal bureaucracy","The departments and agencies of the executive branch that carry out government programs and laws"],
+ ["Executive order","A rule issued by the president that has the force of law"]
+]],
+["Civics: Courts (96–109)",[
+ ["Stare decisis","\"Let the decision stand\": courts follow precedent (earlier decisions) when deciding similar cases"],
+ ["Jurisdiction","A court's authority to hear and decide a case"],
+ ["Circuit","A geographic area in which a federal court of appeals hears cases"],
+ ["Docket","A court's list of cases to be heard"],
+ ["States","Under federalism, the states share power with the national government and keep the powers not given to it (reserved powers); each state has its own courts"],
+ ["Appeals courts","Courts that review decisions of lower courts to check that the law was applied fairly; they don't hold new trials"],
+ ["Concurrent jurisdiction","Authority shared by federal and state courts to hear certain cases"],
+ ["Judicial review","The power of the courts to decide whether a law or government action is constitutional"],
+ ["Opinion","A written statement by a court explaining the reasons for its decision"],
+ ["Majority opinion","The written decision of the court agreed to by more than half of the justices; it becomes the ruling"],
+ ["Maritime law","Law dealing with ships and the sea; these cases go to federal courts"],
+ ["Marbury v. Madison","1803 case that established judicial review: the Supreme Court can declare laws unconstitutional"],
+ ["Remand","To send a case back to a lower court to be tried again"],
+ ["Exclusive jurisdiction","Authority of ONLY the federal courts to hear certain cases (like cases about federal crimes or between states)"]
+]],
+["Civics: Political Parties & Officials (110–116)",[
+ ["Democratic-Republican Party","Early party led by Thomas Jefferson that favored strong state governments and a limited national government"],
+ ["1828 election","Andrew Jackson won; it began the modern Democratic Party and the \"age of the common man\" as more people could vote"],
+ ["Republican Party","Party formed in 1854 to oppose the spread of slavery; Abraham Lincoln was its first president"],
+ ["Senators","Members of the Senate: 100 total, 2 per state, 6-year terms, at least 30 years old"],
+ ["Chief Justice of the Supreme Court","Leader of the Supreme Court; also presides over the Senate trial when a president is impeached"],
+ ["Federalist Party","Early party led by Alexander Hamilton and John Adams that favored a strong national government"],
+ ["USPS","United States Postal Service: an independent federal agency that delivers the mail"]
+]]];
+CIV_GROUPS.forEach(([t,list])=>list.forEach(([n,d])=>BANK.push({s:"civ",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d})));
+const CIV_ALL=CIV_GROUPS.flatMap(g=>g[1]);
+const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills"]);
+
+/* scenario practice */
+const CP="Civics: Scenarios";
+[
+ ["A student is told she can't wear a black armband to protest a war. Which case protects her?","Tinker v. Des Moines",["Brown v. Board of Education","Marbury v. Madison","Lemon v. Kurtzman"]],
+ ["Police search your locker at home without a warrant. Which amendment protects you?","Amendment 4",["Amendment 1","Amendment 5","Amendment 8"]],
+ ["A suspect refuses to answer questions that could incriminate him. Which amendment?","Amendment 5",["Amendment 6","Amendment 4","Amendment 10"]],
+ ["The army wants soldiers to live in your house. Which amendment says no?","Amendment 3",["Amendment 2","Amendment 4","Amendment 8"]],
+ ["A person is sentenced to a cruel punishment for a small crime. Which amendment?","Amendment 8",["Amendment 6","Amendment 5","Amendment 1"]],
+ ["You're put on trial but can't get a lawyer. Which amendment protects you?","Amendment 6",["Amendment 5","Amendment 4","Amendment 10"]],
+ ["Schools, drivers' licenses, and marriage laws are run by states. Which amendment reserves those powers?","Amendment 10",["Amendment 1","Amendment 25","Amendment 2"]],
+ ["The president dies in office. Who takes over, and which amendment explains it?","The vice president; Amendment 25",["The Speaker of the House; Amendment 10","The Chief Justice; Amendment 5","The Senate; Amendment 1"]],
+ ["A newspaper prints a false story that ruins someone's reputation. This is…","Libel",["Slander","Suffrage","Amnesty"]],
+ ["Someone spreads a false rumor out loud that ruins someone's reputation. This is…","Slander",["Libel","Cloture","Embargo"]],
+ ["A senator talks for 20 hours to delay a vote. This is a…","Filibuster",["Cloture","Veto","Rider"]],
+ ["60 senators vote to end the long debate. This is…","Cloture",["Filibuster","Census","Remand"]],
+ ["The president refuses to sign a bill passed by Congress. This is a…","Veto",["Treaty","Executive order","Amnesty"]],
+ ["A party draws district lines so it wins more seats. This is…","Gerrymandering",["Franking","Casework","Seniority"]],
+ ["A congresswoman's office helps a voter get his missing Social Security check. This is…","Casework",["Lobbying","Franking privilege","Pork-barrel project"]],
+ ["A senator gets money for a new bridge in her home state. This is a…","Pork-barrel project",["Rider","Resolution","Treaty"]],
+ ["Congress mails newsletters to voters for free. This is the…","Franking privilege",["Census","Casework","Docket"]],
+ ["A law punishes a man without a trial. This is a…","Bill of attainder",["Writ of habeas corpus","Ex post facto law","Treaty"]],
+ ["A new law makes an act illegal and punishes people who did it LAST year. This is…","An ex post facto law",["A bill of attainder","Judicial review","Stare decisis"]],
+ ["The U.S. stops ALL trade with a country. This is an…","Embargo",["Amnesty","Ambassador","Electors"]],
+ ["The Supreme Court strikes down a law as unconstitutional. This power is…","Judicial review",["Stare decisis","Remand","Cloture"]],
+ ["Which case first established judicial review?","Marbury v. Madison",["Brown v. Board of Education","Tinker v. Des Moines","Lemon v. Kurtzman"]],
+ ["Which case ended segregation in public schools?","Brown v. Board of Education",["Marbury v. Madison","Tinker v. Des Moines","Muller v. Allen"]],
+ ["A higher court sends a case back to the lower court. This is called…","Remand",["Docket","Circuit","Veto"]],
+ ["Large states wanted representation by population. Which plan?","Virginia Plan",["New Jersey Plan","Great Compromise","Articles of Confederation"]],
+ ["Small states wanted equal representation. Which plan?","New Jersey Plan",["Virginia Plan","Great Compromise","Magna Carta"]],
+ ["The House is based on population and the Senate has 2 per state. This was the…","Great Compromise",["Virginia Plan","New Jersey Plan","Glorious Revolution"]],
+ ["Which branch does Article 1 create?","Legislative (Congress)",["Executive (President)","Judicial (Courts)","The states"]],
+ ["Which branch does Article 2 create?","Executive (President)",["Legislative (Congress)","Judicial (Courts)","The Bill of Rights"]],
+ ["Which branch does Article 3 create?","Judicial (Courts)",["Legislative (Congress)","Executive (President)","Amendments"]],
+ ["Who is the president of the Senate?","The vice president",["The Speaker of the House","The president pro tempore","The Chief Justice"]],
+ ["Who was the first vice president to become president after a president died?","John Tyler",["Harry Truman","James Madison","William Harrison"]],
+ ["Which document from 1215 first limited the English king's power?","Magna Carta",["English Bill of Rights","Petition of Right","Common Sense"]],
+ ["Which thinker said people have natural rights to life, liberty, and property?","John Locke (Second Treatise of Government)",["Thomas Hobbes","Montesquieu","Adam Smith"]],
+ ["Which book argued for separating government into three branches?","The Spirit of the Laws (Montesquieu)",["The Wealth of Nations","Common Sense","The Communist Manifesto"]],
+ ["Which pamphlet convinced colonists to break from Britain?","Common Sense (Thomas Paine)",["The Spirit of the Laws","Second Treatise of Government","Magna Carta"]],
+ ["Which state did NOT send delegates to the Constitutional Convention?","Rhode Island",["Virginia","New Jersey","Delaware"]],
+ ["Federal and state courts can both hear a case. This is…","Concurrent jurisdiction",["Exclusive jurisdiction","Judicial review","Maritime law"]],
+ ["Only federal courts can hear a case. This is…","Exclusive jurisdiction",["Concurrent jurisdiction","Stare decisis","Remand"]],
+ ["A judge follows an earlier court decision in a similar case. This principle is…","Stare decisis",["Judicial review","Habeas corpus","Cloture"]]
+].forEach(([q,a,w])=>{ const d=CIV_ALL.find(x=>x[0]===a||a.startsWith(x[0])); CV(CP,q,a,w,d?`${d[0]}: ${d[1]}.`:`Answer: ${a}.`); });
+
 [["bio","Cells: Vocabulary",()=>CARDS],["bio","Evolution: Vocabulary",()=>EVO_CARDS],["bio","Photosynthesis",()=>PS_CARDS],["bio","Cells: Microscopes",()=>MICRO_CARDS],
  ["eng","Gatsby: Literary Terms",()=>LIT],["eng","Grammar Ch. 1: Rules",()=>ENG_RULES],["eng","Vocab: Class List",()=>CLASS_VOCAB]].forEach(([sj,t,get])=>{
   const list=get();
@@ -1180,10 +1362,11 @@ for(let i=BANK.length-1;i>=0;i--) if(/^(Spelling|Grammar Ch\. 2|Grammar Ch\. 3)/
 for(let i=BANK.length-1;i>=0;i--) if(/^Roots: (Meanings|Practice Sentences|Break It Apart)/.test(BANK[i].t)) BANK.splice(i,1);
 { const c={}; BANK.forEach(b=>c[b.q]=(c[b.q]||0)+1); BANK.forEach(b=>b.id = c[b.q]>1 ? b.q+"|"+(b.term||b.a[0]) : b.q); }
 let store = load();
-let SUBJ="lit"; /* Biology and English finals are done; Literacy only */
+let SUBJ=(()=>{try{return localStorage.getItem("ruby-subj")==="civ"?"civ":"lit"}catch(e){return "lit"}})(); /* Biology and English finals are done */
 let CUR="learn";
 function topicsFor(){ return [...new Set(BANK.filter(b=>b.s===SUBJ).map(b=>b.t))]; }
 function selOpts(){
+  if(SUBJ==="civ") return '<option value="all">Everything (all Civics)</option><option value="u:Civics: Scenarios">Scenarios (amendments, cases, Congress)</option>'+CIV_GROUPS.map(g=>`<option>${g[0]}</option>`).join("");
   if(SUBJ==="lit") return '<option value="all">Everything (all Literacy)</option><option value="⭐ Ones I Missed Before">⭐ Ones I Missed Before</option><option value="u:Academic Vocab">All Academic Vocab (Lists 1–8)</option><option value="u:Nouns">All Nouns</option><option value="u:Parts of Speech">All Parts of Speech</option><option value="u:Verbs">All Verbs</option>'+topicsFor().filter(t=>!t.startsWith("⭐")).map(t=>`<option>${t}</option>`).join("");
   const u = SUBJ==="bio"
     ? '<option value="all">Everything (all Biology)</option><option value="u:📝">📝 Mock Final (test + written)</option><option value="u:Photosynthesis">All of Photosynthesis</option><option value="u:Cells">All of Cells (Ch. 8)</option><option value="u:Evolution">All of Evolution (Ch. 17)</option>'
@@ -1284,14 +1467,14 @@ function finish(){
 }
 
 /* ===== FLASHCARDS ===== */
-const DECKSET={lit:{"Nouns":NOUN_TYPES,"Parts of Speech":[...POS,...CONJ],"Verbs":VERBS,"Academic Vocab":AV_ALL.map(w=>[w,AV_DEF[w]])},bio:{"Photosynthesis":[...PS_CARDS,...MICRO_CARDS],"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
+const DECKSET={civ:{"1–26":CIV_GROUPS[0][1],"27–60":[...CIV_GROUPS[1][1],...CIV_GROUPS[2][1]],"61–95":[...CIV_GROUPS[3][1],...CIV_GROUPS[4][1]],"96–116":[...CIV_GROUPS[5][1],...CIV_GROUPS[6][1]]},lit:{"Nouns":NOUN_TYPES,"Parts of Speech":[...POS,...CONJ],"Verbs":VERBS,"Academic Vocab":AV_ALL.map(w=>[w,AV_DEF[w]])},bio:{"Photosynthesis":[...PS_CARDS,...MICRO_CARDS],"Cells":CARDS,"Evolution":EVO_CARDS},eng:{"Poetry":POETRY_CARDS,"Gatsby":GATSBY_CARDS,"Vocab":CLASS_VOCAB,"Grammar":ENG_RULES}};
 let F={name:"Cells",deck:CARDS.map((c,i)=>i),i:0,back:false,reverse:false};
 function cardsView(){
   const DECKS=DECKSET[SUBJ]; if(!DECKS[F.name]){ F.name=Object.keys(DECKS)[0]; F.deck=DECKS[F.name].map((c,i)=>i); F.i=0; F.back=false; }
   const D=DECKS[F.name]; const c=D[F.deck[F.i]];
   const front=F.reverse?c[1]:c[0], back=F.reverse?c[0]:c[1];
   app.innerHTML=`
-  <div class="row" style="margin-bottom:8px">${Object.keys(DECKS).map(k=>`<button class="btn ${k===F.name?"":"ghost"}" data-deck="${k}" style="margin-top:0">${k} (${DECKS[k].length})</button>`).join("")}</div>
+  <div class="row" style="margin-bottom:8px;flex-wrap:wrap">${Object.keys(DECKS).map(k=>`<button class="btn ${k===F.name?"":"ghost"}" data-deck="${k}" style="margin-top:0">${k} (${DECKS[k].length})</button>`).join("")}</div>
   <div class="muted" style="display:flex;justify-content:space-between;margin-top:4px"><span>Card ${F.i+1} of ${F.deck.length}</span><span>Tap card to flip</span></div>
   <div class="card flash ${F.back?"back":""}" id="fc"><div>${esc(F.back?back:front)}<small>${F.back?"answer":"tap to flip"}</small></div></div>
   <div class="row"><button class="btn ghost" id="prev">← Back</button><button class="btn" id="nxt">Next →</button></div>
@@ -1306,6 +1489,10 @@ function cardsView(){
 
 /* ===== NOTES ===== */
 function notesView(){
+  if(SUBJ==="civ"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🏛️ Civics Semester Exam: Terms 1–116</h2>
+    <p class="muted">Terms come from your study guide. Terms marked 📘 use the exact glossary wording from your book. The rest were written for this guide to match what your Glencoe <i>United States Government: Democracy in Action</i> book covers; they're not copied from the book. If anything differs from class, go with your teacher.</p>
+    <p class="muted">Note: #45 is spelled "Muller v. Allen" on your guide; the real case is <b>Mueller v. Allen</b>.</p>
+    ${CIV_GROUPS.map((g,i)=>`<details ${i?"":"open"}><summary>${g[0].replace("Civics: ","")}</summary><table>${g[1].map(r=>`<tr><td><b>${BOOKDEF.has(r[0])?"📘 ":""}${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></details>`).join("")}</div>`; return; }
   if(SUBJ==="lit"){ const tbl=l=>`<table>${l.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;
     app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">✏️ Literacy Final Review</h2>
     <details open><summary>⚠️ Fix These in Your Notes</summary>
