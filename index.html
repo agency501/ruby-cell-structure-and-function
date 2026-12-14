@@ -1210,7 +1210,7 @@ const CIV_GROUPS=[
  ["William Harrison","9th president (William Henry Harrison); died after only one month, the first president to die in office"],
  ["Dariano v. Morgan Hill","2014 case that allowed a school to stop students from wearing American-flag shirts on Cinco de Mayo because of safety threats"],
  ["Articles","The seven main divisions of the body of the Constitution"],
- ["Articles 1–3","Article 1 = Legislative branch (Congress); Article 2 = Executive branch (President); Article 3 = Judicial branch (courts)"],
+ ["Articles 1–3","Article I establishes the legislative branch; Article II creates an executive branch to carry out laws passed by Congress; Article III establishes a Supreme Court to head the judicial branch"],
  ["WTO","World Trade Organization: international group that sets rules for trade between nations and settles trade disputes"],
  ["NAACP","National Association for the Advancement of Colored People: civil rights group that fought segregation in court, including Brown v. Board"],
  ["John Tyler","10th president; became the first vice president to take over as president when a president died (after Harrison)"],
@@ -1226,14 +1226,14 @@ const CIV_GROUPS=[
  ["Tinker v. Des Moines","1969 case that said students keep free speech at school; they could wear black armbands to protest the Vietnam War"],
  ["Ratify","To approve"],
  ["Amendment 1","Freedom of religion, speech, press, assembly, and petition"],
- ["Amendment 2","The right to keep and bear arms"],
- ["Amendment 3","No quartering (housing) of soldiers in private homes without the owner's consent"],
- ["Amendment 4","Protection against unreasonable searches and seizures; requires a warrant based on probable cause"],
+ ["Amendment 2","Protects the right of states to maintain a militia and of citizens to bear arms"],
+ ["Amendment 3","Prohibits the government from forcing people to provide shelter for soldiers in their homes"],
+ ["Amendment 4","Requires authorities to have a specific reason to search a premises or to seize evidence or people"],
  ["Amendment 5","Rights of the accused: no double jeopardy, no self-incrimination (\"pleading the Fifth\"), due process of law"],
- ["Amendment 6","Right to a speedy and public trial by jury, to know the charges, and to have a lawyer"],
- ["Amendment 8","No excessive bail or fines and no cruel and unusual punishment"],
+ ["Amendment 6","Protects the rights of individuals charged with federal crimes to defend themselves in a court trial"],
+ ["Amendment 8","Bans \"cruel and unusual punishment\" for crimes"],
  ["Amendment 10","Powers not given to the federal government are reserved to the states or the people"],
- ["Amendment 25","Explains presidential succession and disability: the vice president takes over if the president dies, resigns, or can't serve"],
+ ["Amendment 25","Establishes a process (1967) for the vice president to take over leadership of the nation"],
  ["Harry Truman","33rd president; became president when Franklin Roosevelt died and desegregated the armed forces"],
  ["Emma Lazarus","Poet who wrote \"The New Colossus\" (\"Give me your tired, your poor…\"), the poem on the Statue of Liberty"],
  ["Lemon v. Kurtzman","1971 case that created the \"Lemon test\" for whether a law violates the separation of church and state"],
@@ -1241,11 +1241,11 @@ const CIV_GROUPS=[
 ]],
 ["Civics: Congress (61–84)",[
  ["Bicameral","Relative to a two-house legislative body"],
- ["President of the Senate","The vice president of the United States, who presides over the Senate and votes only to break a tie"],
+ ["President of the Senate","The Constitution names the vice president as president of the Senate"],
  ["Filibuster","A method of defeating a bill in the Senate by stalling the legislative process and preventing a vote"],
  ["Cloture","A procedure that allows each senator to speak only 1 hour on a bill under debate"],
  ["Veto","Rejection of a bill"],
- ["House of Representatives","The larger house of Congress: 435 members, seats based on state population, 2-year terms"],
+ ["House of Representatives","With its 435 members, the larger body of Congress; members are elected for two-year terms"],
  ["Bill of attainder","A law that punishes a person without a trial (forbidden by the Constitution)"],
  ["Writ of habeas corpus","A court order requiring that a jailed person be brought to court to show there is a lawful reason for holding them"],
  ["Riders","Provisions included in a bill on a subject other than the one covered in the bill"],
@@ -1290,7 +1290,7 @@ const CIV_GROUPS=[
  ["Opinion","A written explanation of a Supreme Court decision; also, in some states, a written interpretation of a state constitution or state laws by the state's attorney general"],
  ["Majority opinion","A Supreme Court decision expressing the views of the majority of justices"],
  ["Maritime law","Law dealing with ships and the sea; these cases go to federal courts"],
- ["Marbury v. Madison","1803 case that established judicial review: the Supreme Court can declare laws unconstitutional"],
+ ["Marbury v. Madison","Established the precedent for federal courts to rule on the actions of the government (judicial review)"],
  ["Remand","To send a case back to a lower court to be tried again"],
  ["Exclusive jurisdiction","Authority of ONLY the federal courts to hear certain cases (like cases about federal crimes or between states)"]
 ]],
@@ -1305,7 +1305,7 @@ const CIV_GROUPS=[
 ]]];
 CIV_GROUPS.forEach(([t,list])=>list.forEach(([n,d])=>BANK.push({s:"civ",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d})));
 const CIV_ALL=CIV_GROUPS.flatMap(g=>g[1]);
-const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto"]);
+const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto","Articles 1–3","Amendment 2","Amendment 3","Amendment 4","Amendment 6","Amendment 8","Amendment 25","Marbury v. Madison","President of the Senate","House of Representatives"]);
 
 /* scenario practice */
 const CP="Civics: Scenarios";
@@ -1490,7 +1490,7 @@ function cardsView(){
 /* ===== NOTES ===== */
 function notesView(){
   if(SUBJ==="civ"){ app.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">🏛️ Civics Semester Exam: Terms 1–116</h2>
-    <p class="muted">Terms come from your study guide. Terms marked 📘 use the exact glossary wording from your book. The rest were written for this guide to match what your Glencoe <i>United States Government: Democracy in Action</i> book covers; they're not copied from the book. If anything differs from class, go with your teacher.</p>
+    <p class="muted">Terms come from your study guide. Terms marked 📘 use the exact wording from your book (glossary, Chapter 3, Chapter 5). The rest were written for this guide to match what your Glencoe <i>United States Government: Democracy in Action</i> book covers; they're not copied from the book. If anything differs from class, go with your teacher.</p>
     <p class="muted">Note: #45 is spelled "Muller v. Allen" on your guide; the real case is <b>Mueller v. Allen</b>.</p>
     ${CIV_GROUPS.map((g,i)=>`<details ${i?"":"open"}><summary>${g[0].replace("Civics: ","")}</summary><table>${g[1].map(r=>`<tr><td><b>${BOOKDEF.has(r[0])?"📘 ":""}${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table></details>`).join("")}</div>`; return; }
   if(SUBJ==="lit"){ const tbl=l=>`<table>${l.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</table>`;
