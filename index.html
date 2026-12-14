@@ -1244,7 +1244,7 @@ const CIV_GROUPS=[
  ["President of the Senate","The vice president of the United States, who presides over the Senate and votes only to break a tie"],
  ["Filibuster","A method of defeating a bill in the Senate by stalling the legislative process and preventing a vote"],
  ["Cloture","A procedure that allows each senator to speak only 1 hour on a bill under debate"],
- ["Veto","The president's power to reject a bill passed by Congress"],
+ ["Veto","Rejection of a bill"],
  ["House of Representatives","The larger house of Congress: 435 members, seats based on state population, 2-year terms"],
  ["Bill of attainder","A law that punishes a person without a trial (forbidden by the Constitution)"],
  ["Writ of habeas corpus","A court order requiring that a jailed person be brought to court to show there is a lawful reason for holding them"],
@@ -1268,7 +1268,7 @@ const CIV_GROUPS=[
 ["Civics: President & Foreign Policy (85–95)",[
  ["Trade sanctions","Efforts to punish another nation by limiting or stopping trade with it"],
  ["Amnesty","A group pardon to individuals for an offense against the government"],
- ["Treaty","A formal agreement between nations; the president makes treaties, and two-thirds of the Senate must approve"],
+ ["Treaty","A formal agreement between the governments of two or more countries"],
  ["Civil service system","Practice of government employment based on competitive examinations and merit"],
  ["Ambassador","An official of the government who represents the nation in diplomatic matters"],
  ["War Powers Act","1973 law that limits the president's power to send troops: Congress must be told within 48 hours, and troops must return within 60 days without Congress's approval"],
@@ -1305,7 +1305,7 @@ const CIV_GROUPS=[
 ]]];
 CIV_GROUPS.forEach(([t,list])=>list.forEach(([n,d])=>BANK.push({s:"civ",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d})));
 const CIV_ALL=CIV_GROUPS.flatMap(g=>g[1]);
-const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy"]);
+const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto"]);
 
 /* scenario practice */
 const CP="Civics: Scenarios";
