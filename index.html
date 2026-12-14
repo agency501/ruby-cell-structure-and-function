@@ -1352,6 +1352,26 @@ const CP="Civics: Scenarios";
  ["A judge follows an earlier court decision in a similar case. This principle is…","Stare decisis",["Judicial review","Habeas corpus","Cloture"]]
 ].forEach(([q,a,w])=>{ const d=CIV_ALL.find(x=>x[0]===a||a.startsWith(x[0])); CV(CP,q,a,w,d?`${d[0]}: ${d[1]}.`:`Answer: ${a}.`); });
 
+const C1S="Civics: Chapter 1 Review (book)";
+[
+ ["What are the 4 purposes of government (Chapter 1 summary)?","Maintain social order, provide public services, provide national security, make economic decisions",["Collect taxes, build roads, hold elections, run schools","Make laws, enforce laws, interpret laws, veto laws","Protect religion, choose leaders, print money, declare war"],"From your book's Chapter 1 Summary."],
+ ["Unitary system","National or central government holds all key powers",["Power is divided between the national government and state or provincial governments","Government owns the means of production","All property is held in common"],"Chapter 1 Summary: Unitary System."],
+ ["Federal system","Power is divided between the national government and state or provincial governments",["National or central government holds all key powers","Government owns the means of production","No recognized social classes"],"Chapter 1 Summary: Federal System."],
+ ["Capitalism","Emphasis on freedom of choice and individual incentive",["Government owns means of production and distributes wealth more equally","No recognized social classes; all property held in common","Government plans the whole economy"],"Chapter 1 Summary: Capitalism."],
+ ["Socialism","Government owns means of production, decides how to use resources, and distributes wealth more equally among people",["Emphasis on freedom of choice and individual incentive","No recognized social classes; government is unnecessary","Buyers and sellers make all decisions"],"Chapter 1 Summary: Socialism."],
+ ["Communism","No recognized social classes; all property is held in common; government is unnecessary",["Emphasis on freedom of choice and individual incentive","Government owns means of production and distributes wealth more equally","Power divided between national and state governments"],"Chapter 1 Summary: Communism."],
+ ["Which are characteristics of democracy (Chapter 1 summary)?","Individual liberty, majority rule with minority rights, free elections, competing political parties",["One ruler, no elections, one party, state-owned press","Religious leaders rule, no voting, one party, no courts","A king, nobles, serfs, and knights"],"Chapter 1 Summary: Characteristics of Democracy."],
+ ["Every ___ has a form of government that has sovereignty within its territorial boundaries.","state",["republic","communism","capitalism"],"Chapter 1 vocab review #1."],
+ ["A ___ is a government of and by the people.","democracy",["autocracy","command economy","state"],"Chapter 1 vocab review #3."],
+ ["A democracy may have a ___ that protects the rights of the people.","constitution",["command economy","autocracy","free market"],"Chapter 1 vocab review #4."],
+ ["An ___ concentrates power in the hands of one person.","autocracy",["democracy","republic","free market"],"Chapter 1 vocab review #5."],
+ ["The United States is a ___ with elected representation.","republic",["autocracy","command economy","communism"],"Chapter 1 vocab review #6."],
+ ["The U.S. has a mixed economy based on ___.","capitalism",["communism","autocracy","sovereignty"],"Chapter 1 vocab review #7."],
+ ["The ___ allows buyers and sellers to make economic decisions about what to produce, how much, and who gets it.","free market",["command economy","constitution","state"],"Chapter 1 vocab review #8."],
+ ["Under ___, the People's Republic of China has operated a command economy with government planning.","communism",["capitalism","democracy","sovereignty"],"Chapter 1 vocab review #9."],
+ ["China has operated a ___ with government planning.","command economy",["free market","republic","constitution"],"Chapter 1 vocab review #10."]
+].forEach(([q,a,w,why])=>BANK.push({s:"civ",t:C1S,q:/^[A-Z][a-z]+ (system|ism)$|^Capitalism$|^Socialism$|^Communism$/.test(q)?`Which description matches "${q}"?`:q,a:[a,...w],why}));
+
 [["bio","Cells: Vocabulary",()=>CARDS],["bio","Evolution: Vocabulary",()=>EVO_CARDS],["bio","Photosynthesis",()=>PS_CARDS],["bio","Cells: Microscopes",()=>MICRO_CARDS],
  ["eng","Gatsby: Literary Terms",()=>LIT],["eng","Grammar Ch. 1: Rules",()=>ENG_RULES],["eng","Vocab: Class List",()=>CLASS_VOCAB]].forEach(([sj,t,get])=>{
   const list=get();
