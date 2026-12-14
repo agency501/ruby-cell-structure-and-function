@@ -1179,14 +1179,14 @@ const CIV_GROUPS=[
  ["The Wealth of Nations","Book by Adam Smith (1776) arguing for a free-market economy with little government interference"],
  ["Theocracy","A government dominated by religion"],
  ["Common Sense","Pamphlet by Thomas Paine (1776) that persuaded colonists to declare independence from Britain"],
- ["Thomas Hobbes","English philosopher who wrote Leviathan; said people formed a social contract and gave power to a strong ruler to keep order"],
+ ["Thomas Hobbes","English philosopher (writing in the 1650s) who thought that in the state of nature, life would be \"nasty, brutish, and short\"; in his social contract, people surrendered their freedom to the state, but in return they received order and security"],
  ["The Communist Manifesto","Book by Karl Marx and Friedrich Engels (1848) calling for workers to overthrow capitalism and share wealth"],
  ["State","A political community that occupies a definite territory and has an organized government with the power to make and enforce laws without approval from any higher authority"],
  ["Constitution","A plan that provides the rules for government"],
  ["Government","The institution through which the state maintains social order, provides public services, and enforces binding decisions on citizens"],
  ["New Jersey Plan","Constitutional Convention plan for a one-house Congress with EQUAL representation for every state (favored small states)"],
  ["Virginia Plan","Constitutional Convention plan (by James Madison) for a two-house Congress with representation based on POPULATION (favored large states)"],
- ["Second Treatise of Government","Book by John Locke (1690) arguing people have natural rights to life, liberty, and property, and government gets power from the people"],
+ ["Second Treatise of Government","John Locke's Two Treatises of Government (1690); Locke thought that in the state of nature, men and women had certain natural rights (the rights to life, liberty, and property), and that if a government did not preserve these rights, the people were justified in rebelling"],
  ["Great Compromise","Agreement creating a two-house Congress: the House based on population and the Senate with two members from every state"],
  ["Civics","The study of the rights and duties of citizens and how government works"],
  ["Sovereignty","The supreme and absolute authority within territorial boundaries"],
@@ -1305,7 +1305,7 @@ const CIV_GROUPS=[
 ]]];
 CIV_GROUPS.forEach(([t,list])=>list.forEach(([n,d])=>BANK.push({s:"civ",t,q:`Which term is this? "${d}"`,a:[n,...shuffle(list.filter(x=>x[0]!==n).map(x=>x[0])).slice(0,3)],why:`${n}: ${d}.`,term:n,def:d})));
 const CIV_ALL=CIV_GROUPS.flatMap(g=>g[1]);
-const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto","Articles 1–3","Amendment 2","Amendment 3","Amendment 4","Amendment 6","Amendment 8","Amendment 25","Marbury v. Madison","President of the Senate","House of Representatives"]);
+const BOOKDEF=new Set(["Ambassador","Amnesty","Articles","Authorization bills","Bicameral","Casework","Census","Civil service system","Cloture","Constitution","Constituents","Concurrent jurisdiction","Economics","Electors","Embargo","Executive order","Expressed powers","Federal bureaucracy","Federalism","Filibuster","Foreign policy","Gerrymander","Government","Jim Crow","Judicial review","Jurisdiction","Libel","Lobbyists","Majority opinion","Nation","Opinion","Politics","Presidential succession","President pro tempore","Ratify","Riders","Seniority system","Slander","Sovereignty","Stare decisis","State","Suffrage","Theocracy","Treaty","Veto","Articles 1–3","Amendment 2","Amendment 3","Amendment 4","Amendment 6","Amendment 8","Amendment 25","Marbury v. Madison","President of the Senate","House of Representatives","Thomas Hobbes","Second Treatise of Government"]);
 
 /* scenario practice */
 const CP="Civics: Scenarios";
@@ -1371,6 +1371,19 @@ const C1S="Civics: Chapter 1 Review (book)";
  ["Under ___, the People's Republic of China has operated a command economy with government planning.","communism",["capitalism","democracy","sovereignty"],"Chapter 1 vocab review #9."],
  ["China has operated a ___ with government planning.","command economy",["free market","republic","constitution"],"Chapter 1 vocab review #10."]
 ].forEach(([q,a,w,why])=>BANK.push({s:"civ",t:C1S,q:/^[A-Z][a-z]+ (system|ism)$|^Capitalism$|^Socialism$|^Communism$/.test(q)?`Which description matches "${q}"?`:q,a:[a,...w],why}));
+
+[["The idea that the state evolved from the family, with the head of the family serving as the government","Evolutionary theory",["Force theory","Divine right theory","Social contract theory"]],
+ ["The idea that the state was born of force: a state emerged when everyone in an area was brought under the authority of one person or group","Force theory",["Evolutionary theory","Divine right theory","Social contract theory"]],
+ ["The idea that certain people are chosen by a god or gods to rule; European monarchs of the 1600s–1700s claimed their right to rule came from God alone","Divine right theory",["Force theory","Evolutionary theory","Social contract theory"]],
+ ["The idea (Hobbes and Locke) that to create a government, an agreement was made between a ruler and the ruled","Social contract theory",["Divine right theory","Force theory","Evolutionary theory"]],
+ ["Which philosopher said life in the state of nature would be \"nasty, brutish, and short\"?","Thomas Hobbes",["John Locke","Montesquieu","Adam Smith"]],
+ ["Which philosopher said people have natural rights to life, liberty, and property?","John Locke",["Thomas Hobbes","Karl Marx","Montesquieu"]],
+ ["According to Locke, what could people do if the government did not preserve their natural rights?","Rebel",["Nothing, they must obey","Elect a king","Leave the country"]],
+ ["According to Hobbes, could people break the social contract as long as the government kept order?","No, claiming such rights would lead to chaos",["Yes, anytime","Only with a vote","Only during war"]],
+ ["Whose ideas did the American colonies cite when they revolted against King George III?","John Locke's",["Thomas Hobbes's","Karl Marx's","King James II's"]],
+ ["Legitimacy means…","The willingness of citizens to obey the government",["The government's ability to use force","The right to vote","A written constitution"]],
+ ["Governments get their authority from two sources:","Their legitimacy and their ability to use force",["Taxes and the military","Elections and courts","Kings and Parliament"]]
+].forEach(([q,a,w])=>BANK.push({s:"civ",t:"Civics: Chapter 1 Review (book)",q:q.startsWith("The idea")?`Which theory is this? ${q}`:q,a:[a,...w],why:"From your book, Chapter 1, pages 8–9."}));
 
 [["bio","Cells: Vocabulary",()=>CARDS],["bio","Evolution: Vocabulary",()=>EVO_CARDS],["bio","Photosynthesis",()=>PS_CARDS],["bio","Cells: Microscopes",()=>MICRO_CARDS],
  ["eng","Gatsby: Literary Terms",()=>LIT],["eng","Grammar Ch. 1: Rules",()=>ENG_RULES],["eng","Vocab: Class List",()=>CLASS_VOCAB]].forEach(([sj,t,get])=>{
